@@ -1,0 +1,11 @@
+[package]
+name = "uregex"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+description = "The regular expression engine of ICU, ported to Rust without dependencies"
+license = "MIT AND Unicode-3.0 AND ICU"
+readme = "README.md"
+publish = false
+
+[dependencies]
