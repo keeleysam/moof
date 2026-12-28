@@ -1,0 +1,593 @@
+# Example predicates: unified log predicates in macOS security, DFIR and threat-hunting repositories on GitHub. See README.md.
+source:
+  name: 'GitHub code search: macOS security, DFIR and threat-hunting repositories'
+  url: 'https://github.com/search?type=code'
+  license: 'per entry'
+  revision: 'per entry (commit of the matched file)'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-ghs-soc-investigations-1
+  predicate: 'process == "sshd"'
+  kind: unified-log
+  purpose: 'SOC log collection: SSH authentication events'
+  where: 'Mac/06_LogCollection.sh:37'
+  valid: true
+  notes: 'Relies on: process. Also in: M1K31/cyber-agents:skills/macos-tooling.md, Purp1eW0lf/Blue-Team-Notes:README.md, RaniloJohn/claude-blue:Skills/forensics/defensive-macos-forensics/SKILL.md and 31 more. Same predicate as: ul-jamf-aftermath-ssh.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-soc-investigations-2
+  predicate: 'process == "loginwindow" OR process == "SecurityAgent"'
+  kind: unified-log
+  purpose: 'SOC log collection: login window events'
+  where: 'Mac/06_LogCollection.sh:47'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-soc-investigations-3
+  predicate: 'subsystem == "com.apple.security"'
+  kind: unified-log
+  purpose: 'SOC log collection: Gatekeeper and code signing events'
+  where: 'Mac/06_LogCollection.sh:55'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: TeamStarWolf/TeamStarWolf:DIGITAL_FORENSICS_REFERENCE.md, The-Abhishek1/XCLOAK-SECURITY-SUITE:xcloak-platform/frontend/app/log-sources/page.tsx, foomo/foomo-docs:foomo/docs/security/macos.md.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-soc-investigations-4
+  predicate: 'subsystem == "com.apple.TCC"'
+  kind: unified-log
+  purpose: 'SOC log collection: TCC (privacy/permissions) events'
+  where: 'Mac/06_LogCollection.sh:60'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: Anmol-Sharma21/Zivlet:Scripts/m5a-exit.sh, Arrrlex/junction:README.md, Gilvt-WTJ/gilvt:docs/design/2026-09-29-gilvt-gui-acceptance-design.md and 60 more.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-soc-investigations-5
+  predicate: 'process == "socketfilterfw" OR process == "pfctl"'
+  kind: unified-log
+  purpose: 'SOC log collection: firewall events'
+  where: 'Mac/06_LogCollection.sh:65'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-soc-investigations-6
+  predicate: 'eventType == logEvent AND (process == "sshd" OR process == "sudo" OR process == "loginwindow" OR process == "SecurityAgent" OR subsystem == "com.apple.security")'
+  kind: unified-log
+  purpose: 'Exporting full security-relevant unified log (this may take a moment)...'
+  where: 'Mac/06_LogCollection.sh:117'
+  valid: true
+  notes: 'Relies on: eventType, process, subsystem; bare log constants: logEvent. In log(1) only, not in macOS 27 `log help predicates`: eventType.'
+  source:
+    name: '0xPrashanthSec/SOC-Investigations'
+    url: 'https://github.com/0xPrashanthSec/SOC-Investigations'
+    license: 'MIT'
+    revision: '18003f1d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-dotfiles-1
+  predicate: 'eventMessage CONTAINS "com.0xmachos.jump"'
+  kind: unified-log
+  purpose: 'Correlate jump-user and jump-system entries logged under the tag com.0xmachos.jump'
+  where: 'bin/jump-system:15'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: '0xmachos/dotfiles'
+    url: 'https://github.com/0xmachos/dotfiles'
+    license: 'MIT'
+    revision: 'fb54b008'
+    retrieved: '2026-12-11'
+- id: ul-ghs-macossandboxbuild-1
+  predicate: '(((processID == 0) AND (senderImagePath CONTAINS "/Sandbox")) OR (subsystem == "com.apple.sandbox.reporting"))'
+  kind: unified-log
+  purpose: 'As a user with administrator privileges, in a separate window start recording sandbox log messages for review after build ends.'
+  where: 'README.md:91'
+  valid: true
+  notes: 'Relies on: processID, senderImagePath, subsystem. Not documented in `log help predicates` or log(1): processID.'
+  source:
+    name: 'BrianSwift/macOSSandboxBuild'
+    url: 'https://github.com/BrianSwift/macOSSandboxBuild'
+    license: 'MIT'
+    revision: '5b587443'
+    retrieved: '2026-12-11'
+- id: ul-ghs-datadog-agent-1
+  predicate: '(process == ''SecurityAgent'' OR process == ''authorizationhost'') AND composedMessage CONTAINS ''FVUnlock session: fvunlock'''
+  kind: unified-log
+  purpose: 'Logon duration: FileVault unlock timestamp (OSLogStore)'
+  where: 'pkg/logonduration/timestamps_darwin.m:66'
+  valid: true
+  notes: 'Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: process, composedMessage.'
+  source:
+    name: 'DataDog/datadog-agent'
+    url: 'https://github.com/DataDog/datadog-agent'
+    license: 'Apache-2.0'
+    revision: '4d9e750d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-datadog-agent-2
+  predicate: 'process == ''loginwindow'' AND composedMessage CONTAINS ''Login Window Application Started'''
+  kind: unified-log
+  purpose: 'Logon duration: login window start timestamp when FileVault is off (OSLogStore)'
+  where: 'pkg/logonduration/timestamps_darwin.m:70'
+  valid: true
+  notes: 'Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: process, composedMessage.'
+  source:
+    name: 'DataDog/datadog-agent'
+    url: 'https://github.com/DataDog/datadog-agent'
+    license: 'Apache-2.0'
+    revision: '4d9e750d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-datadog-agent-3
+  predicate: 'process == ''SecurityAgent'' AND composedMessage CONTAINS ''loginwindow:success is being invoked'''
+  kind: unified-log
+  purpose: 'Logon duration: login success timestamp (OSLogStore)'
+  where: 'pkg/logonduration/timestamps_darwin.m:85'
+  valid: true
+  notes: 'Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: process, composedMessage.'
+  source:
+    name: 'DataDog/datadog-agent'
+    url: 'https://github.com/DataDog/datadog-agent'
+    license: 'Apache-2.0'
+    revision: '4d9e750d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-cybersecurity-skills-1
+  predicate: 'eventMessage contains "ssh"'
+  kind: unified-log
+  purpose: 'macOS unified log query: SSH messages in the last hour'
+  where: '27-操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md:103'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: mtecoYY/ai-baike:破甲/网络安全1000+skills/网络安全1000+skills/skills/操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md.'
+  source:
+    name: 'Hi-FullHouse/CyberSecurity-Skills'
+    url: 'https://github.com/Hi-FullHouse/CyberSecurity-Skills'
+    license: 'MIT'
+    revision: '67d35c0c'
+    retrieved: '2026-12-11'
+- id: ul-ghs-cybersecurity-skills-2
+  predicate: '(subsystem contains "com.apple.security") && (eventType == "error")'
+  kind: unified-log
+  purpose: 'macOS unified log query: security subsystem errors in the last 24 hours'
+  where: '27-操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md:104'
+  valid: true
+  notes: 'Relies on: subsystem, eventType. In log(1) only, not in macOS 27 `log help predicates`: eventType. Also in: mtecoYY/ai-baike:破甲/网络安全1000+skills/网络安全1000+skills/skills/操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md.'
+  source:
+    name: 'Hi-FullHouse/CyberSecurity-Skills'
+    url: 'https://github.com/Hi-FullHouse/CyberSecurity-Skills'
+    license: 'MIT'
+    revision: '67d35c0c'
+    retrieved: '2026-12-11'
+- id: ul-ghs-cybersecurity-skills-3
+  predicate: '(process == "mDNSResponder") && (eventMessage contains ".com")'
+  kind: unified-log
+  purpose: 'DNS query monitoring (common C2 communication detection)'
+  where: '27-操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md:238'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: mtecoYY/ai-baike:破甲/网络安全1000+skills/网络安全1000+skills/skills/操作系统安全-OSSecurity/skills/macOS安全评估与加固-macOSSecurityHardening.md.'
+  source:
+    name: 'Hi-FullHouse/CyberSecurity-Skills'
+    url: 'https://github.com/Hi-FullHouse/CyberSecurity-Skills'
+    license: 'MIT'
+    revision: '67d35c0c'
+    retrieved: '2026-12-11'
+- id: ul-ghs-agntx-hunter-1
+  predicate: 'process=="osascript"'
+  kind: unified-log
+  purpose: 'Detection table: osascript execution in the unified log'
+  where: 'pentest/intelligence_source/playbooks/06-Binary-and-Reverse-Engineering/macos-process-injection/SKILL.md:386'
+  valid: true
+  notes: 'Relies on: process. Also in: ZhuATT/CTFer:AT-src/knowledge/skills/macos-all.md.'
+  source:
+    name: 'Monesgoda/AgntX-Hunter'
+    url: 'https://github.com/Monesgoda/AgntX-Hunter'
+    license: 'MIT'
+    revision: '78ff100d'
+    retrieved: '2026-12-11'
+- id: ul-ghs-agentic-threat-hunting-frame-1
+  predicate: 'process == "osascript" AND eventMessage CONTAINS "duplicate"'
+  kind: unified-log
+  purpose: 'Query macOS unified logging for osascript file duplication commands'
+  where: 'hunts/production/2026/Q1/H-0001.md:179'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Nebulock-Inc/agentic-threat-hunting-framework'
+    url: 'https://github.com/Nebulock-Inc/agentic-threat-hunting-framework'
+    license: 'MIT'
+    revision: '7fd72a1b'
+    retrieved: '2026-12-11'
+- id: ul-ghs-ai-driven-zero-click-exploit-1
+  predicate: 'processImagePath CONTAINS "python" OR processImagePath CONTAINS "curl"'
+  kind: unified-log
+  purpose: 'Erase logs from the last minute related to python or curl'
+  where: 'src/exploits/zero-click_exploits/pegasus/data_exfiltration/data_exfiltration_v2.py:111'
+  valid: true
+  notes: 'Relies on: processImagePath.'
+  source:
+    name: 'ProjectZeroDays/AI-Driven-Zero-Click-Exploit-Deployment-Framework'
+    url: 'https://github.com/ProjectZeroDays/AI-Driven-Zero-Click-Exploit-Deployment-Framework'
+    license: 'MIT'
+    revision: 'fffbca1f'
+    retrieved: '2026-12-11'
+- id: ul-ghs-red-teaming-ttps-1
+  predicate: 'eventMessage CONTAINS "@" AND NOT process == "distnoted" AND NOT process == "log"'
+  kind: unified-log
+  purpose: 'Emails seen in logs, with distnoted/Maps-tile noise filtered'
+  where: 'Mac_OSX.md:370'
+  valid: true
+  notes: 'Relies on: eventMessage, process. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'RoseSecurity/Red-Teaming-TTPs'
+    url: 'https://github.com/RoseSecurity/Red-Teaming-TTPs'
+    license: 'Apache-2.0'
+    revision: '082daaec'
+    retrieved: '2026-12-11'
+- id: ul-ghs-hearth-1
+  predicate: 'process == "secd" OR subsystem == "com.apple.securityd"'
+  kind: unified-log
+  purpose: 'Hunt: keychain item access around an agent exec'
+  where: 'Flames/H259.md:39'
+  valid: true
+  notes: 'Relies on: process, subsystem.'
+  source:
+    name: 'THORCollective/HEARTH'
+    url: 'https://github.com/THORCollective/HEARTH'
+    license: 'MIT'
+    revision: 'b1e04a71'
+    retrieved: '2026-12-11'
+- id: ul-ghs-teamstarwolf-1
+  predicate: 'processImagePath CONTAINS "curl" OR "osascript"'
+  kind: unified-log
+  purpose: 'ATT&CK data component table: curl or osascript processes'
+  where: 'ATTACK_DATA_COMPONENTS.md:276'
+  valid: true
+  notes: 'Relies on: processImagePath.'
+  source:
+    name: 'TeamStarWolf/TeamStarWolf'
+    url: 'https://github.com/TeamStarWolf/TeamStarWolf'
+    license: 'MIT'
+    revision: 'eeedb634'
+    retrieved: '2026-12-11'
+- id: ul-ghs-teamstarwolf-2
+  predicate: 'eventMessage contains "loginwindow" or "pfctl"'
+  kind: unified-log
+  purpose: 'ATT&CK data component table: loginwindow or pfctl messages'
+  where: 'ATTACK_DATA_COMPONENTS.md:551'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'TeamStarWolf/TeamStarWolf'
+    url: 'https://github.com/TeamStarWolf/TeamStarWolf'
+    license: 'MIT'
+    revision: 'eeedb634'
+    retrieved: '2026-12-11'
+- id: ul-ghs-teamstarwolf-3
+  predicate: 'processImagePath contains "zip" OR "base64"'
+  kind: unified-log
+  purpose: 'ATT&CK data component table: zip or base64 processes'
+  where: 'ATTACK_DATA_COMPONENTS.md:706'
+  valid: true
+  notes: 'Relies on: processImagePath.'
+  source:
+    name: 'TeamStarWolf/TeamStarWolf'
+    url: 'https://github.com/TeamStarWolf/TeamStarWolf'
+    license: 'MIT'
+    revision: 'eeedb634'
+    retrieved: '2026-12-11'
+- id: ul-ghs-teamstarwolf-4
+  predicate: 'process == <utility>'
+  kind: unified-log
+  purpose: 'ATT&CK data component table: a given utility process'
+  where: 'ATTACK_DATA_COMPONENTS.md:766'
+  valid: true
+  notes: 'Relies on: process. Bare words NSPredicate reads as key paths: utility. Contains a <placeholder> the reader is meant to replace. Also in: TeamStarWolf/TeamStarWolf:detections/strategies/discovery.md.'
+  source:
+    name: 'TeamStarWolf/TeamStarWolf'
+    url: 'https://github.com/TeamStarWolf/TeamStarWolf'
+    license: 'MIT'
+    revision: 'eeedb634'
+    retrieved: '2026-12-11'
+- id: ul-ghs-teamstarwolf-5
+  predicate: 'eventMessage contains "wscript" OR "vbs"'
+  kind: unified-log
+  purpose: 'ATT&CK data component table: wscript or vbs messages'
+  where: 'ATTACK_DATA_COMPONENTS.md:2607'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'TeamStarWolf/TeamStarWolf'
+    url: 'https://github.com/TeamStarWolf/TeamStarWolf'
+    license: 'MIT'
+    revision: 'eeedb634'
+    retrieved: '2026-12-11'
+- id: ul-ghs-boxlite-1
+  predicate: 'eventMessage CONTAINS "Sandbox:" AND eventMessage CONTAINS "deny" AND NOT eventMessage CONTAINS "imagent" AND NOT eventMessage CONTAINS "bluetoothd"'
+  kind: unified-log
+  purpose: 'Exclude noisy system processes'
+  where: 'docs/contributing/development/macos-sandbox-debugging.md:138'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: boxlite-ai/documentation:development/macos-sandbox-debugging.mdx.'
+  source:
+    name: 'boxlite-ai/boxlite'
+    url: 'https://github.com/boxlite-ai/boxlite'
+    license: 'Apache-2.0'
+    revision: '49e61720'
+    retrieved: '2026-12-11'
+- id: ul-ghs-boxlite-2
+  predicate: 'senderImagePath == "/kernel" AND eventMessage CONTAINS "Sandbox:"'
+  kind: unified-log
+  purpose: 'Only kernel messages (most reliable)'
+  where: 'docs/contributing/development/macos-sandbox-debugging.md:141'
+  valid: true
+  notes: 'Relies on: senderImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: boxlite-ai/documentation:development/macos-sandbox-debugging.mdx.'
+  source:
+    name: 'boxlite-ai/boxlite'
+    url: 'https://github.com/boxlite-ai/boxlite'
+    license: 'Apache-2.0'
+    revision: '49e61720'
+    retrieved: '2026-12-11'
+- id: ul-ghs-attack-macos-1
+  predicate: 'senderImagePath CONTAINS "attack-macos"'
+  kind: unified-log
+  purpose: 'View recent attack-macos logs'
+  where: 'docs/Functions/Shell/Logger.md:149'
+  valid: true
+  notes: 'Relies on: senderImagePath. Also in: darmado/attack-macOS:docs/Functions/Shell/Logger.md.'
+  source:
+    name: 'darmado/attack-macOS'
+    url: 'https://github.com/darmado/attack-macOS'
+    license: 'Apache-2.0'
+    revision: '3b99cc77'
+    retrieved: '2026-12-11'
+- id: ul-ghs-chromium-1
+  predicate: '((processID == 0) AND (senderImagePath CONTAINS "/Sandbox")) OR (subsystem == "com.apple.sandbox.reporting")'
+  kind: unified-log
+  purpose: 'Chromium sandbox debugging: show sandbox violation errors'
+  where: 'docs/mac/sandbox_debugging.md:31'
+  valid: true
+  notes: 'Relies on: processID, senderImagePath, subsystem. Not documented in `log help predicates` or log(1): processID. Also in: demogxp-mig/chromium:docs/mac/sandbox_debugging.md, demogxp-mig2/chromium:docs/mac/sandbox_debugging.md, demogxp-mig8/chromium:docs/mac/sandbox_debugging.md and 3 more.'
+  source:
+    name: 'demogxp-mig2/chromium'
+    url: 'https://github.com/demogxp-mig2/chromium'
+    license: 'BSD-3-Clause'
+    revision: '80d7cf50'
+    retrieved: '2026-12-11'
+- id: ul-ghs-agent-safehouse-1
+  predicate: '(processID == 0) AND (senderImagePath CONTAINS "/Sandbox")'
+  kind: unified-log
+  purpose: 'Kernel-level stream (captures additional events)'
+  where: 'CONTRIBUTING.md:151'
+  valid: true
+  notes: 'Relies on: processID, senderImagePath. Not documented in `log help predicates` or log(1): processID.'
+  source:
+    name: 'eugene1g/agent-safehouse'
+    url: 'https://github.com/eugene1g/agent-safehouse'
+    license: 'Apache-2.0'
+    revision: 'c1508d21'
+    retrieved: '2026-12-11'
+- id: ul-ghs-fence-1
+  predicate: 'eventMessage ENDSWITH "_SBX"'
+  kind: unified-log
+  purpose: 'Stream sandbox violations tagged with the _SBX suffix'
+  where: 'ARCHITECTURE.md:565'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'fencesandbox/fence'
+    url: 'https://github.com/fencesandbox/fence'
+    license: 'Apache-2.0'
+    revision: '093715f1'
+    retrieved: '2026-12-11'
+- id: ul-ghs-macos-security-audit-agent-1
+  predicate: 'eventMessage CONTAINS[c] "camera" OR eventMessage CONTAINS[c] "microphone" OR eventMessage CONTAINS[c] "screen sharing" OR process CONTAINS[c] "tccd"'
+  kind: unified-log
+  purpose: 'Privacy monitor: camera, microphone, screen sharing and tccd messages'
+  where: 'mac_audit_agent/privacy_monitor.py:587'
+  valid: true
+  notes: 'Relies on: eventMessage, process. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'fuzzlove/macOS-Security-Audit-Agent'
+    url: 'https://github.com/fuzzlove/macOS-Security-Audit-Agent'
+    license: 'MIT'
+    revision: 'b812b4d5'
+    retrieved: '2026-12-11'
+- id: ul-ghs-macos-security-audit-agent-2
+  predicate: 'eventMessage CONTAINS[c] "locked" OR eventMessage CONTAINS[c] "unlocked"'
+  kind: unified-log
+  purpose: 'Session monitor: screen lock and unlock messages'
+  where: 'mac_audit_agent/session_monitor.py:359'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'fuzzlove/macOS-Security-Audit-Agent'
+    url: 'https://github.com/fuzzlove/macOS-Security-Audit-Agent'
+    license: 'MIT'
+    revision: 'b812b4d5'
+    retrieved: '2026-12-11'
+- id: ul-ghs-macos-security-audit-agent-3
+  predicate: 'eventMessage CONTAINS[c] "Display is turned off" OR eventMessage CONTAINS[c] "Display is turned on" OR eventMessage CONTAINS[c] "Wake" OR eventMessage CONTAINS[c] "Sleep"'
+  kind: unified-log
+  purpose: 'Session monitor: display on/off, wake and sleep messages'
+  where: 'mac_audit_agent/session_monitor.py:421'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'fuzzlove/macOS-Security-Audit-Agent'
+    url: 'https://github.com/fuzzlove/macOS-Security-Audit-Agent'
+    license: 'MIT'
+    revision: 'b812b4d5'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-1
+  predicate: 'subsystem == "com.apple.loginwindow" OR subsystem == "com.apple.authd" OR subsystem == "com.apple.sudo" OR category == "authentication"'
+  kind: unified-log
+  purpose: 'Stream authentication events including login, logout, sudo, authorization failures'
+  where: 'agent/macos_soc_config.txt:29'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-2
+  predicate: 'subsystem == "com.apple.security" OR subsystem == "com.apple.securityd" OR subsystem == "com.apple.xpc.security"'
+  kind: unified-log
+  purpose: 'Security framework events - malware detection, code signing, etc.'
+  where: 'agent/macos_soc_config.txt:37'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-3
+  predicate: 'subsystem == "com.apple.kernel" AND category == "process" OR eventMessage CONTAINS "exec"'
+  kind: unified-log
+  purpose: 'Process creation and execution - essential for threat hunting'
+  where: 'agent/macos_soc_config.txt:45'
+  valid: true
+  notes: 'Mixed AND and OR without parentheses: AND binds tighter. Relies on: subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-4
+  predicate: 'subsystem == "com.apple.networkd" OR subsystem == "com.apple.network" OR category == "network"'
+  kind: unified-log
+  purpose: 'Network connections and activity'
+  where: 'agent/macos_soc_config.txt:53'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-5
+  predicate: 'subsystem == "com.apple.alf" OR process == "socketfilterfw"'
+  kind: unified-log
+  purpose: 'Application Layer Firewall events'
+  where: 'agent/macos_soc_config.txt:61'
+  valid: true
+  notes: 'Relies on: subsystem, process.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-securewatch-6
+  predicate: 'subsystem == "com.apple.kernel" AND (category == "default" OR category == "security")'
+  kind: unified-log
+  purpose: 'Kernel-level events including driver loads, system calls'
+  where: 'agent/macos_soc_config.txt:94'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'itrimble/SecureWatch'
+    url: 'https://github.com/itrimble/SecureWatch'
+    license: 'BSL-1.0'
+    revision: '5fba42f7'
+    retrieved: '2026-12-11'
+- id: ul-ghs-detection-diary-1
+  predicate: 'subsystem == "com.apple.TCC" AND (eventMessage CONTAINS "updateservice" OR eventMessage CONTAINS "klh" OR eventMessage CONTAINS "SystemInstall")'
+  kind: unified-log
+  purpose: 'Detection diary: TCC prompts from a fake software update (updateservice, klh, SystemInstall)'
+  where: 'days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/hunts/peak_h3_fake_software_update_prompt_dscl_and_tcc_prompts.md:33'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'javierDAW/detection-diary'
+    url: 'https://github.com/javierDAW/detection-diary'
+    license: 'MIT'
+    revision: '24538656'
+    retrieved: '2026-12-11'
+- id: ul-ghs-petal-1
+  predicate: 'process == "loginwindow" OR process == "runningboardd" OR eventMessage CONTAINS[c] "memorystatus" OR eventMessage CONTAINS[c] "jetsam"'
+  kind: unified-log
+  purpose: 'Field diagnostics: login window, RunningBoard and memory pressure entries'
+  where: 'scripts/collect-field-diagnostics.sh:76'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'kiruna-labs/petal'
+    url: 'https://github.com/kiruna-labs/petal'
+    license: 'Apache-2.0'
+    revision: '35e5db93'
+    retrieved: '2026-12-11'
+- id: ul-ghs-petal-2
+  predicate: 'process == "WindowServer" OR senderImagePath CONTAINS "AGX" OR eventMessage CONTAINS[c] "gpu restart"'
+  kind: unified-log
+  purpose: 'Field diagnostics: WindowServer and AGX GPU restart entries'
+  where: 'scripts/collect-field-diagnostics.sh:81'
+  valid: true
+  notes: 'Relies on: process, senderImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'kiruna-labs/petal'
+    url: 'https://github.com/kiruna-labs/petal'
+    license: 'Apache-2.0'
+    revision: '35e5db93'
+    retrieved: '2026-12-11'
+- id: ul-ghs-petal-3
+  predicate: 'process == "WindowServer" OR eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memorystatus"'
+  kind: unified-log
+  purpose: 'Field diagnostics: WindowServer and jetsam entries'
+  where: 'scripts/collect-field-diagnostics.sh:87'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: kiruna-labs/petal:scripts/collect-field-diagnostics.sh.'
+  source:
+    name: 'kiruna-labs/petal'
+    url: 'https://github.com/kiruna-labs/petal'
+    license: 'Apache-2.0'
+    revision: '35e5db93'
+    retrieved: '2026-12-11'
+- id: ul-ghs-everything-dfir-1
+  predicate: 'process CONTAINS "XProtect" AND (eventMessage CONTAINS[c] "remediat" OR eventMessage CONTAINS[c] "detected")'
+  kind: unified-log
+  purpose: 'XProtect remediation or detection messages'
+  where: 'macOS/07 - XProtect.md:45'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'spatel-DFIR/Everything-DFIR'
+    url: 'https://github.com/spatel-DFIR/Everything-DFIR'
+    license: 'other (NOASSERTION)'
+    revision: '39978273'
+    retrieved: '2026-12-11'
+- id: ul-ghs-everything-dfir-2
+  predicate: 'process CONTAINS "XProtect"'
+  kind: unified-log
+  purpose: 'Any XProtect-related process'
+  where: 'macOS/07 - XProtect.md:143'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'spatel-DFIR/Everything-DFIR'
+    url: 'https://github.com/spatel-DFIR/Everything-DFIR'
+    license: 'other (NOASSERTION)'
+    revision: '39978273'
+    retrieved: '2026-12-11'

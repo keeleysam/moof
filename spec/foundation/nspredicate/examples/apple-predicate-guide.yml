@@ -1,0 +1,619 @@
+# Example predicates: Apple Predicate Programming Guide. See README.md.
+source:
+  name: 'Apple Predicate Programming Guide (documentation archive)'
+  url: 'https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/AdditionalChapters/Introduction.html'
+  license: 'copyright Apple Inc., quoted for testing'
+  revision: 'page revision 2014-09-17'
+  retrieved: '2026-12-11'
+entries:
+- id: apple-guide-dynamic-property-name-with-k-the-format-evaluate
+  predicate: '%K like %@'
+  kind: docs
+  purpose: 'dynamic property name with %K; the format evaluates to firstName like "Adam"'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Parser Basics'
+  valid: true
+  args: [{"type": "keypath", "value": "firstName"}, {"type": "string", "value": "Adam"}]
+- id: apple-guide-what-the-k-like-example-evaluates-to
+  predicate: 'firstName like "Adam"'
+  kind: docs
+  purpose: 'what the %K like %@ example evaluates to'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Parser Basics'
+  valid: true
+  notes: 'Rendered form given in prose.'
+- id: apple-guide-quoting-makes-it-a-literal-the-format-evaluates
+  predicate: '%K like ''%@'''
+  kind: docs
+  purpose: 'quoting %@ makes it a literal; the format evaluates to firstName like "%@"'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Parser Basics'
+  valid: true
+  args: [{"type": "keypath", "value": "firstName"}, {"type": "string", "value": "Adam"}]
+- id: apple-guide-what-the-k-like-example-evaluates-to-2
+  predicate: 'firstName like "%@"'
+  kind: docs
+  purpose: 'what the %K like ''%@'' example evaluates to'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Parser Basics'
+  valid: true
+  notes: 'Rendered form given in prose.'
+- id: apple-guide-between-with-an-array-argument-1-10-evaluating-a
+  predicate: 'attributeName BETWEEN %@'
+  kind: docs
+  purpose: 'BETWEEN with an array argument @[@1, @10]; evaluating against @{@"attributeName": @5} logs "between"'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Basic Comparisons'
+  valid: true
+  args: [{"type": "array", "value": [1, 10]}]
+  object: {"attributeName": 5}
+  expect: true
+- id: apple-guide-what-attributename-between-1-10-is-said-to-match
+  predicate: '( ( 1 <= attributeValue ) && ( attributeValue <= 10 ) )'
+  kind: docs
+  purpose: 'what attributeName BETWEEN {1, 10} is said to match'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Basic Comparisons'
+  valid: true
+  notes: 'Prose explanation written as a predicate; the guide mixes attributeName and attributeValue.'
+- id: apple-guide-example-of-the-between-operator
+  predicate: '1 BETWEEN { 0 , 33 }'
+  kind: docs
+  purpose: 'example of the BETWEEN operator'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Basic Comparisons'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example.'
+- id: apple-guide-example-of-between-with-variables
+  predicate: '$INPUT BETWEEN { $LOWER, $UPPER }'
+  kind: docs
+  purpose: 'example of BETWEEN with variables'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Basic Comparisons'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example-2.'
+- id: apple-guide-a-predicate-that-always-evaluates-to-true
+  predicate: 'TRUEPREDICATE'
+  kind: docs
+  purpose: 'a predicate that always evaluates to TRUE'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Boolean Value Predicates'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Same predicate as: darling-auth-fetch-matches-carol-bob-alice-alina-dave-mi, realm-testqueryondeletedarrayproperty-query-used-by-th, thirdparty-constant-predicate-test.'
+- id: apple-guide-a-predicate-that-always-evaluates-to-false
+  predicate: 'FALSEPREDICATE'
+  kind: docs
+  purpose: 'a predicate that always evaluates to FALSE'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Boolean Value Predicates'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Same predicate as: darling-auth-fetch-matches-nothing-2, thirdparty-constant-predicate-test-2.'
+- id: apple-guide-example-of-the-cd-string-comparison-options
+  predicate: 'firstName BEGINSWITH[cd] $FIRST_NAME'
+  kind: docs
+  purpose: 'example of the [cd] string comparison options'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), String Comparisons'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example-3.'
+- id: apple-guide-evaluating-attachments-of-an-app-extension-item
+  predicate: "SUBQUERY (\n    extensionItems,\n    $extensionItem,\n    SUBQUERY (\n        $extensionItem.attachments,\n        $attachment,\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"com.adobe.pdf\"\n    ).@count == $extensionItem.attachments.@count\n).@count == 1"
+  kind: docs
+  purpose: 'evaluating attachments of an app extension item: exactly one item whose attachments all conform to com.adobe.pdf'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), UTI-CONFORMS-TO'
+  valid: true
+  notes: 'Multi-line code sample, transcribed with its line breaks and four-space indentation; the page has an empty line before the closing ).@count line, dropped here. UTI-CONFORMS-TO needs UTType support.'
+- id: apple-guide-the-clause-equivalent-to-uttypeconformsto-a-b
+  predicate: 'A UTI-CONFORMS-TO B'
+  kind: docs
+  purpose: 'the clause equivalent to UTTypeConformsTo(A, B)'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), UTI-CONFORMS-TO'
+  valid: true
+- id: apple-guide-the-clause-equivalent-to-uttypeequal-a-b
+  predicate: 'A UTI-EQUALS B'
+  kind: docs
+  purpose: 'the clause equivalent to UTTypeEqual(A, B)'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), UTI-EQUALS'
+  valid: true
+- id: apple-guide-example-of-any-some
+  predicate: 'ANY children.age < 18'
+  kind: docs
+  purpose: 'example of ANY / SOME'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Aggregate Operations'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example-4.'
+- id: apple-guide-example-of-all
+  predicate: 'ALL children.age < 18'
+  kind: docs
+  purpose: 'example of ALL'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Aggregate Operations'
+  valid: true
+  notes: 'Same predicate as: couchbase-translates-to-the-json-query-where-every-x-child, nshipster-syntax-example-5.'
+- id: apple-guide-example-of-none-logically-not-any
+  predicate: 'NONE children.age < 18'
+  kind: docs
+  purpose: 'example of NONE, logically NOT (ANY ...)'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Aggregate Operations'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example-6.'
+- id: apple-guide-example-of-in-with-a-literal-aggregate
+  predicate: 'name IN { ''Ben'', ''Melissa'', ''Nick'' }'
+  kind: docs
+  purpose: 'example of IN with a literal aggregate'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Aggregate Operations'
+  valid: true
+  notes: 'Same predicate as: nshipster-syntax-example-7.'
+- id: apple-guide-in-with-a-collection-argument-nsarray-nsset-or-n
+  predicate: 'attribute IN %@'
+  kind: docs
+  purpose: 'IN with a collection argument (NSArray, NSSet or NSDictionary, whose values are used)'
+  where: 'Predicate Format String Syntax (Articles/pSyntax.html), Aggregate Operations'
+  valid: true
+- id: apple-guide-compound-predicate-with-two-comparisons-from-a-f
+  predicate: '(lastName like[cd] %@) AND (birthday > %@)'
+  kind: docs
+  purpose: 'compound predicate with two comparisons from a format string'
+  where: 'Creating Predicates (Articles/pCreating.html), Creating a Predicate Using a Format String'
+  valid: true
+  notes: 'Arguments are a search string and an NSDate; not given.'
+- id: apple-guide-string-constants-must-be-quoted-within-the-forma
+  predicate: 'lastName like[c] "S*"'
+  kind: docs
+  purpose: 'string constants must be quoted within the format'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: true
+- id: apple-guide-wildcards-go-into-the-argument-before-substituti
+  predicate: 'SELF like[c] %@'
+  kind: docs
+  purpose: 'wildcards go into the argument before substitution; the predicate is SELF LIKE[c] "prefix*suffix" and ok is YES'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: true
+  args: [{"type": "string", "value": "prefix*suffix"}]
+  object: "prefixxxxxxsuffix"
+  expect: true
+- id: apple-guide-what-the-substituted-wildcard-example-produces
+  predicate: 'SELF LIKE[c] "prefix*suffix"'
+  kind: docs
+  purpose: 'what the substituted wildcard example produces'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: true
+  notes: 'Rendered form given in prose.'
+- id: apple-guide-wildcard-outside-the-arguments-yields-self-like
+  predicate: 'SELF like[c] %@*%@'
+  kind: docs
+  purpose: 'wildcard outside the arguments: yields SELF LIKE[c] "prefix" * "suffix" and evaluation is a runtime error'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: false
+  args: [{"type": "string", "value": "prefix"}, {"type": "string", "value": "suffix"}]
+  object: "prefixxxxxxsuffix"
+  notes: 'Parses (as a multiplication of two strings); evaluation raises.'
+- id: apple-guide-the-predicate-string-the-example-yields-evaluati
+  predicate: 'SELF LIKE[c] "prefix" * "suffix"'
+  kind: docs
+  purpose: 'the predicate string the %@*%@ example yields; evaluating it is a runtime error'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: false
+  object: "prefixxxxxxsuffix"
+  notes: 'Rendered form given in prose; parses, evaluation raises.'
+- id: apple-guide-a-runtime-parse-error-unable-to-parse-the-format
+  predicate: 'SELF like[c] %@*'
+  kind: docs
+  purpose: 'a runtime parse error: Unable to parse the format string "SELF like[c] %@*"'
+  where: 'Creating Predicates (Articles/pCreating.html), String Constants, Variables, and Wildcards'
+  valid: false
+  args: [{"type": "string", "value": "prefix"}]
+- id: apple-guide-a-right-hand-side-that-is-a-variable-expression
+  predicate: 'lastName like[c] $LAST_NAME'
+  kind: docs
+  purpose: 'a right-hand side that is a variable expression; substituting LAST_NAME = Turner gives lastName LIKE[c] "Turner"'
+  where: 'Creating Predicates (Articles/pCreating.html), Creating Predicates Using Predicate Templates'
+  valid: true
+  variables: {"LAST_NAME": "Turner"}
+- id: apple-guide-testing-a-boolean-attribute-with-nsnumber-number
+  predicate: 'anAttribute == %@'
+  kind: docs
+  purpose: 'testing a Boolean attribute with [NSNumber numberWithBool:aBool]'
+  where: 'Creating Predicates (Articles/pCreating.html), Boolean Values'
+  valid: true
+  notes: 'Argument is an NSNumber BOOL; value not given.'
+- id: apple-guide-testing-a-boolean-attribute-for-true
+  predicate: 'anAttribute == YES'
+  kind: docs
+  purpose: 'testing a Boolean attribute for true'
+  where: 'Creating Predicates (Articles/pCreating.html), Boolean Values'
+  valid: true
+- id: apple-guide-you-cannot-use-for-a-property-name-this-evaluate
+  predicate: '%@ like %@'
+  kind: docs
+  purpose: 'you cannot use %@ for a property name: this evaluates to "firstName" like "Adam"'
+  where: 'Creating Predicates (Articles/pCreating.html), Dynamic Property Names'
+  valid: true
+  args: [{"type": "string", "value": "firstName"}, {"type": "string", "value": "Adam"}]
+- id: apple-guide-what-like-evaluates-to-two-string-constants
+  predicate: '"firstName" like "Adam"'
+  kind: docs
+  purpose: 'what %@ like %@ evaluates to: two string constants'
+  where: 'Creating Predicates (Articles/pCreating.html), Dynamic Property Names'
+  valid: true
+  notes: 'Rendered form given in prose.'
+- id: apple-guide-matching-a-null-value-from-a-template-substituti
+  predicate: 'date = $DATE'
+  kind: docs
+  purpose: 'matching a null value from a template: substituting [NSNull null] gives date == <null>'
+  where: 'Creating Predicates (Articles/pCreating.html), Creating Predicates Using Predicate Templates'
+  valid: true
+  variables: {"DATE": null}
+  notes: 'The DATE variable is NSNull; the guide prints the result as date == <null>.'
+- id: apple-guide-the-value-of-key-attributename-equals-the-object
+  predicate: 'attributeName == %@'
+  kind: docs
+  purpose: 'the value of key attributeName equals the object argument'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+  notes: 'Same predicate as: realm-cheatsheet-format-string-summary-object-s-attribute-name-is.'
+- id: apple-guide-the-value-of-key-k-equals-the-object
+  predicate: '%K == %@'
+  kind: docs
+  purpose: 'the value of key %K equals the object %@'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+  notes: 'Same predicate as: apportable-keypathsubstitutionpredicate-k-equals, realm-cheatsheet-format-string-summary-pass-a-string-variable-to.'
+- id: apple-guide-template-the-value-of-key-name-is-in-the-variabl
+  predicate: 'name IN $NAME_LIST'
+  kind: docs
+  purpose: 'template: the value of key name is in the variable $NAME_LIST'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+- id: apple-guide-template-the-constant-name-is-in-name-list
+  predicate: '''name'' IN $NAME_LIST'
+  kind: docs
+  purpose: 'template: the constant ''name'' is in $NAME_LIST'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+  notes: 'Same predicate as: realm-cheatsheet-format-string-summary-checks-if-the-constant-val.'
+- id: apple-guide-template-values-are-substituted-for-both-name-an
+  predicate: '$name IN $NAME_LIST'
+  kind: docs
+  purpose: 'template: values are substituted for both $NAME and $NAME_LIST'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+  notes: 'The guide says $NAME and $NAME_LIST, but the format uses $name; variables are case sensitive.'
+- id: apple-guide-the-value-of-key-k-equals-the-string-literal
+  predicate: '%K == ''%@'''
+  kind: docs
+  purpose: 'the value of key %K equals the string literal %@'
+  where: 'Creating Predicates (Articles/pCreating.html), Format String Summary'
+  valid: true
+- id: apple-guide-evaluatewithobject-of-a-member-of-the-argument-a
+  predicate: 'SELF IN %@'
+  kind: docs
+  purpose: 'evaluateWithObject: of a member of the argument array returns YES'
+  where: 'Using Predicates (Articles/pUsing.html), Evaluating Predicates'
+  valid: true
+  args: [{"type": "array", "value": ["Stig", "Shaffiq", "Chris"]}]
+  object: "Shaffiq"
+  expect: true
+  notes: 'Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-7, realm-cheatsheet-using-self-which-of-my-apartments-owe-the-water.'
+- id: apple-guide-filteredarrayusingpredicate-beginwithb-contains
+  predicate: 'SELF beginswith[c] ''b'''
+  kind: docs
+  purpose: 'filteredArrayUsingPredicate: beginWithB contains { @"Ben" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Nick"
+  expect: false
+- id: apple-guide-filteredarrayusingpredicate-beginwithb-contains-2
+  predicate: 'SELF beginswith[c] ''b'''
+  kind: docs
+  purpose: 'filteredArrayUsingPredicate: beginWithB contains { @"Ben" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Ben"
+  expect: true
+- id: apple-guide-filteredarrayusingpredicate-beginwithb-contains-3
+  predicate: 'SELF beginswith[c] ''b'''
+  kind: docs
+  purpose: 'filteredArrayUsingPredicate: beginWithB contains { @"Ben" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Adam"
+  expect: false
+- id: apple-guide-filteredarrayusingpredicate-beginwithb-contains-4
+  predicate: 'SELF beginswith[c] ''b'''
+  kind: docs
+  purpose: 'filteredArrayUsingPredicate: beginWithB contains { @"Ben" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Melissa"
+  expect: false
+- id: apple-guide-filterusingpredicate-the-array-now-contains-ben
+  predicate: 'SELF contains[c] ''e'''
+  kind: docs
+  purpose: 'filterUsingPredicate: the array now contains { @"Ben", @"Melissa" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Nick"
+  expect: false
+- id: apple-guide-filterusingpredicate-the-array-now-contains-ben-2
+  predicate: 'SELF contains[c] ''e'''
+  kind: docs
+  purpose: 'filterUsingPredicate: the array now contains { @"Ben", @"Melissa" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Ben"
+  expect: true
+- id: apple-guide-filterusingpredicate-the-array-now-contains-ben-3
+  predicate: 'SELF contains[c] ''e'''
+  kind: docs
+  purpose: 'filterUsingPredicate: the array now contains { @"Ben", @"Melissa" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Adam"
+  expect: false
+- id: apple-guide-filterusingpredicate-the-array-now-contains-ben-4
+  predicate: 'SELF contains[c] ''e'''
+  kind: docs
+  purpose: 'filterUsingPredicate: the array now contains { @"Ben", @"Melissa" }'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Arrays'
+  valid: true
+  object: "Melissa"
+  expect: true
+- id: apple-guide-following-a-relationship-with-a-key-path
+  predicate: 'department.name like %@'
+  kind: docs
+  purpose: 'following a relationship with a key path'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Key-Paths'
+  valid: true
+- id: apple-guide-to-many-relationship-departments-with-at-least-o
+  predicate: 'ANY employees.firstName like ''Matthew'''
+  kind: docs
+  purpose: 'to-many relationship: departments with at least one employee named Matthew'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Key-Paths'
+  valid: true
+- id: apple-guide-to-many-relationship-with-a-float-argument
+  predicate: 'ANY employees.salary > %f'
+  kind: docs
+  purpose: 'to-many relationship with a float argument'
+  where: 'Using Predicates (Articles/pUsing.html), Using Predicates with Key-Paths'
+  valid: true
+- id: apple-guide-a-comparison-does-not-match-null-matches-the-ben
+  predicate: 'firstName like %@'
+  kind: docs
+  purpose: 'a comparison does not match null: matches the Ben dictionary'
+  where: 'Using Predicates (Articles/pUsing.html), Using Null Values'
+  valid: true
+  args: [{"type": "string", "value": "Ben"}]
+  object: {"firstName": "Ben", "lastName": "Ballard"}
+  expect: true
+  notes: 'The guide''s Ben dictionary also has birthday = [NSDate dateWithString:@"1972-03-24 10:45:32 +0600"], omitted here. The guide''s Objective-C for the array has typos.'
+- id: apple-guide-a-comparison-does-not-match-null-does-not-match
+  predicate: 'firstName like %@'
+  kind: docs
+  purpose: 'a comparison does not match null: does not match the dictionary with no firstName'
+  where: 'Using Predicates (Articles/pUsing.html), Using Null Values'
+  valid: true
+  args: [{"type": "string", "value": "Ben"}]
+  object: {"lastName": "Turner"}
+  expect: false
+- id: apple-guide-a-greater-than-on-a-missing-date-does-not-match
+  predicate: 'birthday > %@'
+  kind: docs
+  purpose: 'a greater-than on a missing date does not match'
+  where: 'Using Predicates (Articles/pUsing.html), Using Null Values'
+  valid: true
+  args: [{"type": "date", "value": "1970-01-01T00:00:00Z"}]
+  object: {"lastName": "Turner"}
+  expect: false
+  notes: 'The argument is [NSDate dateWithTimeIntervalSince1970:0]. The Ben dictionary (with a 1972 birthday) matches; not recorded because its object needs an NSDate.'
+- id: apple-guide-testing-for-null-explicitly-both-dictionaries-ma
+  predicate: '(firstName == %@) || (firstName = nil)'
+  kind: docs
+  purpose: 'testing for null explicitly: both dictionaries match'
+  where: 'Using Predicates (Articles/pUsing.html), Testing for Null'
+  valid: true
+  args: [{"type": "string", "value": "Ben"}]
+  object: {"lastName": "Turner"}
+  expect: true
+- id: apple-guide-testing-for-null-explicitly-both-dictionaries-ma-2
+  predicate: '(firstName == %@) || (firstName = nil)'
+  kind: docs
+  purpose: 'testing for null explicitly: both dictionaries match'
+  where: 'Using Predicates (Articles/pUsing.html), Testing for Null'
+  valid: true
+  args: [{"type": "string", "value": "Ben"}]
+  object: {"firstName": "Ben", "lastName": "Ballard"}
+  expect: true
+  notes: 'The guide''s Ben dictionary also has birthday = [NSDate dateWithString:@"1972-03-24 10:45:32 +0600"], omitted here. The guide''s Objective-C for the array has typos.'
+- id: apple-guide-a-test-for-null-that-matches-a-null-value-return
+  predicate: 'firstName = nil'
+  kind: docs
+  purpose: 'a test for null that matches a null value returns true: an empty dictionary'
+  where: 'Using Predicates (Articles/pUsing.html), Testing for Null'
+  valid: true
+  object: {}
+  expect: true
+- id: apple-guide-a-test-for-null-that-matches-a-null-value-return-2
+  predicate: 'firstName = nil'
+  kind: docs
+  purpose: 'a test for null that matches a null value returns true: a dictionary holding NSNull'
+  where: 'Using Predicates (Articles/pUsing.html), Testing for Null'
+  valid: true
+  object: {"firstName": null}
+  expect: true
+  notes: 'The value is [NSNull null], recorded as null.'
+- id: apple-guide-fetch-request-predicate-employees-that-earn-more
+  predicate: 'salary > %@'
+  kind: core-data
+  purpose: 'fetch request predicate: employees that earn more than a limit'
+  where: 'Using Predicates (Articles/pUsing.html), Fetch Requests'
+  valid: true
+- id: apple-guide-object-controller-fetch-predicate-for-a-departme
+  predicate: 'name like "Engineering"'
+  kind: docs
+  purpose: 'object controller fetch predicate for a Department'
+  where: 'Using Predicates (Articles/pUsing.html), Object Controllers'
+  valid: true
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "TATACCATGGGCCATCATCATCATCATCATCATCATCATCATCACAG"
+  expect: false
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f-2
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "CGGGATCCCTATCAAGGCACCTCTTCG"
+  expect: false
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f-3
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "CATGCCATGGATACCAACGAGTCCGAAC"
+  expect: false
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f-4
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "CAT"
+  expect: false
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f-5
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "CATCATCATGTCT"
+  expect: true
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f-6
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: docs
+  purpose: 'strings with at least 3 repetitions of CAT not followed by CA: filteredArray contains just ''CATCATCATGTCT'''
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "DOG"
+  expect: false
+  notes: 'Same predicate as: winobjc-matches-stringsfilteredbyregularexpression-one-o.'
+- id: apple-guide-isbn-check-with-an-or-instead-of-a-metacharacter
+  predicate: 'SELF MATCHES ''\\d{10}|\\d{9}[Xx]'''
+  kind: docs
+  purpose: 'ISBN check with an OR instead of a metacharacter in a set: isbnArray contains (123456789X, 987654321x, 1234567890)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "123456789X"
+  expect: true
+  notes: 'Objective-C source is @"SELF MATCHES ''\\\\d{10}|\\\\d{9}[Xx]''"; after one unescape the format has \\d, which the predicate string literal turns into the regex \d.'
+- id: apple-guide-isbn-check-with-an-or-instead-of-a-metacharacter-2
+  predicate: 'SELF MATCHES ''\\d{10}|\\d{9}[Xx]'''
+  kind: docs
+  purpose: 'ISBN check with an OR instead of a metacharacter in a set: isbnArray contains (123456789X, 987654321x, 1234567890)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "987654321x"
+  expect: true
+  notes: 'Objective-C source is @"SELF MATCHES ''\\\\d{10}|\\\\d{9}[Xx]''"; after one unescape the format has \\d, which the predicate string literal turns into the regex \d.'
+- id: apple-guide-isbn-check-with-an-or-instead-of-a-metacharacter-3
+  predicate: 'SELF MATCHES ''\\d{10}|\\d{9}[Xx]'''
+  kind: docs
+  purpose: 'ISBN check with an OR instead of a metacharacter in a set: isbnArray contains (123456789X, 987654321x, 1234567890)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "1234567890"
+  expect: true
+  notes: 'Objective-C source is @"SELF MATCHES ''\\\\d{10}|\\\\d{9}[Xx]''"; after one unescape the format has \\d, which the predicate string literal turns into the regex \d.'
+- id: apple-guide-isbn-check-with-an-or-instead-of-a-metacharacter-4
+  predicate: 'SELF MATCHES ''\\d{10}|\\d{9}[Xx]'''
+  kind: docs
+  purpose: 'ISBN check with an OR instead of a metacharacter in a set: isbnArray contains (123456789X, 987654321x, 1234567890)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "12345X"
+  expect: false
+  notes: 'Objective-C source is @"SELF MATCHES ''\\\\d{10}|\\\\d{9}[Xx]''"; after one unescape the format has \\d, which the predicate string literal turns into the regex \d.'
+- id: apple-guide-isbn-check-with-an-or-instead-of-a-metacharacter-5
+  predicate: 'SELF MATCHES ''\\d{10}|\\d{9}[Xx]'''
+  kind: docs
+  purpose: 'ISBN check with an OR instead of a metacharacter in a set: isbnArray contains (123456789X, 987654321x, 1234567890)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Regular Expressions'
+  valid: true
+  object: "1234567890X"
+  expect: false
+  notes: 'Objective-C source is @"SELF MATCHES ''\\\\d{10}|\\\\d{9}[Xx]''"; after one unescape the format has \\d, which the predicate string literal turns into the regex \d.'
+- id: apple-guide-performance-a-regular-expression-before-a-simple
+  predicate: '( title matches .*mar[1-10] ) OR ( type = 1 )'
+  kind: docs
+  purpose: 'performance: a regular expression before a simple test (do not do this)'
+  where: 'Using Predicates (Articles/pUsing.html), Performance Considerations'
+  valid: true
+  notes: 'The regular expression is not quoted, so this is very likely a parse error as written; the guide presents it as a working predicate.'
+- id: apple-guide-performance-the-simple-test-first-so-the-regex-r
+  predicate: '( type = 1 ) OR ( title matches .*mar[1-10] )'
+  kind: docs
+  purpose: 'performance: the simple test first, so the regex runs only if it is false'
+  where: 'Using Predicates (Articles/pUsing.html), Performance Considerations'
+  valid: true
+  notes: 'Unquoted regular expression, as in the guide; very likely a parse error as written.'
+- id: apple-guide-joins-testing-object-equality-is-cheaper-than-a
+  predicate: 'department == %@'
+  kind: docs
+  purpose: 'joins: testing object equality is cheaper than a property of the related object'
+  where: 'Using Predicates (Articles/pUsing.html), Using Joins'
+  valid: true
+- id: apple-guide-structure-compound-predicates-to-avoid-a-join-un
+  predicate: 'firstName beginswith[cd] ''Matt'' AND (ANY directreports.paygrade <= 7)'
+  kind: docs
+  purpose: 'structure compound predicates to avoid a join unless the first test succeeds (preferred)'
+  where: 'Using Predicates (Articles/pUsing.html), Using Joins'
+  valid: true
+- id: apple-guide-the-less-efficient-order-of-the-same-compound-pr
+  predicate: '(ANY directreports.paygrade <= 7) AND (firstName beginswith[cd] ''Matt'')'
+  kind: docs
+  purpose: 'the less efficient order of the same compound predicate'
+  where: 'Using Predicates (Articles/pUsing.html), Using Joins'
+  valid: true
+- id: apple-guide-spotlight-s-form-of-case-and-diacritic-insensiti
+  predicate: 'myAttribute == ''foo''cd'
+  kind: spotlight
+  purpose: 'Spotlight''s form of case and diacritic insensitivity: markers after the value'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html)'
+  valid: unknown
+  notes: 'Spotlight (MDQuery) syntax, contrasted with NSPredicate; the guide does not say NSPredicate rejects it.'
+- id: apple-guide-nspredicate-s-form-options-on-the-operator
+  predicate: 'myAttribute like[cd] ''foo'''
+  kind: docs
+  purpose: 'NSPredicate''s form: options on the operator'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html)'
+  valid: true
+- id: apple-guide-spotlight-s-is-substring-of-with-a-glob-value
+  predicate: 'myAttribute = ''*foo*'''
+  kind: spotlight
+  purpose: 'Spotlight''s is-substring-of with a glob value'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html)'
+  valid: unknown
+  notes: 'Spotlight syntax; in NSPredicate this is a plain equality with the string *foo*.'
+- id: apple-guide-nspredicate-s-substring-test
+  predicate: 'myAttribute contains ''foo'''
+  kind: docs
+  purpose: 'NSPredicate''s substring test'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html)'
+  valid: true
+- id: apple-guide-a-query-string-from-a-saved-finder-search-as-spo
+  predicate: "(((* = \"FooBar*\"wcd) || (kMDItemTextContent = \"FooBar*\"cd))\n    && (kMDItemContentType != com.apple.mail.emlx)\n    && (kMDItemContentType != public.vcard))"
+  kind: spotlight
+  purpose: 'a query string from a saved Finder search, as Spotlight stores it'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html), Creating a Predicate Format String From a Spotlight Search in Finder'
+  valid: unknown
+  notes: 'Finder/Spotlight raw query syntax, multi-line as shown. The guide says converting it means not starting with * and using LIKE.'
+- id: apple-guide-the-finder-query-converted-to-an-nspredicate-for
+  predicate: "((kMDItemTextContent LIKE[cd] \"FooBar\")\n    && (kMDItemContentType != \"com.apple.mail.emlx\")\n    && (kMDItemContentType != \"public.vcard\"))"
+  kind: spotlight
+  purpose: 'the Finder query converted to an NSPredicate format string for NSMetadataQuery'
+  where: 'Comparison of NSPredicate and Spotlight Query Strings (Articles/pSpotlightComparison.html), Creating a Predicate Format String From a Spotlight Search in Finder'
+  valid: true
+  notes: 'Multi-line as shown on the page.'

@@ -1,0 +1,272 @@
+# Example predicates: Jamf Protect unified log filters (jamf/jamfprotect), jamf/aftermath default predicates, and the Jamf Protect Administrator's Guide. See README.md.
+source:
+  name: 'jamf/jamfprotect unified_log_filters'
+  url: 'https://github.com/jamf/jamfprotect/tree/main/unified_log_filters'
+  license: 'MIT'
+  revision: '99982347'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-jamf-protect-airdrop-transfer-outbound
+  predicate: 'subsystem == "com.apple.sharing" AND process == "AirDrop" AND processImagePath BEGINSWITH "/System/Library" AND eventMessage BEGINSWITH "Successfully issued sandbox extension for"'
+  kind: unified-log
+  purpose: 'Airdrop Transfer Outbound: This Unified Log filter may be used to report on outbound AirDrop file transfers from the Mac, this filter functions by monitoring logging from an AirDrop process spawning from a valid location and a logged string known to indicate an outbound file transfer was offered.'
+  where: 'unified_log_filters/airdrop_transfer_outbound.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, process, processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-application-firewall-logging
+  predicate: 'subsystem == "com.apple.alf"'
+  kind: unified-log
+  purpose: 'Application Firewall Logging: This Unified Log filter may be used to report on logging from the Application Firewall in macOS. this filter functions by monitoring logging from the com.apple.alf subsystem.'
+  where: 'unified_log_filters/application_firewall_logging.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem.'
+- id: ul-jamf-protect-bluetooth-file-exchange-transfer-outbound
+  predicate: 'process == "Bluetooth File Exchange" AND eventMessage CONTAINS[c] "[sendFile]:"'
+  kind: unified-log
+  purpose: 'Bluetooth File Exchange Transfer Outbound: This Unified Log filter may be used to report on outbound Bluetooth File Exchange file transfers from the Mac. this filter functions by monitoring logging from an Bluetooth File Exchange process spawning from a valid location and a logged string known to indicate an outbound file transfer was initiated.'
+  where: 'unified_log_filters/bluetooth_file_exchange_transfer_outbound.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-cloud-idp-authentication-bypass-and-local-user-authentication
+  predicate: 'subsystem == "com.jamf.connect.login" AND eventMessage CONTAINS[c] "Local auth success, allowing login for user"'
+  kind: unified-log
+  purpose: 'Cloud iDP Authentication bypass and Local User Authentication'
+  where: 'unified_log_filters/jamf_connect/cloud_idp_authentication_bypass_and_local_user_authentication.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-gha-jamfconnect-2.'
+- id: ul-jamf-protect-failed-authentication-via-jc
+  predicate: 'process == "Jamf Connect" AND eventMessage CONTAINS[c] "Authentication failed"'
+  kind: unified-log
+  purpose: 'Failed Authentication through Jamf Connect'
+  where: 'unified_log_filters/jamf_connect/failed_authentication_via_jc.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-gha-jamfconnect-3.'
+- id: ul-jamf-protect-local-password-change-via-jc-attempt
+  predicate: 'process == Jamf Connect AND subsystem == com.jamf.connect AND category == OpenDirectory AND eventMessage CONTAINS Attempting to change password for:'
+  kind: unified-log
+  purpose: 'Local Password Change through Jamf Connect Attempt'
+  where: 'unified_log_filters/jamf_connect/local_password_change_via_jc_attempt.yaml'
+  valid: true
+  notes: 'Unlike its siblings (failure, success) the string values are not quoted at all, so NSPredicate reads `Jamf Connect`, `com.jamf.connect`, `OpenDirectory` and `Attempting to change password for:` as key paths and stray words; the jamf/jamfconnect repo copy quotes them. Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Bare words NSPredicate reads as key paths: Jamf, Connect, com.jamf.connect, OpenDirectory, Attempting, to, change, password.'
+- id: ul-jamf-protect-local-password-change-via-jc-failure
+  predicate: 'process == "Jamf Connect" AND subsystem == "com.jamf.connect" AND category == "OpenDirectory" AND eventMessage CONTAINS "Password change failed"'
+  kind: unified-log
+  purpose: 'Local Password Change through Jamf Connect Failure'
+  where: 'unified_log_filters/jamf_connect/local_password_change_via_jc_failure.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-gha-jamfconnect-5.'
+- id: ul-jamf-protect-local-password-change-via-jc-success
+  predicate: 'process == "Jamf Connect" AND subsystem == "com.jamf.connect" AND category == "OpenDirectory" AND eventMessage CONTAINS "Succesfully changed password for:"'
+  kind: unified-log
+  purpose: 'Local Password Change through Jamf Connect Success'
+  where: 'unified_log_filters/jamf_connect/local_password_change_via_jc_success.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-gha-jamfconnect-6.'
+- id: ul-jamf-protect-local-password-sync-via-jc-menu-bar-failure
+  predicate: 'process == "Jamf Connect" AND eventMessage CONTAINS[c] "Error: noSavedCredentials"'
+  kind: unified-log
+  purpose: 'Local Password Sync through Jamf Connect MenuBar Failure'
+  where: 'unified_log_filters/jamf_connect/local_password_sync_via_jc_menu_bar_failure.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-gha-jamfconnect-7.'
+- id: ul-jamf-protect-mfa-through-jc-login-window-failure
+  predicate: 'subsystem == "com.jamf.connect.login" AND eventMessage CONTAINS[c] "completeAuthFailed(shortName:isOtpRunning:error:completion"'
+  kind: unified-log
+  purpose: 'MFA Through Jamf Connect LoginWindow Failure'
+  where: 'unified_log_filters/jamf_connect/mfa_through_jc_login_window_failure.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-privilege-elevation-all
+  predicate: 'subsystem BEGINSWITH "com.jamf.connect.daemon" && category == "PrivilegeElevation"'
+  kind: unified-log
+  purpose: 'Privilege Elevation Through Jamf Connect'
+  where: 'unified_log_filters/jamf_connect/privilege_elevation_all.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, category.'
+- id: ul-jamf-protect-privilege-elevation-elevate-and-demote
+  predicate: 'subsystem BEGINSWITH "com.jamf.connect.daemon" && category == "PrivilegeElevation" && (eventMessage CONTAINS "Added user" OR eventMessage CONTAINS "Removed user")'
+  kind: unified-log
+  purpose: 'Privilege Elevation Through Jamf Connect'
+  where: 'unified_log_filters/jamf_connect/privilege_elevation_elevate_and_demote.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-jamf-pro-management-binary-logging
+  predicate: 'subsystem == "com.jamf.management.binary" AND process == "jamf" AND processImagePath == "/usr/local/jamf/bin/jamf"'
+  kind: unified-log
+  purpose: 'Jamf Pro Management Binary Logging'
+  where: 'unified_log_filters/jamf_pro/jamf_pro_management_binary_logging.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, process, processImagePath.'
+- id: ul-jamf-protect-jamf-pro-management-framework-removal
+  predicate: 'subsystem == "com.jamf.management.binary" AND process == "jamf" AND processImagePath == "/usr/local/jamf/bin/jamf" AND (eventMessage CONTAINS "Removing JAMF Preferences file" OR eventMessage CONTAINS "Removing JAMF Daemon Log files" OR eventMessage CONTAINS "Removing self service" OR eventMessage CONTAINS "Removing scheduled tasks")'
+  kind: unified-log
+  purpose: 'Jamf Pro Management Framework Removal'
+  where: 'unified_log_filters/jamf_pro/jamf_pro_management_framework_removal.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, process, processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-jamf-trust-disabled
+  predicate: 'processImagePath ENDSWITH[c] "Jamf Trust" AND eventMessage contains[c] "WGLOG: Tunnel deactivation succeeded."'
+  kind: unified-log
+  purpose: 'Jamf Trust Disabled'
+  where: 'unified_log_filters/jamf_trust/jamf_trust_disabled.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-jamf-trust-enabled
+  predicate: 'processImagePath ENDSWITH[c] "Jamf Trust" AND eventMessage contains[c] "WGLOG: Tunnel activation succeeded."'
+  kind: unified-log
+  purpose: 'Jamf Trust Enabled'
+  where: 'unified_log_filters/jamf_trust/jamf_trust_enabled.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-lock-screen-unlock-failure
+  predicate: 'processImagePath BEGINSWITH "/System/Library/CoreServices" AND process == "loginwindow" AND eventMessage CONTAINS[c] "INCORRECT"'
+  kind: unified-log
+  purpose: 'Lock Screen Unlock Failure'
+  where: 'unified_log_filters/lock_screen_unlock_failure.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: processImagePath, process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-mdm-profile-manual-removal
+  predicate: 'subsystem == "com.apple.ManagedClient" AND eventMessage CONTAINS "Removed configuration profile: MDM Profile" AND eventMessage CONTAINS "Source: Manual"'
+  kind: unified-log
+  purpose: 'MDM Profile Manual Removal'
+  where: 'unified_log_filters/mdm_profile_manual_removal.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-modifications-dns-settings
+  predicate: 'subsystem == "com.apple.networkextension" and process == "nehelper" and eventMessage CONTAINS "DNS settings are enabled" OR subsystem == "com.apple.networkextension" and process == "nesessionmanager" and eventMessage contains "status changed to disconnected, last stop reason Configuration was disabled"'
+  kind: unified-log
+  purpose: 'Modification of DNS Settings'
+  where: 'unified_log_filters/modifications_dns_settings.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Mixes lower-case and/OR without parentheses: AND binds tighter, giving (A and B and C) OR (D and E and F), which looks intended. Relies on: subsystem, process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-root-user-enabled-or-password-changed
+  predicate: 'processImagePath == "/usr/libexec/opendirectoryd" AND process == "opendirectoryd" AND subsystem == "com.apple.opendirectoryd" AND eventMessage CONTAINS "Password changed for root"'
+  kind: unified-log
+  purpose: 'Root user Enabled or Password Changed'
+  where: 'unified_log_filters/root_user_enabled_or_password_changed.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: processImagePath, process, subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-protect-sap-privileges-user-rights-elevations-and-demotions
+  predicate: 'process == "corp.sap.privileges.helper" AND eventMessage CONTAINS "SAPCorp"'
+  kind: unified-log
+  purpose: 'SAP Privileges User Rights Elevations and Demotions'
+  where: 'unified_log_filters/third_party/sap_privileges_user_rights_elevations_and_demotions.yaml'
+  valid: true
+  notes: 'The YAML file writes `predicate: "..."` with the inner double quotes unescaped, so the file is not valid YAML; the predicate is the text between the first and last double quote on the line. Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+- id: ul-jamf-aftermath-login
+  predicate: 'process == "logind"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "login"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:22, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: process.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-tcc
+  predicate: 'process == "tccd"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "tcc"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:23, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: process.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-ssh
+  predicate: 'process == "sshd"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "ssh"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:24, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: process. Same predicate as: ul-ghs-soc-investigations-1.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-failed-sudo
+  predicate: 'process == "sudo" and eventMessage CONTAINS "TTY" AND eventMessage CONTAINS "3 incorrect password attempts"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "failed_sudo"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:25, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-manual-configuration-profile-install
+  predicate: 'subsystem == "com.apple.ManagedClient" AND process == "mdmclient" AND category == "MDMDaemon" and eventMessage CONTAINS "Installed configuration profile:" AND eventMessage CONTAINS "Source: Manual"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "manual_configuration_profile_install"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:26, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: subsystem, process, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-screensharing
+  predicate: '(process == "screensharingd" || process == "ScreensharingAgent")'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "screensharing"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:27, defaultPredicates'
+  valid: true
+  notes: 'Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: process.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-xprotect-remediator
+  predicate: 'subsystem == "com.apple.XProtectFramework.PluginAPI"  && category == "XPEvent.structured"'
+  kind: unified-log
+  purpose: 'Aftermath default unified log predicate "xprotect_remediator"'
+  where: 'unifiedlogs/UnifiedLogModule.swift:28, defaultPredicates'
+  valid: true
+  notes: 'Two spaces before `&&`, as in the source. Same predicate as ul-blog-ecl-2025-xpr up to spacing. Swift dictionary value, unescaped from the string literal; aftermath runs `log show ... -predicate ''<predicate>''`. Relies on: subsystem, category.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-aftermath-readme-login-events
+  predicate: 'processImagePath contains "loginwindow" and eventMessage contains "com.apple.sessionDidLogin'
+  kind: unified-log
+  purpose: 'Example external predicate file entry `login_events`: all login events'
+  where: 'README.md:62, External Unified Log Predicates'
+  valid: true
+  notes: 'The README example is missing the closing double quote after com.apple.sessionDidLogin (the format is `name: predicate`, one per line). Relies on: processImagePath, eventMessage.'
+  source:
+    name: 'jamf/aftermath'
+    url: 'https://github.com/jamf/aftermath'
+    license: 'MIT'
+    revision: 'd076614c'
+    retrieved: '2026-12-11'
+- id: ul-jamf-protect-docs-airdrop
+  predicate: 'process = ''sharingd'' and subsystem = ''com.apple.sharing'' and category = ''AirDrop'' and composedMessage BEGINSWITH[cd] ''startSending'' and logType=''info'''
+  kind: unified-log
+  purpose: 'Outbound AirDrop transfers, as a predicate-based filter for a Jamf Protect Unified Log Filter'
+  where: 'Creating a Predicate-Based Filter, step 4 example'
+  valid: true
+  notes: 'The guide''s step 5 example passes it to `log stream --predicate` without any shell quotes, which would not work as typed. `logType=''info''` compares to a quoted string. Relies on: process, subsystem, category, composedMessage, logType.'
+  source:
+    name: 'Jamf Protect Administrator''s Guide: Configuring Unified Log Filters'
+    url: 'https://docs.jamf.com/jamf-protect/administrator-guide/Configuring_Unified_Log_Filters.html'
+    license: 'copyright Jamf, quoted for testing'
+    revision: 'page as served 2026-12-11'
+    retrieved: '2026-12-11'

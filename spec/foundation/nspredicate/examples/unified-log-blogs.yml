@@ -1,0 +1,1185 @@
+# Example predicates: blogs and vendor articles on unified log predicates (The Eclectic Light Company, Der Flounder, Scripting OS X, Mr. Macintosh, Objective-See, Iru, Apple Education Community, Mac Mini Vault, Full Metal Mac). See README.md.
+source:
+  name: 'Mac admin and security blogs (per entry)'
+  url: 'https://eclecticlight.co/'
+  license: 'per entry'
+  revision: 'per entry (post date)'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-blog-ecl-2016-tm-subsystem
+  predicate: 'subsystem == "com.apple.TimeMachine"'
+  kind: unified-log
+  purpose: 'Show Time Machine log entries (log show --info)'
+  where: 'post body, first log show example'
+  valid: true
+  notes: 'The page also prints the log tool echo `Filtering the log data using "subsystem == "com.apple.TimeMachine""`. Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Welcome to macOS Sierra''s new Console: it''s buried in Terminal'
+    url: 'https://eclecticlight.co/2016/09/29/welcome-to-macos-sierras-new-console-its-buried-in-terminal/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-09-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-finder
+  predicate: 'subsystem == "com.apple.Finder"'
+  kind: unified-log
+  purpose: 'Show Finder log entries'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Welcome to macOS Sierra''s new Console: it''s buried in Terminal'
+    url: 'https://eclecticlight.co/2016/09/29/welcome-to-macos-sierras-new-console-its-buried-in-terminal/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-09-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-tm-sender-cd
+  predicate: 'senderImagePath contains[cd] "TimeMachine"'
+  kind: unified-log
+  purpose: 'Stream entries whose sender image path contains TimeMachine, case and diacritic insensitive'
+  where: 'post body, log stream --style syslog example'
+  valid: true
+  notes: 'Relies on: senderImagePath.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Welcome to macOS Sierra''s new Console: it''s buried in Terminal'
+    url: 'https://eclecticlight.co/2016/09/29/welcome-to-macos-sierras-new-console-its-buried-in-terminal/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-09-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-msgtype-error
+  predicate: 'messageType == error'
+  kind: unified-log
+  purpose: 'Show only entries classified as errors in a time window'
+  where: 'post body, log show --start/--end example'
+  valid: true
+  notes: 'Bare `error` is a log tool constant (16). Relies on: messageType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Using the logs in Sierra: some practical tips'
+    url: 'https://eclecticlight.co/2016/10/01/using-the-logs-in-sierra-some-practical-tips/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-boot-time
+  predicate: 'eventMessage contains "BOOT_TIME"'
+  kind: unified-log
+  purpose: 'Find boot times'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Using the logs in Sierra: some practical tips'
+    url: 'https://eclecticlight.co/2016/10/01/using-the-logs-in-sierra-some-practical-tips/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-system-wake
+  predicate: 'eventMessage contains "System Wake"'
+  kind: unified-log
+  purpose: 'Find wake events'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Using the logs in Sierra: some practical tips'
+    url: 'https://eclecticlight.co/2016/10/01/using-the-logs-in-sierra-some-practical-tips/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-error-company
+  predicate: '(messageType == error) and (subsystem == "com.company.product")'
+  kind: unified-log
+  purpose: 'Errors from a given product subsystem'
+  where: 'post body, last example'
+  valid: true
+  notes: 'Parenthesised numeric key: the 2017 post (ul-blog-ecl-2017-paren-numeric) reports that the log tool returned nothing for this shape. Relies on: messageType, subsystem; bare constant error.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Using the logs in Sierra: some practical tips'
+    url: 'https://eclecticlight.co/2016/10/01/using-the-logs-in-sierra-some-practical-tips/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2016-launchd-inline
+  predicate: 'eventMessage contains "launchd"'
+  kind: unified-log
+  purpose: 'Selects entries where the message content contains the string launchd (prose example of the eventMessage key)'
+  where: 'post body, list of keys'
+  valid: true
+  notes: 'Written inline in prose, not after --predicate. Relies on: eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Using the logs in Sierra: some practical tips'
+    url: 'https://eclecticlight.co/2016/10/01/using-the-logs-in-sierra-some-practical-tips/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-tm-backup
+  predicate: 'subsystem == "com.apple.TimeMachine" && eventMessage CONTAINS[c] "backup"'
+  kind: unified-log
+  purpose: 'Entries from the Time Machine subsystem whose message includes (case insensitive) "backup"'
+  where: 'Example filters'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-backupd
+  predicate: 'processImagePath CONTAINS[c] "backupd" && eventMessage CONTAINS[c] "backup"'
+  kind: unified-log
+  purpose: 'The same set of entries without using a subsystem identifier'
+  where: 'Example filters'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-powerd
+  predicate: 'processImagePath CONTAINS[c] "powerd" && eventMessage CONTAINS[c] "battery"'
+  kind: unified-log
+  purpose: 'Messages from the powerd process which contain (case insensitive) ''battery'''
+  where: 'Example filters'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-kernel-bt
+  predicate: 'processImagePath CONTAINS[c] "kernel" && eventMessage CONTAINS[c] "bluetooth"'
+  kind: unified-log
+  purpose: 'Messages from the kernel concerning Bluetooth'
+  where: 'Example filters'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-apsd-sleep
+  predicate: 'processImagePath CONTAINS[c] "apsd" && eventMessage CONTAINS[c] "sleep"'
+  kind: unified-log
+  purpose: 'Messages concerning preparations for sleep, from the apsd daemon'
+  where: 'Example filters'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-primer-curly-comment
+  predicate: 'subsystem == “com.apple.TimeMachine” && eventMessage CONTAINS[c] “backup”'
+  kind: unified-log
+  purpose: 'Reader comment pasting the primer example into Terminal'
+  where: 'comments, a reader (alex) quoting his Terminal session'
+  valid: unknown
+  notes: 'In the comment the blog software turned every quote into a curly quote and `--` into an en-dash; the text between the curly single quotes is recorded as is. NSPredicate has no curly-quote string syntax, so this is a near miss of ul-blog-ecl-primer-tm-backup. Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Bare words NSPredicate reads as key paths: com.apple.TimeMachine, backup.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): log: a primer on predicates'
+    url: 'https://eclecticlight.co/2016/10/17/log-a-primer-on-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2016-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-swift-k-format
+  predicate: '%K == ''com.apple.TimeMachine'''
+  kind: unified-log
+  purpose: 'Build a log predicate in Swift with NSPredicate(format:argumentArray:) so that its predicateFormat is subsystem == "com.apple.TimeMachine"'
+  where: 'Command predicates, using NSPredicate'
+  valid: true
+  args:
+    - type: 'keypath'
+      value: 'subsystem'
+  notes: 'Swift: `NSPredicate(format: "%K == ''com.apple.TimeMachine''", argumentArray: ["subsystem"])`. The post says the resulting predicateFormat is `subsystem == "com.apple.TimeMachine"`. Relies on: subsystem (via %K).'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Lessons from Swift 2: processes, running commands, predicates, playgrounds'
+    url: 'https://eclecticlight.co/2017/01/17/lessons-from-swift-2-processes-running-commands-predicates-playgrounds/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-01-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-msgtype-info
+  predicate: 'messageType == info'
+  kind: unified-log
+  purpose: 'All entries whose level is Info; identical in meaning to messageType == 1'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Bare `info` is a log tool constant (1); case-sensitive. Relies on: messageType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-msgtype-1
+  predicate: 'messageType == 1'
+  kind: unified-log
+  purpose: 'Same as messageType == info, using the numeric value'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Relies on: messageType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-eventtype-create
+  predicate: 'eventType == activityCreateEvent'
+  kind: unified-log
+  purpose: 'Activity creation events; identical in meaning to eventType == 513'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Bare `activityCreateEvent` is a log tool constant (513). Relies on: eventType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-eventtype-513
+  predicate: 'eventType == 513'
+  kind: unified-log
+  purpose: 'Same as eventType == activityCreateEvent, numeric'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Relies on: eventType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-msgtype-string
+  predicate: 'messageType == "info"'
+  kind: unified-log
+  purpose: 'Passing a level as a string: will not result in an error, but no log entries will be returned'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'The source says it parses (no error) but matches nothing, because messageType is numeric in the log store. Relies on: messageType.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-error-c
+  predicate: 'eventMessage CONTAINS[c] "error"'
+  kind: unified-log
+  purpose: 'Other keys must be passed as strings, e.g. this message search'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-msgtype-contains
+  predicate: 'messageType CONTAINS[c] info'
+  kind: unified-log
+  purpose: 'A string operator on the numeric messageType: will not return an error, but will not return any results either'
+  where: 'messageType and eventType values'
+  valid: true
+  notes: 'Parses per the source but matches nothing. Relies on: messageType; bare constant info.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-paren-strings
+  predicate: '(subsystem == "com.apple.TimeMachine") && (eventMessage CONTAINS[c] "backup")'
+  kind: unified-log
+  purpose: 'Predicates with only string keys work normally with parentheses'
+  where: 'Bug in parsing predicates'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-paren-numeric
+  predicate: '(subsystem == "com.apple.TimeMachine") && (messageType == info)'
+  kind: unified-log
+  purpose: 'A numeric key inside parentheses: no error, but no log entries are returned (log tool bug at the time)'
+  where: 'Bug in parsing predicates'
+  valid: true
+  notes: 'Same meaning as ul-blog-ecl-2017-noparen in NSPredicate; the source reports the log tool of macOS 10.12 returned nothing for this form. Relies on: subsystem, messageType; bare constant info.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-noparen
+  predicate: 'subsystem == "com.apple.TimeMachine" && messageType == info'
+  kind: unified-log
+  purpose: 'The workaround: the same predicate without parentheses works'
+  where: 'Bug in parsing predicates'
+  valid: true
+  notes: 'Relies on: subsystem, messageType; bare constant info.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Bugs in the documentation of the log command, and in its handling of predicates'
+    url: 'https://eclecticlight.co/2017/06/26/bugs-in-the-documentation-of-the-log-command-and-in-its-handling-of-predicates/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-06-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2017-tm-four-terms
+  predicate: 'subsystem == "com.apple.TimeMachine" || eventMessage CONTAINS[c] "backup" || eventMessage CONTAINS[c] "Time Machine" || eventMessage CONTAINS[c] "TimeMachine"'
+  kind: unified-log
+  purpose: 'All messages from the Time Machine subsystem, or whose eventMessage contains backup, TimeMachine, or Time Machine (a saved predicate in Consolation)'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Looking in the log: predicates, filters, regex and find'
+    url: 'https://eclecticlight.co/2017/08/03/looking-in-the-log-predicates-filters-regex-and-find/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2017-08-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2022-softwareupdate
+  predicate: 'subsystem == "com.apple.MobileSoftwareUpdate" || subsystem == "com.apple.mobileassetd" || subsystem == "com.apple.SoftwareUpdate"'
+  kind: unified-log
+  purpose: 'Software Update entries across its several subsystems'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Explainer: subsystems'
+    url: 'https://eclecticlight.co/2022/08/27/explainer-subsystems/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2022-08-27'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2023-ls-rb
+  predicate: 'subsystem == "com.apple.launchservices" || subsystem == "com.apple.runningboard"'
+  kind: unified-log
+  purpose: 'LaunchServices entries combined with RunningBoard in a compound predicate'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Log literacy: reducing log entries shown'
+    url: 'https://eclecticlight.co/2023/01/31/log-literacy-reducing-log-entries-shown/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2023-01-31'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2023-wm-appkit
+  predicate: 'subsystem == "com.apple.windowmanagement" || subsystem == "com.apple.AppKit"'
+  kind: unified-log
+  purpose: 'Window management and AppKit entries, as a custom Ulbow predicate'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Log literacy: extending Ulbow with predicates, filters, styles'
+    url: 'https://eclecticlight.co/2023/03/10/log-literacy-extending-ulbow-with-predicates-filters-styles/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2023-03-10'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-das
+  predicate: 'subsystem == "com.apple.duetactivityscheduler"'
+  kind: unified-log
+  purpose: 'Entries from DAS (Duet Activity Scheduler)'
+  where: 'basic examples'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): A primer on predicates for LogUI'
+    url: 'https://eclecticlight.co/2025/04/03/a-primer-on-predicates-for-logui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-xpc-c
+  predicate: 'subsystem CONTAINS[c] "com.apple.xpc"'
+  kind: unified-log
+  purpose: 'Any subsystem containing com.apple.xpc, which includes com.apple.xpc.activity'
+  where: 'basic examples'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): A primer on predicates for LogUI'
+    url: 'https://eclecticlight.co/2025/04/03/a-primer-on-predicates-for-logui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-das-cts
+  predicate: 'subsystem == "com.apple.duetactivityscheduler" OR subsystem CONTAINS "com.apple.xpc"'
+  kind: unified-log
+  purpose: 'Scheduling and dispatch of background activities by DAS and CTS'
+  where: 'Building complex predicates'
+  valid: true
+  notes: 'Also given in the 2025-02-05 post on background scheduling. Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): A primer on predicates for LogUI'
+    url: 'https://eclecticlight.co/2025/04/03/a-primer-on-predicates-for-logui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-xpr
+  predicate: 'subsystem == "com.apple.XProtectFramework.PluginAPI" AND category == "XPEvent.structured"'
+  kind: unified-log
+  purpose: 'Reports posted by XProtect Remediator'
+  where: 'Building complex predicates'
+  valid: true
+  notes: 'Same predicate as jamf/aftermath xprotect_remediator up to spacing and && (see ul-jamf-aftermath-xprotect-remediator). Relies on: subsystem, category.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): A primer on predicates for LogUI'
+    url: 'https://eclecticlight.co/2025/04/03/a-primer-on-predicates-for-logui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-tm-overview
+  predicate: 'subsystem == "com.apple.TimeMachine" OR (subsystem == "com.apple.duetactivityscheduler" AND eventMessage CONTAINS[c] "Rescoring all") OR (subsystem == "com.apple.xpc.activity" AND eventMessage CONTAINS[c] "com.apple.backupd-auto") OR eventMessage CONTAINS[c] "backup" OR eventMessage CONTAINS[c] "Time Machine" OR eventMessage CONTAINS[c] "TimeMachine"'
+  kind: unified-log
+  purpose: 'A good overview of Time Machine entries across subsystems and messages'
+  where: 'Building complex predicates'
+  valid: true
+  notes: 'The post prints it over five lines and says not to break it in the predicate itself, so it is recorded joined with single spaces. Relies on: subsystem, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): A primer on predicates for LogUI'
+    url: 'https://eclecticlight.co/2025/04/03/a-primer-on-predicates-for-logui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-typo-bar-c
+  predicate: 'subsystem == "com.apple.duetactivityscheduler" OR subsystem CONTAINS|c] "com.apple.xpc"'
+  kind: unified-log
+  purpose: 'Entries with a subsystem of precisely com.apple.duetactivityscheduler together with those whose subsystem contains com.apple.xpc'
+  where: 'post body'
+  valid: true
+  notes: 'Typo on the page: `CONTAINS|c]` for `CONTAINS[c]`. Recorded as written. Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): LogUI build 37 now has more power for browsing the log'
+    url: 'https://eclecticlight.co/2025/04/01/logui-build-37-now-has-more-power-for-browsing-the-log/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-04-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-lingon
+  predicate: 'subsystem CONTAINS[c] "com.peterborgapps" OR processImagePath CONTAINS[c] "lingon" OR senderImagePath CONTAINS[c] "lingon" OR eventMessage CONTAINS[c] "lingon"'
+  kind: unified-log
+  purpose: 'Everything in the log that might relate to the Lingon app (author reply to a reader)'
+  where: 'comments, reply by Howard Oakley'
+  valid: true
+  notes: 'Relies on: subsystem, processImagePath, senderImagePath, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): LogUI log browser build 31 has better filters'
+    url: 'https://eclecticlight.co/2025/03/20/logui-log-browser-build-31-has-better-filters/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-03-20'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-runningboard-assertion
+  predicate: 'subsystem == "com.apple.runningboard" AND message CONTAINS "Acquiring assertion t"'
+  kind: unified-log
+  purpose: 'RunningBoard entries about acquiring assertions'
+  where: 'post body'
+  valid: true
+  notes: '`message` is a shorthand field name, not a key in `log help predicates`. Relies on: subsystem, message.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Last Week on My Mac: Search and you''ll find'
+    url: 'https://eclecticlight.co/2025/08/03/last-week-on-my-mac-search-and-youll-find/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-08-03'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2026-xprotectframework
+  predicate: 'subsystem == "com.apple.XProtectFramework"'
+  kind: unified-log
+  purpose: 'XProtect entries over the last 30 days (a command an AI chatbot suggested, discussed in the post)'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Why does AI tell you to use Terminal so much?'
+    url: 'https://eclecticlight.co/2026/03/11/why-does-ai-tell-you-to-use-terminal-so-much/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2026-03-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2026-remediat
+  predicate: 'eventMessage CONTAINS "remediat"'
+  kind: unified-log
+  purpose: 'Messages mentioning remediation over the last 365 days (AI-suggested command discussed in the post)'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Why does AI tell you to use Terminal so much?'
+    url: 'https://eclecticlight.co/2026/03/11/why-does-ai-tell-you-to-use-terminal-so-much/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2026-03-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2026-syspolicyd-malware
+  predicate: 'process == "syspolicyd" AND eventMessage CONTAINS "malware"'
+  kind: unified-log
+  purpose: 'syspolicyd messages mentioning malware (AI-suggested command discussed in the post)'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Why does AI tell you to use Terminal so much?'
+    url: 'https://eclecticlight.co/2026/03/11/why-does-ai-tell-you-to-use-terminal-so-much/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2026-03-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2026-ats-nspredicate
+  predicate: '(subsystem = ''com.apple.network'') AND ((message CONTAINS[cd] ''ATS Violation'') OR (message CONTAINS[cd] ''ATS FCPv2.1 violation''))'
+  kind: unified-log
+  purpose: 'NSPredicate rewrite of the network part of Apple''s shorthand predicate for ATS violations (ul-apple-126655-ats-shorthand), for use as a one-off predicate in LogUI'
+  where: 'post body'
+  valid: true
+  notes: '`message` is a shorthand field name. Relies on: subsystem, message.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Last Week on My Mac: Didn''t macOS have a GUI?'
+    url: 'https://eclecticlight.co/2026/04/26/last-week-on-my-mac-didnt-macos-have-a-gui/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2026-04-26'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2026-apfs-trim
+  predicate: 'senderImagePath CONTAINS[c] "apfs"'
+  kind: unified-log
+  purpose: 'Find APFS Trim entries in LogUI or log show'
+  where: 'post body'
+  valid: true
+  notes: 'Also in the 2026-08-13 post on checking SSD Trim. Relies on: senderImagePath.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Checking an SSD trims in Golden Gate'
+    url: 'https://eclecticlight.co/2026/09/23/checking-an-ssd-trims-in-golden-gate/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2026-09-23'
+    retrieved: '2026-12-11'
+- id: ul-blog-ecl-2025-ls-rb-or
+  predicate: 'subsystem == "com.apple.launchservices" OR subsystem == "com.apple.runningboard"'
+  kind: unified-log
+  purpose: 'A one-off predicate for LaunchServices and RunningBoard'
+  where: 'post body'
+  valid: true
+  notes: 'ul-blog-ecl-2023-ls-rb with OR instead of ||. Relies on: subsystem.'
+  source:
+    name: 'The Eclectic Light Company (Howard Oakley): Last Week on My Mac: Successful search strategies'
+    url: 'https://eclecticlight.co/2025/06/01/last-week-on-my-mac-successful-search-strategies/'
+    license: 'copyright Howard Oakley, quoted for testing'
+    revision: 'post of 2025-06-01'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-apsd-mdmclient
+  predicate: 'process == "apsd" OR process == "mdmclient"'
+  kind: unified-log
+  purpose: 'Filters the unified log to only entries logged by apsd (the Apple Push Notification service daemon) or mdmclient'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Checking APNs communication on macOS Tahoe'
+    url: 'https://derflounder.wordpress.com/2026/08/29/checking-apns-communication-on-macos-tahoe/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2026-08-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-mdmclient-or-managedclient
+  predicate: 'process=="mdmclient" OR subsystem=="com.apple.ManagedClient"'
+  kind: unified-log
+  purpose: 'All MDM client logging'
+  where: 'post body'
+  valid: true
+  notes: 'No spaces around ==. Relies on: process, subsystem.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Detecting successful MDM command execution on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2024/12/21/detecting-successful-mdm-command-execution-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2024-12-21'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-ddm-request
+  predicate: 'process=="mdmclient" AND eventMessage contains "Processing server request: DeclarativeManagement for"'
+  kind: unified-log
+  purpose: 'Find DeclarativeManagement commands received by mdmclient, to get the command UUID'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Detecting successful MDM command execution on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2024/12/21/detecting-successful-mdm-command-execution-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2024-12-21'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-command-uuid
+  predicate: 'process=="mdmclient" AND eventMessage contains "a3a16dd4-ba49-4d3e-bd67-39c48dc2fc32"'
+  kind: unified-log
+  purpose: 'All mdmclient entries for one MDM command UUID, to see it acknowledged'
+  where: 'post body, with sample output'
+  valid: true
+  object:
+    process: 'mdmclient'
+    processIdentifier: 2867
+    messageType: 'default'
+    subsystem: 'com.apple.ManagedClient'
+    category: 'MDMDaemon'
+    eventMessage: '[*] [0:MDMDaemon:<0xb9d7>] Processing server request: DeclarativeManagement for: <Device> (a3a16dd4-ba49-4d3e-bd67-39c48dc2fc32) PowerNap: no'
+    composedMessage: '[*] [0:MDMDaemon:<0xb9d7>] Processing server request: DeclarativeManagement for: <Device> (a3a16dd4-ba49-4d3e-bd67-39c48dc2fc32) PowerNap: no'
+  expect: true
+  notes: 'Object is the first output line the post shows for this command (2024-12-21 14:18:44, Default, PID 2867, `mdmclient: [com.apple.ManagedClient:MDMDaemon] ...`). Relies on: process, eventMessage.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Detecting successful MDM command execution on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2024/12/21/detecting-successful-mdm-command-execution-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2024-12-21'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-apsd-baa
+  predicate: 'process == "apsd" AND (eventMessage CONTAINS[c] "BAA" OR eventMessage CONTAINS[c] "unable to generate key" OR eventMessage CONTAINS[c] "server bag")'
+  kind: unified-log
+  purpose: 'apsd errors about BAA (Basic Attestation Authority) keys and the server bag when enrolling a VM'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Enrolling macOS Golden Gate 27.0.0 virtual machines with MDM servers does not work correctly'
+    url: 'https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2026-09-15'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-remotemanagementd
+  predicate: 'process=="remotemanagementd" OR subsystem=="com.apple.remotemanagementd"'
+  kind: unified-log
+  purpose: 'All DDM (remotemanagementd) logging'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process, subsystem.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading DDM logging on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-08-19'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-ddm-sync
+  predicate: 'process=="remotemanagementd" AND eventMessage contains "Syncing only if needed"'
+  kind: unified-log
+  purpose: 'See when DDM status syncs happen'
+  where: 'post body, with sample output'
+  valid: true
+  object:
+    process: 'remotemanagementd'
+    processIdentifier: 730
+    messageType: 'info'
+    subsystem: 'com.apple.remotemanagementd'
+    category: 'client'
+    eventMessage: 'Syncing only if needed...'
+    composedMessage: 'Syncing only if needed...'
+  expect: true
+  notes: 'Object is the output line shown (2025-08-19 10:45:47, Info, PID 730). The log tool echoed the predicate as `process == "remotemanagementd" AND composedMessage CONTAINS "Syncing only if needed"`, so it maps eventMessage to composedMessage and contains to CONTAINS. Relies on: process, eventMessage.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading DDM logging on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-08-19'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-rmd-subsystem
+  predicate: 'subsystem=="com.apple.remotemanagementd"'
+  kind: unified-log
+  purpose: 'All entries from the remotemanagementd subsystem'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading DDM logging on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-08-19'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-selfservice-or
+  predicate: 'process contains "Self Service" OR subsystem BEGINSWITH "com.jamf.selfserviceplus"'
+  kind: unified-log
+  purpose: 'Self Service and Self Service+ logging'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: process, subsystem.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading Self Service+ logging from the unified system logs on macOS'
+    url: 'https://derflounder.wordpress.com/2025/10/17/reading-self-service-logging-from-the-unified-system-logs-on-macos/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-selfservice-shorthand
+  predicate: 'process:"Self Service" OR subsystem:^"com.jamf.selfserviceplus"'
+  kind: other
+  purpose: 'The same filter written in log shorthand'
+  where: 'post body'
+  valid: unknown
+  notes: 'log shorthand (`:` contains, `:^` begins with) mixed with the NSPredicate OR keyword; not NSPredicate syntax.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading Self Service+ logging from the unified system logs on macOS'
+    url: 'https://derflounder.wordpress.com/2025/10/17/reading-self-service-logging-from-the-unified-system-logs-on-macos/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-selfservice-and
+  predicate: 'process contains "Self Service" AND subsystem BEGINSWITH "com.jamf.selfserviceplus"'
+  kind: unified-log
+  purpose: 'Self Service+ entries from its own subsystem'
+  where: 'post body, with sample output'
+  valid: true
+  object:
+    process: 'Self Service+'
+    processIdentifier: 1571
+    messageType: 'info'
+    subsystem: 'com.jamf.selfserviceplus'
+    category: 'EmbeddedRepository'
+    eventMessage: '[Embedded] Update sections for com.jamf.protect.capability'
+    composedMessage: '[Embedded] Update sections for com.jamf.protect.capability'
+  expect: true
+  notes: 'Object is an output line shown above the command in the post (2025-10-17 11:40:02, Info, PID 1571). Relies on: process, subsystem.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Reading Self Service+ logging from the unified system logs on macOS'
+    url: 'https://derflounder.wordpress.com/2025/10/17/reading-self-service-logging-from-the-unified-system-logs-on-macos/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-10-17'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-mdmconduit
+  predicate: 'subsystem=="com.apple.remotemanagementd" && category=="mdmConduit"'
+  kind: unified-log
+  purpose: 'remotemanagementd entries in the mdmConduit category (DDM traffic over the MDM channel)'
+  where: 'post body, with sample output'
+  valid: true
+  object:
+    process: 'remotemanagementd'
+    processIdentifier: 423
+    messageType: 'info'
+    subsystem: 'com.apple.remotemanagementd'
+    category: 'mdmConduit'
+    eventMessage: 'Got back from MDM: 200'
+    composedMessage: 'Got back from MDM: 200'
+  expect: true
+  notes: 'Object is the first output line shown (2025-08-24 13:50:21, Info, PID 423). The log tool echoed it as `subsystem == "com.apple.remotemanagementd" AND category == "mdmConduit"`. Relies on: subsystem, category.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Using subsystem and category log predicates when searching the unified system log on macOS Sequoia'
+    url: 'https://derflounder.wordpress.com/2025/08/24/using-subsystem-and-category-log-predicates-when-searching-the-unified-system-log-on-macos-sequoia/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-08-24'
+    retrieved: '2026-12-11'
+- id: ul-blog-df-or-and-precedence
+  predicate: 'process=="mdmclient" OR subsystem=="com.apple.ManagedClient" and category == "HTTPUtil"'
+  kind: unified-log
+  purpose: 'MDM HTTP traffic from a sysdiagnose logarchive'
+  where: 'post body'
+  valid: true
+  notes: 'Mixed OR and lower-case and without parentheses: NSPredicate binds AND tighter, so this is process=="mdmclient" OR (subsystem... AND category...). Relies on: process, subsystem, category.'
+  source:
+    name: 'Der Flounder (Rich Trouton): Using sysdiagnose logarchive files to provide access to system logging'
+    url: 'https://derflounder.wordpress.com/2025/04/30/using-sysdiagnose-logarchive-files-to-provide-access-to-system-logging/'
+    license: 'copyright Rich Trouton, quoted for testing'
+    revision: 'post of 2025-04-30'
+    retrieved: '2026-12-11'
+- id: ul-blog-sosx-tcc-attribution
+  predicate: 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
+  kind: unified-log
+  purpose: 'Stream TCC log entries to see which process is sending the privacy requests'
+  where: 'post body'
+  valid: true
+  notes: 'Same predicate as: ul-apple-pppc-tcc-attributionchain. Relies on: subsystem, eventMessage.'
+  source:
+    name: 'Scripting OS X (Armin Briegel): Avoiding AppleScript Security and Privacy Requests'
+    url: 'https://scriptingosx.com/2020/09/avoiding-applescript-security-and-privacy-requests/'
+    license: 'copyright Armin Briegel, quoted for testing'
+    revision: 'post of 2020-09-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-sosx-authorization
+  predicate: 'subsystem == "com.apple.Authorization" && eventMessage CONTAINS[c] "validating credential"'
+  kind: unified-log
+  purpose: 'Find the name of an authorization right after performing or unlocking it in the UI'
+  where: 'post body'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage.'
+  source:
+    name: 'Scripting OS X (Armin Briegel): Demystifying root on macOS, Part 4: The Authorization Database'
+    url: 'https://scriptingosx.com/2018/05/demystifying-root-on-macos-part-4-the-authorization-database/'
+    license: 'copyright Armin Briegel, quoted for testing'
+    revision: 'post of 2018-05-08'
+    retrieved: '2026-12-11'
+- id: ul-blog-sosx-securityd
+  predicate: 'subsystem == ''com.apple.securityd'''
+  kind: unified-log
+  purpose: 'When keychain code fails with the generic -50 "wrong parameters" error, stream securityd logging'
+  where: 'Bugs and Security, quote of a tweet'
+  valid: true
+  notes: 'Quoted as `log stream --predicate "subsystem == ''com.apple.securityd''”`: the closing double quote is curly on the page; recorded without it. Relies on: subsystem.'
+  source:
+    name: 'Scripting OS X: Weekly News Summary for Admins 2020-12-18 (quoting Mike Lynn)'
+    url: 'https://scriptingosx.com/2020/12/weekly-news-summary-for-admins-2020-12-18/'
+    license: 'copyright Armin Briegel, quoted for testing'
+    revision: 'post of 2020-12-18'
+    retrieved: '2026-12-11'
+- id: ul-blog-mrmac-mdmclient-storedownloadd
+  predicate: 'processImagePath contains "mdmclient" OR processImagePath contains "storedownloadd"'
+  kind: unified-log
+  purpose: 'Debugging feedback while the initial MDM enrolment is occurring (reader tip)'
+  where: 'post body, quoted reader tip'
+  valid: true
+  notes: 'On the page the opening single quote is never closed (`--predicate ''processImagePath contains "mdmclient" OR processImagePath contains "storedownloadd"` and then the line ends), so a shell would wait for more input; recorded as the text after the opening quote. Relies on: processImagePath.'
+  source:
+    name: 'Mr. Macintosh: Big Sur Beta 1 Jamf Pro Enrollment Problems & Workaround'
+    url: 'https://mrmacintosh.com/big-sur-beta-1-jamf-pro-enrollment-problems-workaround/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of 2020-06-29'
+    retrieved: '2026-12-11'
+- id: ul-blog-objsee-ransomwhere
+  predicate: 'subsystem=''com.objective-see.ransomwhere'''
+  kind: unified-log
+  purpose: 'Watch what RansomWhere? is doing (log stream --level debug)'
+  where: 'FAQ / debugging'
+  valid: true
+  notes: 'Written as `--predicate="subsystem=''com.objective-see.ransomwhere''"`; single `=`. Relies on: subsystem.'
+  source:
+    name: 'Objective-See: RansomWhere? product page'
+    url: 'https://objective-see.org/products/ransomwhere.html'
+    license: 'copyright Objective-See, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-objsee-errors
+  predicate: 'eventMessage contains "OBJECTIVE-SEE ERROR"'
+  kind: unified-log
+  purpose: 'Pull Objective-See tools'' own error lines from the log'
+  where: 'How to report errors'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'Objective-See: reporting errors page'
+    url: 'https://objective-see.org/errors.html'
+    license: 'copyright Objective-See, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-objsee-syspolicyd
+  predicate: 'processImagePath contains[c] ''syspolicyd'''
+  kind: unified-log
+  purpose: 'Stream all of syspolicyd''s log messages while launching the CVE-2021-30853 proof of concept'
+  where: 'analysis of CVE-2021-30853'
+  valid: true
+  notes: 'Written as `--predicate="processImagePath contains[c] ''syspolicyd''"`. Relies on: processImagePath.'
+  source:
+    name: 'Objective-See''s Blog: Where''s the Interpreter!? (CVE-2021-30853)'
+    url: 'https://objective-see.org/blog/blog_0x6A.html'
+    license: 'copyright Objective-See, quoted for testing'
+    revision: 'post of blog_0x6A'
+    retrieved: '2026-12-11'
+- id: ul-blog-objsee-malware-restart
+  predicate: 'eventMessage contains "com.apple.restartInitiated" or eventMessage contains "com.apple.shutdownInitiated"'
+  kind: unified-log
+  purpose: 'A backdoor covered in the post runs `log stream --predicate` to watch for restart or shutdown messages; captured from its exec arguments with ProcessMonitor'
+  where: 'Capabilities: Stealer + BackDoor, ProcessMonitor output'
+  valid: true
+  notes: 'Taken from the argv array in the ProcessMonitor JSON (`"eventMessage contains \"com.apple.restartInitiated\" or ..."`), so this is exactly what the malware passed to log. Relies on: eventMessage.'
+  source:
+    name: 'Objective-See''s Blog: The Mac Malware of 2024'
+    url: 'https://objective-see.org/blog/blog_0x7D.html'
+    license: 'copyright Objective-See, quoted for testing'
+    revision: 'post of blog_0x7D'
+    retrieved: '2026-12-11'
+- id: ul-blog-iru-airdrop
+  predicate: 'subsystem=="com.apple.sharing" and category=="AirDrop"'
+  kind: unified-log
+  purpose: 'AirDrop logs (with log stream --debug)'
+  where: 'Predicate Filtering'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'Iru blog: Mac Logging and the log Command, The 2026 Guide for Apple Admins'
+    url: 'https://www.iru.com/blog/mac-logging-and-the-log-command-a-guide-for-apple-admins'
+    license: 'copyright Iru, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-iru-msu
+  predicate: 'process=="mdmclient" and subsystem=="com.apple.ManagedClient" and category=="OSUpdate" and eventMessage contains "MSU_UPDATE_21E258_patch_12.3.1"'
+  kind: unified-log
+  purpose: 'Status of an MDM-initiated software update to macOS 12.3.1'
+  where: 'Predicate Filtering, built from the sample mdmclient line shown just before it'
+  valid: true
+  object:
+    process: 'mdmclient'
+    subsystem: 'com.apple.ManagedClient'
+    category: 'OSUpdate'
+    eventMessage: 'Mapped status SU: [phase: downloading; progress: 0] to MDM: [ProductKey: MSU_UPDATE_21E258_patch_12.3.1; Status: Downloading; IsDownloaded: 0; DownloadPercentComplete: 0]'
+    composedMessage: 'Mapped status SU: [phase: downloading; progress: 0] to MDM: [ProductKey: MSU_UPDATE_21E258_patch_12.3.1; Status: Downloading; IsDownloaded: 0; DownloadPercentComplete: 0]'
+  expect: true
+  notes: 'The post derives this predicate from the line `mdmclient: [com.apple.ManagedClient:OSUpdate] Mapped status SU: ...`, which is the object. It also says string comparisons are case and diacritic sensitive by default. Relies on: process, subsystem, category, eventMessage.'
+  source:
+    name: 'Iru blog: Mac Logging and the log Command, The 2026 Guide for Apple Admins'
+    url: 'https://www.iru.com/blog/mac-logging-and-the-log-command-a-guide-for-apple-admins'
+    license: 'copyright Iru, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-aec-wifi
+  predicate: 'process contains "wifi"'
+  kind: unified-log
+  purpose: 'Show all Wi-Fi-related processes from the last hour'
+  where: 'Log Command-Line Tool'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'Apple Education Community: Unified Logging on Apple Devices, A Guide for Education IT'
+    url: 'https://education.apple.com/story/250014802'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-aec-staff
+  predicate: 'process contains "airport" AND eventMessage contains "Staff"'
+  kind: unified-log
+  purpose: 'Show Wi-Fi authentication issues on the Staff network'
+  where: 'Getting Started with Predicates'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Apple Education Community: Unified Logging on Apple Devices, A Guide for Education IT'
+    url: 'https://education.apple.com/story/250014802'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-aec-staff-guest
+  predicate: '(process contains "airport" AND eventMessage contains "Staff") OR (process contains "airport" AND eventMessage contains "Guest")'
+  kind: unified-log
+  purpose: 'Track when devices switch between Staff and Guest Wi-Fi'
+  where: 'Getting Started with Predicates, compound logic'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Apple Education Community: Unified Logging on Apple Devices, A Guide for Education IT'
+    url: 'https://education.apple.com/story/250014802'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-mmv-vnc-success
+  predicate: 'process == "screensharingd" && eventMessage CONTAINS "Authentication: SUCCEEDED"'
+  kind: unified-log
+  purpose: 'Show successful VNC logins in the last 24 hours'
+  where: 'examples'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Mac Mini Vault FAQ: Introduction to macOS Unified Logs'
+    url: 'https://www.macminivault.com/faq/introduction-to-macos-unified-logs/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-mmv-vnc-failed
+  predicate: 'process == "screensharingd" && eventMessage CONTAINS "Authentication: FAILED"'
+  kind: unified-log
+  purpose: 'Show failed VNC logins'
+  where: 'examples'
+  valid: true
+  notes: 'Relies on: process, eventMessage.'
+  source:
+    name: 'Mac Mini Vault FAQ: Introduction to macOS Unified Logs'
+    url: 'https://www.macminivault.com/faq/introduction-to-macos-unified-logs/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-mmv-shutdown-cause
+  predicate: 'eventMessage contains "Previous shutdown cause"'
+  kind: unified-log
+  purpose: 'Show macOS shutdown/reboot cause'
+  where: 'examples'
+  valid: true
+  notes: 'Relies on: eventMessage.'
+  source:
+    name: 'Mac Mini Vault FAQ: Introduction to macOS Unified Logs'
+    url: 'https://www.macminivault.com/faq/introduction-to-macos-unified-logs/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-01
+  predicate: 'process != "kernel"'
+  kind: unified-log
+  purpose: 'Everything except the kernel (style example)'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-02
+  predicate: 'subsystem == "com.apple.mdmclient" AND NOT eventMessage CONTAINS "heartbeat"'
+  kind: unified-log
+  purpose: 'MDM client entries without heartbeat noise (NOT example)'
+  where: 'page body'
+  valid: true
+  notes: 'This site uses `com.apple.mdmclient` as a subsystem, which is not one Apple uses (mdmclient logs under com.apple.ManagedClient). Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-03
+  predicate: '(subsystem == "com.apple.mdmclient" OR subsystem == "com.apple.ManagedClient") AND messageType == error'
+  kind: unified-log
+  purpose: 'Errors from either MDM subsystem (grouping example)'
+  where: 'page body'
+  valid: true
+  notes: 'This site uses `com.apple.mdmclient` as a subsystem, which is not one Apple uses (mdmclient logs under com.apple.ManagedClient). Relies on: subsystem, messageType; bare log constants: error. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-04
+  predicate: 'subsystem BEGINSWITH "com.apple.Wi"'
+  kind: unified-log
+  purpose: 'Operator table: BEGINSWITH'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-05
+  predicate: 'processImagePath ENDSWITH "daemon"'
+  kind: unified-log
+  purpose: 'Operator table: ENDSWITH'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: processImagePath.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-06
+  predicate: 'eventMessage LIKE "*certificate*expired*"'
+  kind: unified-log
+  purpose: 'Operator table: LIKE with wildcards'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-07
+  predicate: 'eventMessage MATCHES ".*error code:? -?[0-9]+"'
+  kind: unified-log
+  purpose: 'Operator table: MATCHES with a regular expression'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-08
+  predicate: 'subsystem == "com.apple.SoftwareUpdate" OR process == "softwareupdated" OR process == "SoftwareUpdateNotificationManager"'
+  kind: unified-log
+  purpose: 'Software update failures'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem, process.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-09
+  predicate: 'process == "kernel" AND (messageType == error OR messageType == fault)'
+  kind: unified-log
+  purpose: 'Kernel panics and stability: kernel errors and faults'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: process, messageType; bare log constants: error, fault. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-10
+  predicate: 'process == "authorizationhost" OR (eventMessage CONTAINS "PAM")'
+  kind: unified-log
+  purpose: 'Authorization and PAM events'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-show-11
+  predicate: 'subsystem == "com.apple.fdesetup" OR eventMessage CONTAINS[c] "filevault"'
+  kind: unified-log
+  purpose: 'FileVault events'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: Mastering log show and log stream on macOS'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/log-show-stream-commands/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-guide-01
+  predicate: 'messageType == error OR messageType == fault'
+  kind: unified-log
+  purpose: 'Errors and faults only'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: messageType; bare log constants: error, fault. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'Full Metal Mac: macOS Unified Logging, The Complete Guide'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/unified-logging-guide/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-guide-02
+  predicate: 'subsystem == "com.apple.mdmclient" AND eventMessage CONTAINS "command"'
+  kind: unified-log
+  purpose: 'Watch MDM commands'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: macOS Unified Logging, The Complete Guide'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/unified-logging-guide/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-guide-03
+  predicate: 'subsystem == "com.apple.WiFiManager" AND category == "default"'
+  kind: unified-log
+  purpose: 'Wi-Fi manager default category'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'Full Metal Mac: macOS Unified Logging, The Complete Guide'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/unified-logging-guide/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-blog-fmm-guide-04
+  predicate: 'subsystem == "com.apple.iokit" AND eventMessage CONTAINS "throttl"'
+  kind: unified-log
+  purpose: 'Thermal throttling messages from IOKit'
+  where: 'page body'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Full Metal Mac: macOS Unified Logging, The Complete Guide'
+    url: 'https://fullmetalmac.com/cybersecurity/logging-diagnostics/unified-logging-guide/'
+    license: 'copyright, quoted for testing'
+    revision: 'post of page as served 2026-12-11'
+    retrieved: '2026-12-11'

@@ -1,0 +1,298 @@
+# Example predicates: NSHipster NSPredicate article. See README.md.
+source:
+  name: 'NSHipster, "NSPredicate" by Mattt'
+  url: 'https://nshipster.com/nspredicate/'
+  license: 'CC BY-NC (NSHipster.com), quoted for testing'
+  revision: 'page last reviewed October 7, 2026 (Swift 4.2)'
+  retrieved: '2026-12-11'
+entries:
+- id: nshipster-bobpredicate-people-filtered-using-gives-bob-jon
+  predicate: 'firstName = ''Bob'''
+  kind: docs
+  purpose: 'bobPredicate: people.filtered(using:) gives ["Bob Jones"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Alice", "lastName": "Smith", "age": 24}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-bobpredicate-people-filtered-using-gives-bob-jon-2
+  predicate: 'firstName = ''Bob'''
+  kind: docs
+  purpose: 'bobPredicate: people.filtered(using:) gives ["Bob Jones"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Bob", "lastName": "Jones", "age": 27}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-bobpredicate-people-filtered-using-gives-bob-jon-3
+  predicate: 'firstName = ''Bob'''
+  kind: docs
+  purpose: 'bobPredicate: people.filtered(using:) gives ["Bob Jones"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Charlie", "lastName": "Smith", "age": 33}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-bobpredicate-people-filtered-using-gives-bob-jon-4
+  predicate: 'firstName = ''Bob'''
+  kind: docs
+  purpose: 'bobPredicate: people.filtered(using:) gives ["Bob Jones"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Quentin", "lastName": "Alberts", "age": 31}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-smithpredicate-gives-alice-smith-charlie-smith
+  predicate: 'lastName = %@'
+  kind: docs
+  purpose: 'smithPredicate: gives ["Alice Smith", "Charlie Smith"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  args: [{"type": "string", "value": "Smith"}]
+  object: {"firstName": "Alice", "lastName": "Smith", "age": 24}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-smithpredicate-gives-alice-smith-charlie-smith-2
+  predicate: 'lastName = %@'
+  kind: docs
+  purpose: 'smithPredicate: gives ["Alice Smith", "Charlie Smith"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  args: [{"type": "string", "value": "Smith"}]
+  object: {"firstName": "Bob", "lastName": "Jones", "age": 27}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-smithpredicate-gives-alice-smith-charlie-smith-3
+  predicate: 'lastName = %@'
+  kind: docs
+  purpose: 'smithPredicate: gives ["Alice Smith", "Charlie Smith"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  args: [{"type": "string", "value": "Smith"}]
+  object: {"firstName": "Charlie", "lastName": "Smith", "age": 33}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-smithpredicate-gives-alice-smith-charlie-smith-4
+  predicate: 'lastName = %@'
+  kind: docs
+  purpose: 'smithPredicate: gives ["Alice Smith", "Charlie Smith"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  args: [{"type": "string", "value": "Smith"}]
+  object: {"firstName": "Quentin", "lastName": "Alberts", "age": 31}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-thirtiespredicate-gives-charlie-smith-quentin-al
+  predicate: 'age >= 30'
+  kind: docs
+  purpose: 'thirtiesPredicate: gives ["Charlie Smith", "Quentin Alberts"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Alice", "lastName": "Smith", "age": 24}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-thirtiespredicate-gives-charlie-smith-quentin-al-2
+  predicate: 'age >= 30'
+  kind: docs
+  purpose: 'thirtiesPredicate: gives ["Charlie Smith", "Quentin Alberts"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Bob", "lastName": "Jones", "age": 27}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-thirtiespredicate-gives-charlie-smith-quentin-al-3
+  predicate: 'age >= 30'
+  kind: docs
+  purpose: 'thirtiesPredicate: gives ["Charlie Smith", "Quentin Alberts"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Charlie", "lastName": "Smith", "age": 33}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-thirtiespredicate-gives-charlie-smith-quentin-al-4
+  predicate: 'age >= 30'
+  kind: docs
+  purpose: 'thirtiesPredicate: gives ["Charlie Smith", "Quentin Alberts"]'
+  where: 'Introduction (Swift and Objective-C)'
+  valid: true
+  object: {"firstName": "Quentin", "lastName": "Alberts", "age": 31}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-ageis33predicate-gives-charlie-smith
+  predicate: '%K = %@'
+  kind: docs
+  purpose: 'ageIs33Predicate: gives ["Charlie Smith"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 33}]
+  object: {"firstName": "Alice", "lastName": "Smith", "age": 24}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-ageis33predicate-gives-charlie-smith-2
+  predicate: '%K = %@'
+  kind: docs
+  purpose: 'ageIs33Predicate: gives ["Charlie Smith"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 33}]
+  object: {"firstName": "Bob", "lastName": "Jones", "age": 27}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-ageis33predicate-gives-charlie-smith-3
+  predicate: '%K = %@'
+  kind: docs
+  purpose: 'ageIs33Predicate: gives ["Charlie Smith"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 33}]
+  object: {"firstName": "Charlie", "lastName": "Smith", "age": 33}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-ageis33predicate-gives-charlie-smith-4
+  predicate: '%K = %@'
+  kind: docs
+  purpose: 'ageIs33Predicate: gives ["Charlie Smith"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 33}]
+  object: {"firstName": "Quentin", "lastName": "Alberts", "age": 31}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-namesbeginningwithletterpredicate-with-letter-a
+  predicate: '(firstName BEGINSWITH[cd] $letter) OR (lastName BEGINSWITH[cd] $letter)'
+  kind: docs
+  purpose: 'namesBeginningWithLetterPredicate with letter = A: gives ["Alice Smith", "Quentin Alberts"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  object: {"firstName": "Alice", "lastName": "Smith", "age": 24}
+  variables: {"letter": "A"}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-namesbeginningwithletterpredicate-with-letter-a-2
+  predicate: '(firstName BEGINSWITH[cd] $letter) OR (lastName BEGINSWITH[cd] $letter)'
+  kind: docs
+  purpose: 'namesBeginningWithLetterPredicate with letter = A: gives ["Alice Smith", "Quentin Alberts"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  object: {"firstName": "Bob", "lastName": "Jones", "age": 27}
+  variables: {"letter": "A"}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-namesbeginningwithletterpredicate-with-letter-a-3
+  predicate: '(firstName BEGINSWITH[cd] $letter) OR (lastName BEGINSWITH[cd] $letter)'
+  kind: docs
+  purpose: 'namesBeginningWithLetterPredicate with letter = A: gives ["Alice Smith", "Quentin Alberts"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  object: {"firstName": "Charlie", "lastName": "Smith", "age": 33}
+  variables: {"letter": "A"}
+  expect: false
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-namesbeginningwithletterpredicate-with-letter-a-4
+  predicate: '(firstName BEGINSWITH[cd] $letter) OR (lastName BEGINSWITH[cd] $letter)'
+  kind: docs
+  purpose: 'namesBeginningWithLetterPredicate with letter = A: gives ["Alice Smith", "Quentin Alberts"]'
+  where: 'Predicate Syntax, Substitutions'
+  valid: true
+  object: {"firstName": "Quentin", "lastName": "Alberts", "age": 31}
+  variables: {"letter": "A"}
+  expect: true
+  notes: 'Objects are the article''s Person instances (firstName, lastName, age).'
+- id: nshipster-subpredicate-of-the-nscompoundpredicate-equivale
+  predicate: 'age > 25'
+  kind: docs
+  purpose: 'subpredicate of the NSCompoundPredicate equivalence example'
+  where: 'NSCompoundPredicate'
+  valid: true
+  notes: 'Same predicate as: realm-testdynamicqueryinvalidclass-realm-raises-invali.'
+- id: nshipster-subpredicate-of-the-nscompoundpredicate-equivale-2
+  predicate: 'firstName = %@'
+  kind: docs
+  purpose: 'subpredicate of the NSCompoundPredicate equivalence example'
+  where: 'NSCompoundPredicate'
+  valid: true
+  args: [{"type": "string", "value": "Quentin"}]
+- id: nshipster-equivalent-to-nscompoundpredicate-type-and-of-th
+  predicate: '(age > 25) AND (firstName = %@)'
+  kind: docs
+  purpose: 'equivalent to NSCompoundPredicate(type: .and) of the two subpredicates'
+  where: 'NSCompoundPredicate'
+  valid: true
+  args: [{"type": "string", "value": "Quentin"}]
+- id: nshipster-syntax-example
+  predicate: '1 BETWEEN { 0 , 33 }'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Basic Comparisons'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-the-between-operator.'
+- id: nshipster-syntax-example-2
+  predicate: '$INPUT BETWEEN { $LOWER, $UPPER }'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Basic Comparisons'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-between-with-variables.'
+- id: nshipster-syntax-example-3
+  predicate: 'firstName BEGINSWITH[cd] $FIRST_NAME'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'String Comparisons'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-the-cd-string-comparison-options.'
+- id: nshipster-syntax-example-4
+  predicate: 'ANY children.age < 18'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Aggregate Operations'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-any-some.'
+- id: nshipster-syntax-example-5
+  predicate: 'ALL children.age < 18'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Aggregate Operations'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-all, couchbase-translates-to-the-json-query-where-every-x-child.'
+- id: nshipster-syntax-example-6
+  predicate: 'NONE children.age < 18'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Aggregate Operations'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-none-logically-not-any.'
+- id: nshipster-syntax-example-7
+  predicate: 'name IN { ''Ben'', ''Melissa'', ''Nick'' }'
+  kind: docs
+  purpose: 'syntax example'
+  where: 'Aggregate Operations'
+  valid: true
+  notes: 'Text follows the Apple Predicate Programming Guide. Same predicate as: apple-guide-example-of-in-with-a-literal-aggregate.'
+- id: nshipster-how-nscaseinsensitivepredicateoption-is-written
+  predicate: '"NeXT" like[c] "next"'
+  kind: docs
+  purpose: 'how NSCaseInsensitivePredicateOption is written in a format string'
+  where: 'NSComparisonPredicate Options'
+  valid: true
+  notes: 'No result stated.'
+- id: nshipster-how-nsdiacriticinsensitivepredicateoption-is-wri
+  predicate: '"naïve" like[d] "naive"'
+  kind: docs
+  purpose: 'how NSDiacriticInsensitivePredicateOption is written in a format string'
+  where: 'NSComparisonPredicate Options'
+  valid: true
+  notes: 'No result stated.'
+- id: nshipster-how-nsnormalizedpredicateoption-is-written-in-a
+  predicate: '"WXYZlan" matches[n] ".lan"'
+  kind: docs
+  purpose: 'how NSNormalizedPredicateOption is written in a format string'
+  where: 'NSComparisonPredicate Options'
+  valid: true
+  notes: '[n] means the strings are preprocessed. MATCHES is a whole-string match, so ".lan" would not match "WXYZlan"; the article states no result.'
+- id: nshipster-how-nslocalesensitivepredicateoption-is-written
+  predicate: '"straße" >[l] "strasse"'
+  kind: docs
+  purpose: 'how NSLocaleSensitivePredicateOption is written in a format string'
+  where: 'NSComparisonPredicate Options'
+  valid: true
+  notes: '[l] applies to <, <=, =, =>, >; no result stated.'

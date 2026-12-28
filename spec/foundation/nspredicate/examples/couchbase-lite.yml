@@ -1,0 +1,414 @@
+# Example predicates: Couchbase Lite NSPredicate translation tests. See README.md.
+source:
+  name: 'couchbase/couchbase-lite-ios NSPredicate query tests'
+  url: 'https://github.com/couchbase/couchbase-lite-ios'
+  license: 'Apache-2.0'
+  revision: 'master 1f601da1edffa69742182772fa8e082c9994c851 (Objective-C/Tests/PredicateQueryTest.m); 1.x e1963a00ca6cf6368f3483e21ee3fccabc9af6e0 (Unit-Tests/QueryBuilder_Tests.m)'
+  retrieved: '2026-12-11'
+entries:
+- id: couchbase-translates-to-the-json-query-where-nickname-bobo
+  predicate: 'nickname == ''Bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''.nickname''],''Bobo'']}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-name-first-fi
+  predicate: 'name.first == $FIRSTNAME'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''.name.first''],[''$FIRSTNAME'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-every-x-child
+  predicate: 'ALL children.age < 18'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''EVERY'',''X'',[''.children''],[''<'',[''?X'',''age''], 18]]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. Same predicate as: apple-guide-example-of-all, nshipster-syntax-example-5.'
+- id: couchbase-translates-to-the-json-query-where-any-x-childre
+  predicate: 'ANY children == ''Bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''ANY'', ''X'', [''.children''], [''='', [''?X''], ''Bobo'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-any-x-childre-2
+  predicate: '''Bobo'' in children'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''ANY'', ''X'', [''.children''], [''='', [''?X''], ''Bobo'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-in-name-names
+  predicate: 'name in $NAMES'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''IN'', [''.name''], [''$NAMES'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-match-blurb-n
+  predicate: 'blurb matches ''N1QL SQLite'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''MATCH'', ''blurb'', ''N1QL SQLite'']}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. Couchbase maps MATCHES to a full-text match, not a regex.'
+- id: couchbase-translates-to-the-json-query-where-contains-frui
+  predicate: 'fruit contains ''ran'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''CONTAINS()'', [''.fruit''], ''ran'']}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-between-age-1
+  predicate: 'age between {13, 19}'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''BETWEEN'', [''.age''], 13, 19]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-coords-0-90
+  predicate: 'coords[0] < 90'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''<'', [''.coords[0]''], 90]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-coords-0-90-2
+  predicate: 'coords[FIRST] < 90'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''<'', [''.coords[0]''], 90]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-coords-1-180
+  predicate: 'coords[LAST] < 180'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''<'', [''.coords[-1]''], 180]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-array-count-c
+  predicate: 'coords[SIZE] == 2'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''ARRAY_COUNT()'', [''.coords'']], 2]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-lower-name-bo
+  predicate: 'lowercase(name) == ''bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''LOWER()'', [''.name'']], ''bobo'']}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. Function call without the colon (lowercase: in Apple docs).'
+- id: couchbase-translates-to-the-json-query-where-collate-unico
+  predicate: 'name ==[c] ''Bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''COLLATE'', {UNICODE:true, CASE:false}, [''='', [''.name''], ''Bobo'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-collate-unico-2
+  predicate: 'name ==[d] ''Bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''COLLATE'', {UNICODE:true, DIAC:false}, [''='', [''.name''], ''Bobo'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-collate-unico-3
+  predicate: 'name ==[cd] ''Bobo'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''COLLATE'', {UNICODE:true, CASE:false, DIAC:false}, [''='', [''.name''], ''Bobo'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-array-sum-pri
+  predicate: 'sum(prices) > 100'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''>'', [''ARRAY_SUM()'', [''.prices'']], 100]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-age-10-62
+  predicate: 'age + 10 == 62'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''+'', [''.age''], 10], 62]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-foo-bar-fooba
+  predicate: 'foo + ''bar'' == ''foobar'''
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''||'', [''.foo''], ''bar''], ''foobar'']}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. String + is Couchbase''s concatenation; Apple NSExpression add:to: on strings is not documented.'
+- id: couchbase-translates-to-the-json-query-where-regexp-like-e
+  predicate: 'FUNCTION(email, ''REGEXP_LIKE'', ''.+@.+'') == true'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''REGEXP_LIKE()'', [''.email''], ''.+@.+''], true]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. FUNCTION with a selector name that only Couchbase understands; Apple would send REGEXP_LIKE to the string.'
+- id: couchbase-translates-to-the-json-query-where-case-null-2-3
+  predicate: 'TERNARY(2==3, 1, 2) == 1'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''='', [''CASE'', null, [''='', 2, 3], 1, 2], 1]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-is-x-missing
+  predicate: 'x == nil'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''IS'', [''.x''], [''MISSING'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-translates-to-the-json-query-where-is-not-x-miss
+  predicate: 'x != nil'
+  kind: test-suite
+  purpose: 'translates to the JSON query {WHERE: [''IS NOT'', [''.x''], [''MISSING'']]}'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, testPredicates (kTests)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-testalldocs-testnowhere-neighbour-where-gender-m
+  predicate: 'gender = ''male'''
+  kind: test-suite
+  purpose: 'testAllDocs/testNoWhere neighbour (where gender = male)'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-query-with-a-parameter
+  predicate: 'contact.address.state == $STATE'
+  kind: test-suite
+  purpose: 'query with a parameter'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-full-text-matches-query
+  predicate: 'sentence matches ''Dummie woman'''
+  kind: test-suite
+  purpose: 'full-text MATCHES query'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-equality-query
+  predicate: 'gender == ''female'''
+  kind: test-suite
+  purpose: 'equality query'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-case-insensitive-equality-query
+  predicate: 'gender ==[c] ''FEMALE'''
+  kind: test-suite
+  purpose: 'case-insensitive equality query'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-like-query
+  predicate: 'name.first LIKE ''Mar*'''
+  kind: test-suite
+  purpose: 'LIKE query'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-issue-1668-function-with-regexp-like-expects-mar
+  predicate: 'name.first == FUNCTION(name.first, ''REGEXP_LIKE'' , ''^Mar.*'')'
+  kind: test-suite
+  purpose: 'issue 1668: FUNCTION with REGEXP_LIKE; expects Marcy, Marlen, Maryjo, Margaretta, Margrett'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. FUNCTION(x, ''REGEXP_LIKE'', ...) compared with == is odd but is what the test writes.'
+- id: couchbase-testwherein-the-five-names-come-back
+  predicate: 'name.first IN {''Marcy'', ''Marlen'', ''Maryjo'', ''Margaretta'', ''Margrett''}'
+  kind: test-suite
+  purpose: 'testWhereIn: the five names come back'
+  where: 'Objective-C/Tests/PredicateQueryTest.m'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax.'
+- id: couchbase-null-and-missing-values-2-of-the-two-documents-m
+  predicate: 'name != null'
+  kind: test-suite
+  purpose: 'null and missing values: 2 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-null-and-missing-values-0-of-the-two-documents-m
+  predicate: 'name == null'
+  kind: test-suite
+  purpose: 'null and missing values: 0 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-null-and-missing-values-1-of-the-two-documents-m
+  predicate: 'address != null'
+  kind: test-suite
+  purpose: 'null and missing values: 1 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-null-and-missing-values-1-of-the-two-documents-m-2
+  predicate: 'address == null'
+  kind: test-suite
+  purpose: 'null and missing values: 1 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-null-and-missing-values-0-of-the-two-documents-m-2
+  predicate: 'work != null'
+  kind: test-suite
+  purpose: 'null and missing values: 0 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-null-and-missing-values-2-of-the-two-documents-m-2
+  predicate: 'work == null'
+  kind: test-suite
+  purpose: 'null and missing values: 2 of the two documents match'
+  where: 'Objective-C/Tests/PredicateQueryTest.m, failingTest12_SelectDistinct (disabled test)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its JSON query language; so Apple accepts the syntax. This test is disabled (failingTest prefix); doc1 has address = NSNull and no age, doc2 has name, address and age 20. Lowercase null keyword.'
+- id: couchbase-test01-plan-case-insensitive-equality-turns-into
+  predicate: 'firstName ==[c] $F'
+  kind: test-suite
+  purpose: 'test01_Plan: case-insensitive equality turns into a lowercase key'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-map-predicate-type-post-key-tag-lowe
+  predicate: 'type == ''post'' and title beginswith[c] $PREFIX and tags contains $TAG'
+  kind: test-suite
+  purpose: 'test01_Plan: map predicate type == "post", key {$TAG, lowercase:($PREFIX)}'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan
+  predicate: 'type == ''post'' and tags contains $TAG'
+  kind: test-suite
+  purpose: 'test01_Plan'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-2
+  predicate: 'type == ''comment'' and post_id == $POST_ID'
+  kind: test-suite
+  purpose: 'test01_Plan'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-3
+  predicate: 'type == ''bird'''
+  kind: test-suite
+  purpose: 'test01_Plan'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-arithmetic-inside-between
+  predicate: 'TotalTime / 1000.0 between {$MIN, $MAX} and Artist = $A and Name contains $NAME'
+  kind: test-suite
+  purpose: 'test01_Plan: arithmetic inside BETWEEN'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-4
+  predicate: 'Time >= $MIN and Time <= $MAX and Artist = $A and Name contains $NAME'
+  kind: test-suite
+  purpose: 'test01_Plan'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-or-is-legal-if-args-are-not-variable
+  predicate: 'type == ''foo'' or type == ''bar'''
+  kind: test-suite
+  purpose: 'test01_Plan: OR is legal if args are not variable'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test01-plan-5
+  predicate: 'model_type == ''member'' AND uid IN $uids'
+  kind: test-suite
+  purpose: 'test01_Plan'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test05-variable-on-the-left-of-in-with-a-string
+  predicate: '$PATTERN in _id'
+  kind: test-suite
+  purpose: 'test05 variable on the left of IN with a string key'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-query-without-spaces-around
+  predicate: 'testName==''testDatabase'''
+  kind: test-suite
+  purpose: 'query without spaces around =='
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-doctype-post-is-detected
+  predicate: '$X > 7 and type = ''post'''
+  kind: test-suite
+  purpose: 'test08_DocType: docType post is detected'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-doctype-post-is-detected-2
+  predicate: '5 = 4 and ($x > 7 and type = ''post'')'
+  kind: test-suite
+  purpose: 'test08_DocType: docType post is detected'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-no-doctype-case-sensitive-key
+  predicate: 'Type = ''post'''
+  kind: test-suite
+  purpose: 'test08_DocType: no docType (case sensitive key)'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-no-doctype
+  predicate: 'type = 42'
+  kind: test-suite
+  purpose: 'test08_DocType: no docType'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-no-doctype-2
+  predicate: 'type > ''post'''
+  kind: test-suite
+  purpose: 'test08_DocType: no docType'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-no-doctype-3
+  predicate: '9 > 7 or type = ''post'''
+  kind: test-suite
+  purpose: 'test08_DocType: no docType'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test08-doctype-no-doctype-4
+  predicate: 'not(type = ''post'')'
+  kind: test-suite
+  purpose: 'test08_DocType: no docType'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Couchbase Lite parses the string with Apple NSPredicate, then translates it to its map/reduce view plan; so Apple accepts the syntax.'
+- id: couchbase-test02-illegalpredicates-cblquerybuilder-rejects
+  predicate: 'price + $DELTA < 100'
+  kind: test-suite
+  purpose: 'test02_IllegalPredicates: CBLQueryBuilder rejects it (variable in arithmetic, OR of variables)'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Rejected by Couchbase''s query planner, not by NSPredicate, which parses it.'
+- id: couchbase-test02-illegalpredicates-cblquerybuilder-rejects-2
+  predicate: 'color = $COLOR or color = $OTHER_COLOR'
+  kind: test-suite
+  purpose: 'test02_IllegalPredicates: CBLQueryBuilder rejects it (variable in arithmetic, OR of variables)'
+  where: 'Unit-Tests/QueryBuilder_Tests.m (1.x)'
+  valid: true
+  notes: 'Rejected by Couchbase''s query planner, not by NSPredicate, which parses it.'

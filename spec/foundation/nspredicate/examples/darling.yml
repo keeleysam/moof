@@ -1,0 +1,2209 @@
+# Example predicates: Darling Foundation and Cocotron tests. See README.md.
+source:
+  name: 'Darling (darlinghq/darling-foundation and darlinghq/darling-cocotron) tests'
+  url: 'https://github.com/darlinghq'
+  license: 'per entry'
+  revision: 'per entry'
+  retrieved: '2026-12-11'
+entries:
+- id: darling-template-substitution-name-ada-and-count-3-match
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'name == $NAME AND count == $COUNT'
+  kind: test-suite
+  purpose: 'template substitution: NAME = Ada and COUNT = 3 matches the record'
+  where: 'tests/predicate-template-substitution.m, main'
+  valid: true
+  object: {"name": "Ada", "count": 3}
+  variables: {"NAME": "Ada", "COUNT": 3}
+  expect: true
+- id: darling-template-substitution-count-4-does-not-match
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'name == $NAME AND count == $COUNT'
+  kind: test-suite
+  purpose: 'template substitution: COUNT = 4 does not match'
+  where: 'tests/predicate-template-substitution.m, main'
+  valid: true
+  object: {"name": "Ada", "count": 3}
+  variables: {"NAME": "Ada", "COUNT": 4}
+  expect: false
+- id: darling-a-nsnull-binding-matches-a-record-without-the-ke
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'name == $NAME'
+  kind: test-suite
+  purpose: 'a NSNull binding matches a record without the key'
+  where: 'tests/predicate-template-substitution.m, main'
+  valid: true
+  object: {}
+  variables: {"NAME": null}
+  expect: true
+  notes: 'The binding is [NSNull null].'
+- id: darling-a-nsnull-binding-does-not-match-a-record-with-a
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'name == $NAME'
+  kind: test-suite
+  purpose: 'a NSNull binding does not match a record with a name'
+  where: 'tests/predicate-template-substitution.m, main'
+  valid: true
+  object: {"name": "Ada", "count": 3}
+  variables: {"NAME": null}
+  expect: false
+  notes: 'The binding is [NSNull null].'
+- id: darling-securely-decoded-predicate-evaluates-once-evalua
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@'
+  kind: test-suite
+  purpose: 'securely decoded predicate evaluates once evaluation is allowed'
+  where: 'tests/expression-secure-coding.m, main'
+  valid: true
+  args: [{"type": "string", "value": "x"}]
+  object: {"name": "x"}
+  expect: true
+  notes: 'A freshly secure-decoded predicate refuses evaluation until allowEvaluation is sent. Same predicate as: winobjc-stringformataccessclassvarstestname-all-ten-matc.'
+- id: darling-subpredicate-of-a-compound-that-survives-secure
+  source:
+    name: 'darlinghq/darling-foundation tests'
+    url: 'https://github.com/darlinghq/darling-foundation/tree/master/tests'
+    license: 'see repository (Darling Foundation, derived from Apportable Foundation)'
+    revision: '6bec88194adff860f2cc6fd0d3a7fbe873cfaeff'
+    retrieved: '2026-12-11'
+  predicate: 'age > %@'
+  kind: test-suite
+  purpose: 'subpredicate of a compound that survives secure coding'
+  where: 'tests/expression-secure-coding.m, main'
+  valid: true
+  args: [{"type": "number", "value": 3}]
+- id: darling-auth-fetch-matches-alina-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1970'
+  kind: core-data
+  purpose: 'AUTH: fetch matches alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alina-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1970'
+  kind: core-data
+  purpose: 'AUTH: fetch matches alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born >= 1970'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born >= 1970'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born < 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Carol", "born": 1950}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born < 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born <= 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born <= 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born == 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born == 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-alice-alina-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born != 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-alice-alina-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born != 1960'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == ''Alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == ''Alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-nothing
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == ''alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name ==[c] ''alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name ==[c] ''alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name != ''Alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name != ''Alice'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name > ''B'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. ''alina'' sorts after ''B'' in the store''s comparison.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name > ''B'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. ''alina'' sorts after ''B'' in the store''s comparison.'
+- id: darling-auth-fetch-matches-bob-alice
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born BETWEEN {1955, 1975}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-alice-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born BETWEEN {1955, 1975}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1950 AND name BEGINSWITH ''A'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1950 AND name BEGINSWITH ''A'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1980 OR name == ''Bob'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1980 OR name == ''Bob'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (born > 1960)'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (born > 1960)'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT name BEGINSWITH ''A'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alina-dave-mile-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT name BEGINSWITH ''A'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: '(born > 1950 AND born < 1990) AND NOT (name == ''Bob'')'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: '(born > 1950 AND born < 1990) AND NOT (name == ''Bob'')'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alice-alina-dave-mi
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: apple-guide-a-predicate-that-always-evaluates-to-true, realm-testqueryondeletedarrayproperty-query-used-by-th, thirdparty-constant-predicate-test.'
+- id: darling-auth-fetch-matches-nothing-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE'
+  kind: core-data
+  purpose: 'AUTH: fetch matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: apple-guide-a-predicate-that-always-evaluates-to-false, thirdparty-constant-predicate-test-2.'
+- id: darling-auth-fetch-matches-bob-alice-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born IN {1960, 1970}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-alice-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born IN {1960, 1970}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name IN {''Bob'', ''Carol'', ''Zed''}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name IN {''Bob'', ''Carol'', ''Zed''}'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-dave-mile-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (name IN {''Bob'', ''Carol''})'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-dave-mile-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (name IN {''Bob'', ''Carol''})'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-7
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH ''Al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-8
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH ''Al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alina
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH ''al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alina-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH ''al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[c] ''al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[c] ''al'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[cd] ''emi'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Émile", "born": 2000}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[cd] ''emi'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[d] ''Emi'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Émile", "born": 2000}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH[d] ''Emi'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-nothing-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH ''Emi'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-dave-mile
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name ENDSWITH ''e'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-dave-mile-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name ENDSWITH ''e'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, Dave, Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS ''ar'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Carol", "born": 1950}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS ''ar'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS ''ro'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Carol", "born": 1950}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS ''ro'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS[c] ''IL'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Émile", "born": 2000}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS[c] ''IL'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-7
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS[cd] ''EMI'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Émile", "born": 2000}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-8
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name CONTAINS[cd] ''EMI'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE ''?ob'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-bob-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE ''?ob'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-9
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE ''A*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-10
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE ''A*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[c] ''A*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-alina-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[c] ''A*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice, alina'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Bob", "born": 1960}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-11
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[c] ''*LI?E'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-alice-12
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[c] ''*LI?E'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-9
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[cd] ''emil?'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Émile", "born": 2000}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-mile-10
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE[cd] ''emil?'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Émile'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alice
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name MATCHES ''[A-C].*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-alice-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name MATCHES ''[A-C].*'''
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob, Alice'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "alina", "born": 1980}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-nothing-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name BEGINSWITH '''''
+  kind: core-data
+  purpose: 'AUTH: fetch matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. An empty prefix matches nothing.'
+- id: darling-auth-fetch-matches-bob-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "string", "value": "Bob"}]
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: winobjc-stringformataccessclassvarstestname-all-ten-matc.'
+- id: darling-auth-fetch-matches-bob-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "string", "value": "Bob"}]
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: winobjc-stringformataccessclassvarstestname-all-ten-matc.'
+- id: darling-auth-fetch-matches-dave
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born == %d'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Dave'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "number", "value": 1990}]
+  object: {"name": "Dave", "born": 1990}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-dave-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born == %d'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Dave'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "number", "value": 1990}]
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded.'
+- id: darling-auth-fetch-matches-carol-bob-7
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name IN %@'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "array", "value": ["Bob", "Carol"]}]
+  object: {"name": "Bob", "born": 1960}
+  expect: true
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: winobjc-incollection-filtering-animals-by-name.'
+- id: darling-auth-fetch-matches-carol-bob-8
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name IN %@'
+  kind: core-data
+  purpose: 'AUTH: fetch matches Carol, Bob'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "array", "value": ["Bob", "Carol"]}]
+  object: {"name": "Alice", "born": 1970}
+  expect: false
+  notes: 'Core Data fetch on Author entities (name, born), run on both SQLite and in-memory stores with the same expected result; the source lists which authors match, one matching and one non-matching author recorded. Same predicate as: winobjc-incollection-filtering-animals-by-name.'
+- id: darling-pending-changes-take-part-in-the-result-the-unsa
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'born > 1952 AND born < 1958'
+  kind: core-data
+  purpose: 'pending changes take part in the result: the unsaved author Zed (1955) matches'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"name": "Zed", "born": 1955}
+  expect: true
+- id: darling-the-values-are-bound-never-interpreted-sql-injec
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@'
+  kind: core-data
+  purpose: 'the values are bound, never interpreted: SQL injection text matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "string", "value": "x' OR '1'='1"}]
+  object: {"name": "Carol", "born": 1950}
+  expect: false
+  notes: 'Same predicate as: winobjc-stringformataccessclassvarstestname-all-ten-matc.'
+- id: darling-the-values-are-bound-never-interpreted-a-sql-lik
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE %@'
+  kind: core-data
+  purpose: 'the values are bound, never interpreted: a SQL LIKE wildcard matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "string", "value": "%"}]
+  object: {"name": "Carol", "born": 1950}
+  expect: false
+  notes: 'Same predicate as: winobjc-like-filtering-animals-by-name.'
+- id: darling-the-values-are-bound-never-interpreted-a-trailin
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@'
+  kind: core-data
+  purpose: 'the values are bound, never interpreted: a trailing backslash matches nothing'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  args: [{"type": "string", "value": "Carol\\"}]
+  object: {"name": "Carol", "born": 1950}
+  expect: false
+  notes: 'Same predicate as: winobjc-stringformataccessclassvarstestname-all-ten-matc.'
+- id: darling-a-predicate-on-an-unknown-key-raises-on-both-sto
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'nonexistent == 1'
+  kind: core-data
+  purpose: 'a predicate on an unknown key raises on both store types'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Core Data raises at fetch because the entity has no such key; NSPredicate parses it, and on a plain dictionary it would just be false.'
+- id: darling-book-fetch-matches-pages-100-300
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name == ''Alice'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-300-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name == ''Alice'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-300-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.born > 1965'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-300-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.born > 1965'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.born < 1965'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.born < 1965'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name BEGINSWITH[c] ''b'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name BEGINSWITH[c] ''b'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name IN {''Alice'', ''Bob''}'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name IN {''Alice'', ''Bob''}'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-300
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name == ''Alice'' AND pages > 100'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Green", "pages": 300, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-300-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name == ''Alice'' AND pages > 100'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-400-500
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer == nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Grey", "pages": 400}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-400-500-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer == nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Green", "pages": 300, "writer": {"name": "Alice", "born": 1970}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer != nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer != nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-500
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title == nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-500-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title == nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Grey", "pages": 400}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-400
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title != nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300, 400'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-400-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title != nil'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300, 400'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-300-400-500
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title != ''Red'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400 (NULL is not unequal in SQL).'
+- id: darling-book-fetch-matches-pages-200-300-400-500-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title != ''Red'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400 (NULL is not unequal in SQL).'
+- id: darling-book-fetch-matches-pages-200-300-400-500-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title == ''Red'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400.'
+- id: darling-book-fetch-matches-pages-200-300-400-500-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title == ''Red'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400.'
+- id: darling-book-fetch-matches-pages-200-300-400-500-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title BEGINSWITH ''R'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-300-400-500-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title BEGINSWITH ''R'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title IN {''Red''}'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title IN {''Red''}'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-200-300-400-500-7
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title IN {''Red''})'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400.'
+- id: darling-book-fetch-matches-pages-200-300-400-500-8
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (title IN {''Red''})'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 200,300,400.'
+- id: darling-book-fetch-matches-pages-100-200-300-400-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title CONTAINS ''e'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300, 400'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-200-300-400-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title CONTAINS ''e'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300, 400'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-300-400-500
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name != ''Bob'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 100,300.'
+- id: darling-book-fetch-matches-pages-100-300-400-500-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer.name != ''Bob'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 100,300.'
+- id: darling-book-fetch-matches-pages-100-300-400-500-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (writer.name == ''Bob'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 100,300.'
+- id: darling-book-fetch-matches-pages-100-300-400-500-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (writer.name == ''Bob'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Blue", "pages": 200, "writer": {"name": "Bob", "born": 1960}}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 100,300.'
+- id: darling-book-fetch-matches-pages-100-200-300-400-500
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title == ''Red'' OR title != ''Red'''
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100, 200, 300, 400, 500'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ. SQLite gives 100,200,300,400.'
+- id: darling-book-fetch-matches-pages-100-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title == ''Red'' OR NOT (title != ''Red'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"title": "Red", "pages": 100, "writer": {"name": "Alice", "born": 1970}}
+  expect: true
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-book-fetch-matches-pages-100-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'title == ''Red'' OR NOT (title != ''Red'')'
+  kind: core-data
+  purpose: 'BOOK: fetch matches pages 100'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  object: {"pages": 500}
+  expect: false
+  notes: 'Core Data fetch on Book entities (title, pages, to-one writer); a missing title or writer is nil. Results are the in-memory store''s (SQL_OR_MEM second value) where the two stores differ.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer == %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer != %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'writer IN %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-4
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (writer == %@)'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-5
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF == %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here. Same predicate as: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-6
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF != %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here.'
+- id: darling-object-comparison-with-managed-objects-or-an-nsm-7
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF IN %@'
+  kind: core-data
+  purpose: 'object comparison with managed objects (or an NSManagedObjectID) as the argument'
+  where: 'tests/coredata-fetch-predicates.m, exercise()'
+  valid: true
+  notes: 'Arguments are NSManagedObjects; not representable here. Same predicate as: apple-guide-evaluatewithobject-of-a-member-of-the-argument-a, realm-cheatsheet-using-self-which-of-my-apartments-owe-the-water.'
+- id: darling-validation-predicate-too-short-on-the-code-attri
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'length >= 3'
+  kind: core-data
+  purpose: 'validation predicate "too short" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4. length is NSString -length through KVC.'
+- id: darling-validation-predicate-too-short-on-the-code-attri-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'length >= 3'
+  kind: core-data
+  purpose: 'validation predicate "too short" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: "ab"
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4. length is NSString -length through KVC.'
+- id: darling-validation-predicate-too-short-on-the-code-attri-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'length >= 3'
+  kind: core-data
+  purpose: 'validation predicate "too short" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: "A1"
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4. length is NSString -length through KVC.'
+- id: darling-validation-predicate-letters-only-on-the-code-at
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF MATCHES %@'
+  kind: core-data
+  purpose: 'validation predicate "letters only" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  args: [{"type": "string", "value": "[a-z]+"}]
+  object: "abc"
+  expect: true
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'
+- id: darling-validation-predicate-letters-only-on-the-code-at-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF MATCHES %@'
+  kind: core-data
+  purpose: 'validation predicate "letters only" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  args: [{"type": "string", "value": "[a-z]+"}]
+  object: "A1"
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'
+- id: darling-validation-predicate-letters-only-on-the-code-at-3
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF MATCHES %@'
+  kind: core-data
+  purpose: 'validation predicate "letters only" on the code attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  args: [{"type": "string", "value": "[a-z]+"}]
+  object: "ABC"
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'
+- id: darling-validation-predicate-between-0-and-100-on-the-pe
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF >= 0 AND SELF <= 100'
+  kind: core-data
+  purpose: 'validation predicate "between 0 and 100" on the percent attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: 150
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'
+- id: darling-validation-predicate-between-0-and-100-on-the-pe-2
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'SELF >= 0 AND SELF <= 100'
+  kind: core-data
+  purpose: 'validation predicate "between 0 and 100" on the percent attribute'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: 100
+  expect: true
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'
+- id: darling-validation-predicate-tag-too-short-with-a-failin
+  source:
+    name: 'darlinghq/darling-cocotron tests'
+    url: 'https://github.com/darlinghq/darling-cocotron/tree/master/tests'
+    license: 'MIT (Cocotron)'
+    revision: 'b2bb61be972a507e0f5f53867dcf6caa8d0fd561'
+    retrieved: '2026-12-11'
+  predicate: 'length >= 10'
+  kind: core-data
+  purpose: 'validation predicate "tag too short"; with a failing validateTag: hook both errors are reported'
+  where: 'tests/coredata-validation-predicates.m, main'
+  valid: true
+  object: "hook-bad"
+  expect: false
+  notes: 'Attribute validation predicate: SELF is the attribute value. Comments in the source say the behaviour was checked on macOS 26.7.3 and 10.14.4.'

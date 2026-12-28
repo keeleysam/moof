@@ -1,0 +1,405 @@
+# Example predicates: Apple unified logging sources (log(1) man page, `log help`, Technotes, Apple Platform Deployment and Support). See README.md.
+source:
+  name: 'Apple: log(1), `log help predicates` and `log help shorthand` on macOS 27.0.1, Apple Technotes, Apple Platform Deployment and Apple Support'
+  url: 'https://developer.apple.com/documentation/technotes'
+  license: 'Apple copyright, quoted for testing'
+  revision: 'per entry'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-apple-man-collect-kernel-development
+  predicate: 'process==kernel.development'''
+  kind: unified-log
+  purpose: 'Example argument to `log collect --predicate`'
+  where: 'log.1:187, `collect` -P/--predicate'
+  valid: true
+  notes: 'Written in the man page as `--predicate "process==kernel.development''"`, so after the shell strips the double quotes NSPredicate gets a stray single quote at the end, and `kernel.development` is an unquoted key path rather than a string. Looks like a typo for `process=="kernel.development"`. Relies on: process.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-subsystem
+  predicate: 'subsystem == "com.example.my_subsystem"'
+  kind: unified-log
+  purpose: 'Filter for specific subsystem'
+  where: 'log.1:720, PREDICATE-BASED FILTERING EXAMPLES'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-subsystem-category
+  predicate: "(subsystem == \"com.example.my_subsystem\") &&\n    (category == \"desired_category\")"
+  kind: unified-log
+  purpose: 'Filter for specific subsystem and category'
+  where: 'log.1:725, PREDICATE-BASED FILTERING EXAMPLES'
+  valid: true
+  notes: 'The shell argument spans two lines; the newline and four-space indent are part of the predicate. Relies on: subsystem, category.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-subsystem-category-in
+  predicate: "(subsystem == \"com.example.my_subsystem\") &&\n    (category IN { \"category1\", \"category2\" })"
+  kind: unified-log
+  purpose: 'Filter for specific subsystem and categories'
+  where: 'log.1:731, PREDICATE-BASED FILTERING EXAMPLES'
+  valid: true
+  notes: 'IN with an aggregate literal; spans two lines as in the man page. Relies on: subsystem, category.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-subsystem-sender-endswith
+  predicate: "(subsystem == \"com.example.my_subsystem\") &&\n    ((senderImagePath ENDSWITH \"mybinary\") ||\n     (senderImagePath ENDSWITH \"myframework\"))"
+  kind: unified-log
+  purpose: 'Filter for a specific subsystem and sender(s)'
+  where: 'log.1:737, PREDICATE-BASED FILTERING EXAMPLES'
+  valid: true
+  notes: 'Three lines as in the man page. Relies on: subsystem, senderImagePath.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-check-category
+  predicate: "subsystem == \"com.example.subsystem\"\n    and category contains \"CHECK\""
+  kind: unified-log
+  purpose: 'PREDICATE-BASED FILTERING EXAMPLES WITH LOG LINE: subsystem and a category containing CHECK, shown with its matching log line'
+  where: 'log.1:743, PREDICATE-BASED FILTERING EXAMPLES WITH LOG LINE'
+  valid: true
+  object:
+    process: 'timestamp'
+    processIdentifier: 10371
+    threadIdentifier: 509843
+    messageType: 'default'
+    subsystem: 'com.example.subsystem'
+    category: 'CHECKTIME'
+    eventMessage: 'Time is 06/13/2016 11:46:37'
+  expect: true
+  notes: 'Object is the sample line the man page prints under the command (`timestamp: [com.example.subsystem.CHECKTIME] Time is 06/13/2016 11:46:37`, thread 0x7c393, Default, PID 10371); the split of `[com.example.subsystem.CHECKTIME]` into subsystem and category is ours. Relies on: subsystem, category.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-hidd-iokit
+  predicate: "processImagePath endswith \"hidd\" and\n    senderImagePath contains[cd] \"IOKit\""
+  kind: unified-log
+  purpose: 'PREDICATE-BASED FILTERING EXAMPLES WITH LOG LINE: hidd messages sent from IOKit, shown with its matching log line'
+  where: 'log.1:751, PREDICATE-BASED FILTERING EXAMPLES WITH LOG LINE'
+  valid: true
+  object:
+    process: 'hidd'
+    processIdentifier: 113
+    processImagePath: '/usr/libexec/hidd'
+    sender: 'IOKit'
+    senderImagePath: '/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit'
+    messageType: 'info'
+    subsystem: 'com.apple.iohid'
+    category: 'default'
+    eventMessage: 'Loaded 6 HID plugins'
+  expect: true
+  notes: 'Object is the sample line the man page prints (`hidd: (IOKit) [com.apple.iohid.default] Loaded 6 HID plugins`, Info, PID 113); the line shows only the process and sender names, so processImagePath and senderImagePath are filled in by us with the usual paths. Lower-case operators and the [cd] modifier. Relies on: processImagePath, senderImagePath.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-logrc-app
+  predicate: 'process == "application"'
+  kind: unified-log
+  purpose: '~/.logrc predicate alias `app`'
+  where: 'log.1:975, FILES (.logrc example)'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-logrc-errors
+  predicate: 'process == "application" and messageType == error'
+  kind: unified-log
+  purpose: '~/.logrc predicate alias `errors`: errors from the application process'
+  where: 'log.1:976, FILES (.logrc example)'
+  valid: true
+  notes: '`error` is a bare word: the log tool treats it as a messageType constant, plain NSPredicate parses it as a key path. Relies on: process, messageType, the `error` constant.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-logrc-merged
+  predicate: 'process == "application" and subsystem == "com.example.support"'
+  kind: unified-log
+  purpose: '~/.logrc predicate alias `s`, written as two adjacent single-quoted strings that the .logrc parser glues together'
+  where: 'log.1:977-979, FILES (.logrc example)'
+  valid: true
+  notes: 'Recorded after the .logrc gluing of `''process == "application" and ''` and `''subsystem == "com.example.support"''`. Relies on: process, subsystem.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-shorthand-1
+  predicate: 's=com.example.my_subsystem'
+  kind: other
+  purpose: 'Shorthand: filter for specific subsystem'
+  where: 'log.1:820, SHORTHAND-BASED FILTERING EXAMPLES'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-shorthand-2
+  predicate: 'c:network and "subtext to find"'
+  kind: other
+  purpose: 'Shorthand: categories containing "network" with messages containing certain text'
+  where: 'log.1:826, SHORTHAND-BASED FILTERING EXAMPLES'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-shorthand-3
+  predicate: 's=com.example.my_subsystem and category=category1|category2'
+  kind: other
+  purpose: 'Shorthand: filter for specific subsystem and categories'
+  where: 'log.1:831, SHORTHAND-BASED FILTERING EXAMPLES'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-man-shorthand-4
+  predicate: 'p=myprocess|yourprocess and type=error'
+  kind: other
+  purpose: 'Shorthand: filter for errors from processes'
+  where: 'log.1:836, SHORTHAND-BASED FILTERING EXAMPLES'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: 'log(1) man page, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/share/man/man1/log.1'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-safari
+  predicate: 'process=="Safari"'
+  kind: unified-log
+  purpose: 'show logs only from the ''Safari'' process'
+  where: 'log help predicates, examples'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: '`log help predicates`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-pid-lorem
+  predicate: 'processIdentifier=93030 AND composedMessage CONTAINS "lorem ipsum"'
+  kind: unified-log
+  purpose: 'show log events for a given pid that contain the text ''lorem ipsum'''
+  where: 'log help predicates, examples'
+  valid: true
+  notes: 'Single `=` for equality. Relies on: processIdentifier, composedMessage (the macOS 27 field list names composedMessage, not eventMessage).'
+  source:
+    name: '`log help predicates`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-pid-fault-error
+  predicate: 'processIdentifier=93030 AND (logType="fault" OR logType="error")'
+  kind: unified-log
+  purpose: 'show only fault and error messages for a given pid'
+  where: 'log help predicates, examples'
+  valid: true
+  notes: 'Log types written as quoted strings, not bare constants. Relies on: processIdentifier, logType (listed as type "log type" with values default, release, info, debug, error, fault).'
+  source:
+    name: '`log help predicates`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-1
+  predicate: 'p=Safari'
+  kind: other
+  purpose: 'show logs only from the ''Safari'' process'
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-2
+  predicate: 'p=foo|bar'
+  kind: other
+  purpose: 'show logs only from the ''foo'' or ''bar'' processes'
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-3
+  predicate: 'type>=ERROR'
+  kind: other
+  purpose: 'show logs with errors or higher'
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-4
+  predicate: 'pid=93030 AND m:"lorem ipsum"'
+  kind: other
+  purpose: 'show log events for a given pid that contain the text ''lorem ipsum'''
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-5
+  predicate: 'pid=93030 AND "lorem ipsum"'
+  kind: other
+  purpose: 'show log events for a given pid that contain the text ''lorem ipsum'', more briefly'
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-help-shorthand-6
+  predicate: 'pid=93030 AND (type=fault OR type=error)'
+  kind: other
+  purpose: 'show only fault and error messages for a given pid'
+  where: 'log help shorthand, examples'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand.'
+  source:
+    name: '`log help shorthand`, macOS 27.0.1 (26A434)'
+    url: 'file:///usr/bin/log'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'macOS 27.0.1 (26A434)'
+    retrieved: '2026-12-11'
+- id: ul-apple-tn3103-passd-passkit
+  predicate: 'process == "passd" || subsystem == "com.apple.passkit"'
+  kind: unified-log
+  purpose: 'Inspect detailed merchant session validation errors on macOS Safari: stream log messages from passd and PassKit'
+  where: 'Troubleshooting merchant validation (code listing with `log stream --level debug`)'
+  valid: true
+  notes: 'Relies on: process, subsystem.'
+  source:
+    name: 'TN3103: Apple Pay on the Web troubleshooting guide'
+    url: 'https://developer.apple.com/documentation/technotes/tn3103-apple-pay-on-the-web-troubleshooting-guide'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'DocC JSON as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-apple-tn3163-coredata-import
+  predicate: "process = \"YourCoolApp\" \n                and subsystem = \"com.apple.coredata\" \n                and message contains[cd] \"import\""
+  kind: unified-log
+  purpose: 'Extract logs between two timestamps for the process YourCoolApp, with the subsystem com.apple.coredata and messages containing "import"'
+  where: 'Gather the logs (code listing)'
+  valid: true
+  notes: 'Three lines with trailing spaces, as in the listing. The listing writes the options with U+2014 instead of a double hyphen and has no line-continuation backslashes, so it would not run as printed. `message` is a shorthand field name, not one of the NSPredicate keys in `log help predicates`. Relies on: process, subsystem, message.'
+  source:
+    name: 'TN3163: Understanding the synchronization of NSPersistentCloudKitContainer'
+    url: 'https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'DocC JSON as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-apple-pppc-tcc-attributionchain
+  predicate: 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
+  kind: unified-log
+  purpose: 'Find the responsible process (the attribution chain) when TCC prompts, to decide what to put in a PPPC payload'
+  where: 'Privacy Preferences Policy Control payload settings, `log stream --debug --predicate`'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. Same predicate as: ul-blog-sosx-tcc-attribution.'
+  source:
+    name: 'Apple Platform Deployment: Privacy Preferences Policy Control device management payload settings'
+    url: 'https://support.apple.com/guide/deployment/dep38df53c2a/web'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-apple-btm-mcx
+  predicate: 'subsystem = ''com.apple.backgroundtaskmanagement''and category = ''mcx'''
+  kind: unified-log
+  purpose: 'View background task management logs for managed login items'
+  where: 'Manage login items and background tasks on Mac, `log stream --debug --info --predicate`'
+  valid: true
+  notes: 'No space between the closing quote and `and` (`''com.apple.backgroundtaskmanagement''and`), as on the page; single `=` and single-quoted strings inside a double-quoted shell argument. Relies on: subsystem, category.'
+  source:
+    name: 'Apple Platform Deployment: Manage login items and background tasks on Mac'
+    url: 'https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-apple-102009-devicemgr
+  predicate: '(eventMessage contains[cd] ''devicemgr'') or (category contains[cd] ''HTTPServer'')'
+  kind: unified-log
+  purpose: 'Additional information for Profile Manager issues (`sudo log show --info --debug --predicate`)'
+  where: 'Profile Manager logs section'
+  valid: true
+  notes: 'Relies on: eventMessage, category.'
+  source:
+    name: 'Apple Support 102009: Resolve issues with Profile Manager in macOS Server'
+    url: 'https://support.apple.com/en-us/102009'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'page as served 2026-12-11'
+    retrieved: '2026-12-11'
+- id: ul-apple-126655-ats-shorthand
+  predicate: 'p=appstoreagent|appstored|managedappdistributionagent|managedappdistributiond|ManagedClient|ManagedClientAgent|mdmclient|mdmd|mdmuserd|MuseBuddyApp|NanoSettings|Preferences|profiled|profiles|RemoteManagementAgent|remotemanagementd|Setup|''Setup Assistant''|''System Settings''|teslad|TVSettings|TVSetup|XPCAcmeService AND s=com.apple.network AND m:''ATS Violation''|''ATS FCPv2.1 violation'''
+  kind: other
+  purpose: 'Filter a sysdiagnose logarchive for connections from management processes that violate the new TLS (ATS) requirements'
+  where: 'Review the logs (`log show --archive system_logs.logarchive --info -P "..."`)'
+  valid: unknown
+  notes: 'This is `log` shorthand, not NSPredicate syntax: the log tool rewrites shorthand into an NSPredicate before filtering. Recorded to see what NSPredicate itself makes of it; valid stays unknown because the source only claims it works as shorthand. Uses `|` alternation on both p= and m:, single-quoted values with spaces, and AND. The Eclectic Light Company rewrote the network part as NSPredicate (ul-blog-ecl-2026-ats-nspredicate).'
+  source:
+    name: 'Apple Support 126655: Prepare your network environment for stricter security requirements'
+    url: 'https://support.apple.com/en-us/126655'
+    license: 'Apple copyright, quoted for testing'
+    revision: 'published 2026-11-18, as served 2026-12-11'
+    retrieved: '2026-12-11'

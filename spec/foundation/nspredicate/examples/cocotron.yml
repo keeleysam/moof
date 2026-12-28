@@ -1,0 +1,153 @@
+# Example predicates: Cocotron Predicate unit test. See README.md.
+source:
+  name: 'cjwl/cocotron testing/UnitTests/Predicate.m'
+  url: 'https://github.com/cjwl/cocotron/blob/master/testing/UnitTests/Predicate.m'
+  license: 'MIT (Copyright (c) 2009 Johannes Fortmann)'
+  revision: '9cda7d719428a8ff940b134e391e511104ee0b5d'
+  retrieved: '2026-12-11'
+entries:
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr
+  predicate: 'name contains %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "Some"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-2
+  predicate: 'name beginswith %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "Some"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-3
+  predicate: 'name endswith %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "thing"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa
+  predicate: 'name beginswith %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "None"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: false
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa-2
+  predicate: 'name endswith %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "None"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: false
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa-3
+  predicate: 'name contains %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "None"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: false
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa-4
+  predicate: 'unavailable like %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "None"}]
+  object: {"name": "Something", "value": 17.5}
+  expect: false
+  notes: 'unavailable is a missing key.'
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-4
+  predicate: 'value < %f'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "real", "value": 20.0}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-5
+  predicate: 'value > %f'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "real", "value": 17.3}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-6
+  predicate: 'value between {%f, %f}'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "real", "value": 15.0}, {"type": "real", "value": 20.0}]
+  object: {"name": "Something", "value": 17.5}
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa-5
+  predicate: 'value between {%f, %f}'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "real", "value": 20.0}, {"type": "real", "value": 25.0}]
+  object: {"name": "Something", "value": 17.5}
+  expect: false
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-7
+  predicate: 'self == %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "Hello"}]
+  object: "Hello"
+  expect: true
+  notes: 'Same predicate as: apportable-objectsubstitutionpredicate-self-equals-a-custom.'
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-fa-6
+  predicate: 'self != %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, false'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "Hello"}]
+  object: "Hello"
+  expect: false
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-8
+  predicate: 'self like %@'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "H?llo"}]
+  object: "Hello"
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-9
+  predicate: 'NOT (self == %@)'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  args: [{"type": "string", "value": "Hello"}]
+  object: "Jello"
+  expect: true
+- id: cocotron-stasserttruenothrow-evaluates-without-raising-tr-10
+  predicate: 'self == "Hello"'
+  kind: test-suite
+  purpose: 'STAssertTrueNoThrow: evaluates without raising, true'
+  where: 'testing/UnitTests/Predicate.m, testPredicateParsing'
+  valid: true
+  object: "Hello"
+  expect: true

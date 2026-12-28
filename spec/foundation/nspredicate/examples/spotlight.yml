@@ -1,0 +1,411 @@
+# Example predicates: Spotlight NSMetadataQuery predicates (kMDItem attributes in NSPredicate syntax, not mdfind query syntax) from GitHub code search. See README.md.
+source:
+  name: 'GitHub code search: NSMetadataQuery predicates with kMDItem attributes'
+  url: 'https://github.com/search?type=code'
+  license: 'per entry'
+  revision: 'per entry (commit of the matched file)'
+  retrieved: '2026-12-11'
+entries:
+- id: spot-sysbar-1
+  predicate: 'kMDItemDisplayName LIKE[cd] %@ AND NOT (kMDItemContentType == ''com.apple.application-bundle'')'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in CommandSearches.swift; the source does not describe it further'
+  where: 'Sources/Sysbar/CommandSearches.swift:66'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Atanur/sysbar'
+    url: 'https://github.com/Atanur/sysbar'
+    license: 'MIT'
+    revision: '07907880'
+    retrieved: '2026-12-11'
+- id: spot-screeen-1
+  predicate: 'kMDItemIsScreenCapture = 1'
+  kind: spotlight
+  purpose: 'Watch for new screenshots'
+  where: 'Lib/Screeen/ScreenShotObserver.swift:53'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 'Clipy/Screeen'
+    url: 'https://github.com/Clipy/Screeen'
+    license: 'MIT'
+    revision: 'd0fc7897'
+    retrieved: '2026-12-11'
+- id: spot-munki-1
+  predicate: '(kMDItemKind = "Application")'
+  kind: spotlight
+  purpose: 'Find applications with NSMetadataQuery'
+  where: 'code/client/munkilib/munkicommon.py:2083'
+  valid: true
+  notes: 'Python (PyObjC) NSMetadataQuery predicate in an old fork of munki. NSPredicate for NSMetadataQuery (Spotlight attribute names), from Python code.'
+  source:
+    name: 'DINKIN/munki'
+    url: 'https://github.com/DINKIN/munki'
+    license: 'NOASSERTION'
+    revision: '83ac491a'
+    retrieved: '2026-12-11'
+- id: spot-findr-1
+  predicate: 'kMDItemFSName CONTAINS[cd] %@ || kMDItemDisplayName CONTAINS[cd] %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in SearchEngine.swift; the source does not describe it further'
+  where: 'Sources/Findr/Search/SearchEngine.swift:52'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'FujiwaraChoki/findr'
+    url: 'https://github.com/FujiwaraChoki/findr'
+    license: 'MIT'
+    revision: '24958d1e'
+    retrieved: '2026-12-11'
+- id: spot-finderflow-1
+  predicate: 'kMDItemFSExtension ==[cd] %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in SearchEngine.swift; the source does not describe it further'
+  where: 'FinderFlow/SearchEngine.swift:156'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Gtarafdar/FinderFlow'
+    url: 'https://github.com/Gtarafdar/FinderFlow'
+    license: 'MIT'
+    revision: 'ef48982d'
+    retrieved: '2026-12-11'
+- id: spot-finderflow-2
+  predicate: 'kMDItemUserTags ==[cd] %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in SearchEngine.swift; the source does not describe it further'
+  where: 'FinderFlow/SearchEngine.swift:187'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Gtarafdar/FinderFlow'
+    url: 'https://github.com/Gtarafdar/FinderFlow'
+    license: 'MIT'
+    revision: 'ef48982d'
+    retrieved: '2026-12-11'
+- id: spot-finderflow-3
+  predicate: 'kMDItemFSLabel == %d'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in SearchEngine.swift; the source does not describe it further'
+  where: 'FinderFlow/SearchEngine.swift:189'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Gtarafdar/FinderFlow'
+    url: 'https://github.com/Gtarafdar/FinderFlow'
+    license: 'MIT'
+    revision: 'ef48982d'
+    retrieved: '2026-12-11'
+- id: spot-justused-1
+  predicate: '(kMDItemContentType != ''com.apple.mail.emlx'') && (kMDItemContentType != ''public.vcard'')'
+  kind: spotlight
+  purpose: 'Now, we don''t want to include email messages in the result set, so add in an AND that excludes them'
+  where: 'JustUsed/Model/SpotlightDocumentTracker.swift:54'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 'HIIT/JustUsed'
+    url: 'https://github.com/HIIT/JustUsed'
+    license: 'MIT'
+    revision: 'a32490ea'
+    retrieved: '2026-12-11'
+- id: spot-mactoys-1
+  predicate: 'kMDItemLastUsedDate >= %@ && kMDItemContentType != ''com.apple.application-bundle'''
+  kind: spotlight
+  purpose: 'Recently used documents (empty Files page).'
+  where: 'Sources/Modules/CommandPalette/Providers/FilesProvider.swift:158'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Last-emo-boy/mactoys'
+    url: 'https://github.com/Last-emo-boy/mactoys'
+    license: 'MIT'
+    revision: '678b35e9'
+    retrieved: '2026-12-11'
+- id: spot-postgresprefs-1
+  predicate: 'kMDItemFSName ==[c] %@'
+  kind: spotlight
+  purpose: 'Postgres.app installed, do a spotlight search for data dirs'
+  where: 'PostgreSQL/Classes/PGSearchController.m:259'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Objective-C code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'MaccaTech/PostgresPrefs'
+    url: 'https://github.com/MaccaTech/PostgresPrefs'
+    license: 'MIT'
+    revision: 'cd3fcbed'
+    retrieved: '2026-12-11'
+- id: spot-postgresprefs-2
+  predicate: 'kMDItemFSName like[c] %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in PGSearchController.m; the source does not describe it further'
+  where: 'PostgreSQL/Classes/PGSearchController.m:269'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Objective-C code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'MaccaTech/PostgresPrefs'
+    url: 'https://github.com/MaccaTech/PostgresPrefs'
+    license: 'MIT'
+    revision: 'cd3fcbed'
+    retrieved: '2026-12-11'
+- id: spot-cc-haha-1
+  predicate: 'kMDItemContentType == %@ AND kMDItemFSName LIKE %@ AND kMDItemLastUsedDate_Ranking >= %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in AppInventory.swift; the source does not describe it further'
+  where: 'native/cu-helper/Sources/cu-helper/AppInventory.swift:73'
+  valid: true
+  notes: '`kMDItemLastUsedDate_Ranking` is an undocumented ranking attribute. NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'NanmiCoder/cc-haha'
+    url: 'https://github.com/NanmiCoder/cc-haha'
+    license: 'NOASSERTION'
+    revision: 'cb511e7f'
+    retrieved: '2026-12-11'
+- id: spot-applist-1
+  predicate: 'kMDItemContentType == ''com.apple.application-bundle'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in applist.mm; the source does not describe it further'
+  where: 'applist.mm:16'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Objective-C++ code.'
+  source:
+    name: 'Neved4/applist'
+    url: 'https://github.com/Neved4/applist'
+    license: 'MIT'
+    revision: 'd347a571'
+    retrieved: '2026-12-11'
+- id: spot-rebar-1
+  predicate: 'kMDItemFSName == ''hosts'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in fw_system2.swift; the source does not describe it further'
+  where: 'samples/fw_system2.swift:27'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 'OverlordDev/rebar'
+    url: 'https://github.com/OverlordDev/rebar'
+    license: 'MIT'
+    revision: '4b233da0'
+    retrieved: '2026-12-11'
+- id: spot-kramaisland-1
+  predicate: 'kMDItemFSName CONTAINS[cd] %@ AND NOT kMDItemContentType == ''com.apple.application-bundle'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in LauncherEngine.swift; the source does not describe it further'
+  where: 'Sources/KramaIsland/LauncherEngine.swift:218'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'Seavik2142/KramaIsland'
+    url: 'https://github.com/Seavik2142/KramaIsland'
+    license: 'MIT'
+    revision: '1978adef'
+    retrieved: '2026-12-11'
+- id: spot-leann-1
+  predicate: 'kMDItemContentTypeTree CONTAINS ''public.item'''
+  kind: spotlight
+  purpose: 'Create query with public.item predicate'
+  where: 'apps/semantic_file_search/spotlight_index_dump.py:89'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Python code.'
+  source:
+    name: 'StarTrail-org/LEANN'
+    url: 'https://github.com/StarTrail-org/LEANN'
+    license: 'MIT'
+    revision: '2eca0edb'
+    retrieved: '2026-12-11'
+- id: spot-cra-1
+  predicate: 'kMDItemIsScreenCapture == 1 AND kMDItemFSCreationDate >= %@'
+  kind: spotlight
+  purpose: 'Watch for screenshots created since a date'
+  where: 'Sources/Cra/Services/ScreenshotWatcher.swift:86'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'VictorKildahl/cra'
+    url: 'https://github.com/VictorKildahl/cra'
+    license: 'MIT'
+    revision: 'd08d57b8'
+    retrieved: '2026-12-11'
+- id: spot-pearcleaner-1
+  predicate: 'kMDItemDisplayName ==[cd] %@ OR kMDItemDisplayName ==[cd] %@'
+  kind: spotlight
+  purpose: 'Strict: Only exact filename matches'
+  where: 'Pearcleaner/Logic/AppPathsFetch.swift:507'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'alienator88/Pearcleaner'
+    url: 'https://github.com/alienator88/Pearcleaner'
+    license: 'NOASSERTION'
+    revision: '7724df71'
+    retrieved: '2026-12-11'
+- id: spot-pearcleaner-2
+  predicate: 'kMDItemEncodingApplications CONTAINS[cd] %@'
+  kind: spotlight
+  purpose: 'EncodingApplications: appName only (array of apps that processed the file)'
+  where: 'Pearcleaner/Logic/AppPathsFetch.swift:546'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'alienator88/Pearcleaner'
+    url: 'https://github.com/alienator88/Pearcleaner'
+    license: 'NOASSERTION'
+    revision: '7724df71'
+    retrieved: '2026-12-11'
+- id: spot-pearcleaner-3
+  predicate: 'kMDItemPath LIKE[cd] %@'
+  kind: spotlight
+  purpose: 'For multi-word names: each part must appear in display name OR path'
+  where: 'Pearcleaner/Logic/AppPathsFetch.swift:566'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'alienator88/Pearcleaner'
+    url: 'https://github.com/alienator88/Pearcleaner'
+    license: 'NOASSERTION'
+    revision: '7724df71'
+    retrieved: '2026-12-11'
+- id: spot-dsfquickactionbar-1
+  predicate: 'kMDItemDisplayName contains[cd] ''%@'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in MetadataSearch.swift; the source does not describe it further'
+  where: 'Demos/Simple Demo/FauxSpotlight/MetadataSearch.swift:216'
+  valid: true
+  notes: 'Called as `NSPredicate(format: "kMDItemDisplayName contains[cd] ''%@''", searchTerm)`. The %@ is inside single quotes, so NSPredicate reads it as the literal text %@ and the searchTerm argument is ignored: a bug in the source. NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 'dagronf/DSFQuickActionBar'
+    url: 'https://github.com/dagronf/DSFQuickActionBar'
+    license: 'MIT'
+    revision: '7be7b3bd'
+    retrieved: '2026-12-11'
+- id: spot-bettertouchtoolplugins-1
+  predicate: 'kMDItemContentType == ''com.apple.xcode.project'' || kMDItemContentType == ''com.apple.dt.document.workspace'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in XcodeRecentProjects.swift; the source does not describe it further'
+  where: 'plugins/community/launcher-xcode-recent-projects/XcodeRecentProjects.swift:141'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 'folivoraAI/BetterTouchToolPlugins'
+    url: 'https://github.com/folivoraAI/BetterTouchToolPlugins'
+    license: 'MIT'
+    revision: 'c8eb6256'
+    retrieved: '2026-12-11'
+- id: spot-pulsar-1
+  predicate: 'kMDItemIsScreenCapture == 1 AND kMDItemContentCreationDate > %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in luce-reagisce.swift; the source does not describe it further'
+  where: 'Moduli/Luce/luce-reagisce.swift:153'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'juliendesigncraft/pulsar'
+    url: 'https://github.com/juliendesigncraft/pulsar'
+    license: 'NOASSERTION'
+    revision: '504bd639'
+    retrieved: '2026-12-11'
+- id: spot-simlaunch-1
+  predicate: 'kMDItemDisplayName == ''iPhoneSimulator.platform'''
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in PLSimulatorDiscovery.m; the source does not describe it further'
+  where: 'Source/PLSimulator/PLSimulatorDiscovery.m:76'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Objective-C code.'
+  source:
+    name: 'landonf/simlaunch'
+    url: 'https://github.com/landonf/simlaunch'
+    license: 'MIT'
+    revision: 'f4edb319'
+    retrieved: '2026-12-11'
+- id: spot-mas-1
+  predicate: 'kMDItemAppStoreAdamID = %@'
+  kind: spotlight
+  purpose: 'Find an installed App Store app by its Adam ID'
+  where: 'Sources/mas/Models/InstalledApp.swift:316'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'mas-cli/mas'
+    url: 'https://github.com/mas-cli/mas'
+    license: 'MIT'
+    revision: '6c5032dc'
+    retrieved: '2026-12-11'
+- id: spot-monkesearch-1
+  predicate: 'kMDItemContentTypeTree CONTAINS %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in parser.py; the source does not describe it further'
+  where: 'app/parser.py:114'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Python code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'monkesearch/monkeSearch'
+    url: 'https://github.com/monkesearch/monkeSearch'
+    license: 'Apache-2.0'
+    revision: '5661a8c4'
+    retrieved: '2026-12-11'
+- id: spot-katib-1
+  predicate: '(kMDItemDisplayName LIKE[cd] %@) AND (kMDItemContentTypeTree != %@)'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in FileSearchProvider.swift; the source does not describe it further'
+  where: 'Sources/KatibLauncher/FileSearchProvider.swift:94'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'sevensevensix776/katib'
+    url: 'https://github.com/sevensevensix776/katib'
+    license: 'MIT'
+    revision: '1c555300'
+    retrieved: '2026-12-11'
+- id: spot-starfind-1
+  predicate: 'NOT (kMDItemContentTypeTree == %@)'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in QuerySyntax.swift; the source does not describe it further'
+  where: 'Sources/StarFind/QuerySyntax.swift:514'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'starsdaisuki/starfind'
+    url: 'https://github.com/starsdaisuki/starfind'
+    license: 'MIT'
+    revision: '3ed7a7df'
+    retrieved: '2026-12-11'
+- id: spot-frog-1
+  predicate: '(ANY kMDItemContentTypeTree == ''public.content'' OR ANY kMDItemContentTypeTree == ''public.folder'') AND NOT (ANY kMDItemContentTypeTree == ''com.apple.application-bundle'')'
+  kind: spotlight
+  purpose: 'Far more than is ever listed. Gathering past it only costs time, most of all on the main thread.'
+  where: 'native/FrogApp/Features/CommandBar.swift:762'
+  valid: true
+  notes: 'ANY on the multi-valued kMDItemContentTypeTree. NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code.'
+  source:
+    name: 't1llo/frog'
+    url: 'https://github.com/t1llo/frog'
+    license: 'MIT'
+    revision: '3f47490c'
+    retrieved: '2026-12-11'
+- id: spot-findercatalog-1
+  predicate: '(kMDItemFSName like[c] %@) OR (kMDItemTextContent like[c] %@)'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in Common.swift; the source does not describe it further'
+  where: 'Catalog/Common.swift:29'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'tylerhall/FinderCatalog'
+    url: 'https://github.com/tylerhall/FinderCatalog'
+    license: 'MIT'
+    revision: '32b20aa0'
+    retrieved: '2026-12-11'
+- id: spot-findersearch-1
+  predicate: 'kMDItemUserTags LIKE %@'
+  kind: spotlight
+  purpose: 'NSMetadataQuery predicate in Model.swift; the source does not describe it further'
+  where: 'Sources/FinderSearch/Model.swift:792'
+  valid: true
+  notes: 'NSPredicate for NSMetadataQuery (Spotlight attribute names), from Swift code. Format arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'zeusinsight/FinderSearch'
+    url: 'https://github.com/zeusinsight/FinderSearch'
+    license: 'MIT'
+    revision: 'e68ac7d1'
+    retrieved: '2026-12-11'

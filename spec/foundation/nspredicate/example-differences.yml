@@ -1,0 +1,315 @@
+# Examples where this library doesn't do what the source says, each with its reason; rust/core/tests/examples.rs fails on any other difference, and on an entry here that now agrees. These are the sources' claims, not Apple's: most sources were never checked against NSPredicate.
+# parse: entries the source presents as working (valid: true) that this library doesn't parse, with the arguments the source records.
+parse:
+  - id: apple-guide-compound-predicate-with-two-comparisons-from-a-f
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-evaluating-attachments-of-an-app-extension-item
+    reason: 'UTI-CONFORMS-TO, the operator of app extension activation rules, isn''t one this library parses'
+  - id: apple-guide-fetch-request-predicate-employees-that-earn-more
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-following-a-relationship-with-a-key-path
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-in-with-a-collection-argument-nsarray-nsset-or-n
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-joins-testing-object-equality-is-cheaper-than-a
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-performance-a-regular-expression-before-a-simple
+    reason: 'the guide writes the regular expression without quotes, as an illustration rather than a working predicate'
+  - id: apple-guide-performance-the-simple-test-first-so-the-regex-r
+    reason: 'the guide writes the regular expression without quotes, as an illustration rather than a working predicate'
+  - id: apple-guide-testing-a-boolean-attribute-with-nsnumber-number
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-the-clause-equivalent-to-uttypeconformsto-a-b
+    reason: 'UTI-CONFORMS-TO, the operator of app extension activation rules, isn''t one this library parses'
+  - id: apple-guide-the-value-of-key-attributename-equals-the-object
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-the-value-of-key-k-equals-the-object
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-the-value-of-key-k-equals-the-string-literal
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apple-guide-to-many-relationship-with-a-float-argument
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: apportable-objectsubstitutionpredicate-self-equals-a-custom
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: couchbase-issue-1668-function-with-regexp-like-expects-mar
+    reason: 'FUNCTION passes more arguments than its selector takes, which this library refuses'
+  - id: couchbase-translates-to-the-json-query-where-regexp-like-e
+    reason: 'FUNCTION passes more arguments than its selector takes, which this library refuses'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-4
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-5
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-6
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: darling-object-comparison-with-managed-objects-or-an-nsm-7
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-cheatsheet-format-string-summary-object-s-attribute-name-is
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-cheatsheet-format-string-summary-pass-a-string-variable-to
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-cheatsheet-format-string-summary-templated-predicate-checks
+    reason: 'a typo in the source for name IN $NAME_LIST; %n isn''t a format specifier NSPredicate takes'
+  - id: realm-cheatsheet-string-comparison-example
+    reason: 'BEGINS WITH (two words) is the cheat sheet''s spelling; NSPredicate''s operator is BEGINSWITH'
+  - id: realm-cheatsheet-using-self-which-of-my-apartments-owe-the-water
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testany-expected-predicate-string-of-the-swift-q
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-realm-raises
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-10
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-11
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-12
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-7
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-8
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testbinarycomparisoninpredicate-rlmassertcount-e-9
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcollectioncontainsrange-expected-predicate-s
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcollectionsqueryallvaluesallkeys-realm-raise
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcollectionsqueryallvaluesallkeys-realm-raise-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcollectionsqueryallvaluesallkeys-realm-raise-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcollectionsqueryallvaluesallkeys-realm-raise-4
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcompoundand-expected-predicate-string-of-the
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcompoundand-expected-predicate-string-of-the-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcompoundand-expected-predicate-string-of-the-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcompoundmixed-expected-predicate-string-of-t
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testcontainsin-expected-predicate-string-of-the
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testdictionaryqueryallkeys-rlmassertcount-expect
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testdictionaryqueryallvalues-nsstring-rlmassertc
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testdictionaryqueryallvalues-rlmobject-query-use
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testdictionaryquerykeysubscript-rlmassertcount-e
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testdictionarysubscriptthrowsexception-realm-rai-4
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testequalmappedtoembeddedobject-expected-predica
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testimplicitbooleanoperation-expected-predicate
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-expected-predicate-string-of
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-expected-predicate-string-of-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-query-used-by-the-test-10
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-query-used-by-the-test-12
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-query-used-by-the-test-7
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-query-used-by-the-test-8
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkingobjects-query-used-by-the-test-9
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkquerynewobjectcausesemptyresults-rlmasse
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlinkstodeletedormovedobject-query-used-by-th
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testlistcontainsanyinobject-expected-predicate-s
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testmapallvalues-expected-predicate-string-of-th
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testmemberwiseequality-expected-predicate-string
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testmemberwiseequality-expected-predicate-string-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testmixedsubscriptsthrowsexception-realm-raises
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testnestedanyrealmlist-expected-predicate-string
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testnestedanyrealmlist-expected-predicate-string-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testnestedanyrealmlist-expected-predicate-string-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testpredicatemisuse-realm-raises-type-int-for-be-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testpredicatenotsupported-realm-raises-operator
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testquerywithdates-rlmassertcount-expects-2-allt
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testquerywithobjects-rlmassertcount-expects-2-al
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testsubquery-expected-predicate-string-of-the-sw
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testsubquery-expected-predicate-string-of-the-sw-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testsubquery-expected-predicate-string-of-the-sw-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testsubquery-expected-predicate-string-of-the-sw-4
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: realm-testuuidrealmquery-rlmassertcount-expects-1-uuid
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-cc-haha-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-cra-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-findercatalog-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-finderflow-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-finderflow-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-finderflow-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-findersearch-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-findr-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-katib-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-kramaisland-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-mactoys-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-mas-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-monkesearch-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-pearcleaner-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-pearcleaner-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-pearcleaner-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-postgresprefs-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-postgresprefs-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-pulsar-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-starfind-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: spot-sysbar-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-entity-framework-translation-test-against-a-test-8
+    reason: 'NOW() is Entity Framework''s spelling; NSExpression''s function is now()'
+  - id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-10
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-11
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-12
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-13
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-14
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-15
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-16
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-17
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-4
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-5
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-expected-nspredicate-format-that-the-builder-mus-6
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-nested-subquery-with-a-reused-variable-name
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-predikit-predicatestring-for-a-builder-call-3
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-testcomparestringandguid-a-guid-equals-its-strin
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: thirdparty-translates-to-a-mongodb-range-query
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-apple-man-collect-kernel-development
+    reason: 'the man page''s example has a stray quote at the end, so the string is never closed'
+  - id: ul-blog-ecl-2025-typo-bar-c
+    reason: 'a typo in the source, |c] for [c]'
+  - id: ul-gh-apple-browsers-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-arke-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-catbird-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-catbird-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-ferros-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-ios-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-koan-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-mezzanine-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-oslogviewer-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-otter-log-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-otter-log-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-ourin-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-react-native-app-logs-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-ronin-puppet-1
+    reason: 'a Puppet template, <%= ... %>, that Puppet fills in before log reads the predicate'
+  - id: ul-gh-ronin-puppet-2
+    reason: 'a Puppet template, <%= ... %>, that Puppet fills in before log reads the predicate'
+  - id: ul-gh-swift-unified-log-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-unixnu-pagani-drivers-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gh-velo-1
+    reason: 'a shell command substitution that the shell expands before log reads the predicate'
+  - id: ul-gh-wisp-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gha-dnshield-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gha-dnshield-2
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-gha-macos-enterprise-privileges-1
+    reason: 'the source doesn''t record the arguments of its format specifiers'
+  - id: ul-ghs-teamstarwolf-1
+    reason: 'OR followed by a string alone, which isn''t a predicate'
+  - id: ul-ghs-teamstarwolf-2
+    reason: 'OR followed by a string alone, which isn''t a predicate'
+  - id: ul-ghs-teamstarwolf-3
+    reason: 'OR followed by a string alone, which isn''t a predicate'
+  - id: ul-ghs-teamstarwolf-4
+    reason: '<utility> is a placeholder for the reader to fill in'
+  - id: ul-ghs-teamstarwolf-5
+    reason: 'OR followed by a string alone, which isn''t a predicate'
+  - id: ul-jamf-aftermath-readme-login-events
+    reason: 'the README''s example is missing the closing quote of its last string'
+  - id: ul-jamf-protect-local-password-change-via-jc-attempt
+    reason: 'the values are written without quotes, such as Jamf Connect, so they read as key paths'
+# expect: entries with an object whose evaluation doesn't give the source's expect (entries listed under parse are left out).
+expect:
+  - id: thirdparty-testcaseinsensitiveproperties-lowercase-key-path
+    reason: 'the source (nPredicate, for C#) reads properties case-insensitively; KVC on a dictionary, as here, is case-sensitive'
