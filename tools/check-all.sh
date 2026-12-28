@@ -278,7 +278,7 @@ elif command -v uv >/dev/null 2>&1 && command -v cargo >/dev/null 2>&1; then
     cargo build -q --manifest-path ffi-python/Cargo.toml --features cli --bin uniffi-bindgen
     cd "$root/bindings/python"
     uv venv -q "$venv/venv"
-    PATH="$root/rust/target/debug:$PATH" VIRTUAL_ENV="$venv/venv" uvx maturin@1.16.0 develop -q --release
+    PATH="$root/rust/target/debug:$PATH" VIRTUAL_ENV="$venv/venv" uvx maturin@1.17.1 develop -q --release
     py="$venv/venv/bin/python"
     [ -x "$py" ] || py="$venv/venv/Scripts/python.exe"
     "$py" -m unittest discover tests

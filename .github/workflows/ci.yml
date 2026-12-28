@@ -13,14 +13,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  NODE_VERSION: 22.14.0
-  GO_VERSION: 1.27.5
   JAVA_VERSION: "25"
-  UV_VERSION: 0.13.15
-  WASM_BINDGEN_VERSION: 0.2.130
-  TYPESCRIPT_VERSION: 5.9.3
+  WASM_BINDGEN_VERSION: 0.2.131
   # The Linux images have a Swift, and this is the one for Windows, which has none.
-  SWIFT_VERSION: 6.4.3
+  SWIFT_VERSION: 6.4.4
   # The oldest one that Package.swift takes.
   SWIFT_OLDEST_VERSION: 6.2.0
 
@@ -33,15 +29,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest]
         sections: [rust, rust-release, js go python ruby, java, c core.wasm]
         # On Windows cargo can't run tools/rustc-fixed-host.sh as a RUSTC_WRAPPER, so the check that the generated Go code is up to date runs on the other three platforms only. The C compiler of its shell isn't the one Rust's static library is for, so the C section is left out too.
         exclude:
-          - {os: windows-2025, sections: c core.wasm}
+          - {os: windows-latest, sections: c core.wasm}
         include:
-          - {os: macos-15, sections: uregex apple}
-          - {os: ubuntu-24.04, sections: perl php}
-          - {os: ubuntu-24.04-arm, sections: perl php}
+          - {os: macos-latest, sections: uregex apple}
+          - {os: ubuntu-latest, sections: perl php}
+          - {os: ubuntu-26.04-arm, sections: perl php}
     defaults:
       run:
         shell: bash
@@ -61,12 +57,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: contains(matrix.sections, 'js')
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          # one platform has the oldest Node that the package takes
+          node-version: ${{ matrix.os == 'ubuntu-26.04-arm' && '22' || 'lts/*' }}
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         # core.wasm translates the module to Go
         if: contains(matrix.sections, 'go') || contains(matrix.sections, 'core.wasm')
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version: stable
           cache-dependency-path: tools/go.sum
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: startsWith(matrix.sections, 'java')
@@ -77,21 +74,19 @@ jobs:
           cache-dependency-path: bindings/java/pom.xml
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: contains(matrix.sections, 'python')
-        with:
-          version: ${{ env.UV_VERSION }}
-      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         if: contains(matrix.sections, 'ruby')
         with:
-          ruby-version: "3.4"
-      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+          ruby-version: ruby
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
         if: contains(matrix.sections, 'js')
         with:
           tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
       # check-all.sh type-checks foundation.d.mts with the tsc on PATH. It is installed outside the checkout, which keeps node_modules out of the tree.
-      - name: Install the pinned TypeScript
+      - name: Install TypeScript
         if: contains(matrix.sections, 'js')
         run: |
-          npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts "typescript@$TYPESCRIPT_VERSION"
+          npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts typescript@latest
           echo "$RUNNER_TEMP/typescript/node_modules/.bin" >> "$GITHUB_PATH"
       # tools/uregex-compare compares the regular expressions with it.
       - name: Install ICU 78
@@ -110,7 +105,7 @@ jobs:
 
   # Timings on a shared runner vary, so this only puts the table in the log.
   benchmark:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: true
     steps:
@@ -124,10 +119,10 @@ jobs:
           workspaces: rust
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: lts/*
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version: stable
           cache-dependency-path: tools/go.sum
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -136,9 +131,7 @@ jobs:
           cache: maven
           cache-dependency-path: bindings/java/pom.xml
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
-      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
         with:
           tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
       - name: Benchmark
@@ -168,10 +161,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: ubuntu-24.04, targets: x86_64-unknown-linux-gnu}
-          - {os: ubuntu-24.04-arm, targets: aarch64-unknown-linux-gnu}
-          - {os: macos-15, targets: aarch64-apple-darwin x86_64-apple-darwin}
-          - {os: windows-2025, targets: x86_64-pc-windows-msvc}
+          - {os: ubuntu-latest, targets: x86_64-unknown-linux-gnu}
+          - {os: ubuntu-26.04-arm, targets: aarch64-unknown-linux-gnu}
+          - {os: macos-latest, targets: aarch64-apple-darwin x86_64-apple-darwin}
+          - {os: windows-latest, targets: x86_64-pc-windows-msvc}
     defaults:
       run:
         shell: bash
@@ -199,7 +192,7 @@ jobs:
   swift-bundle:
     name: swift bundle
     needs: swift-library
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -234,7 +227,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest]
     defaults:
       run:
         shell: bash
@@ -257,15 +250,12 @@ jobs:
       - name: Test
         env:
           SWIFT_LIBRARY: present
-          SWIFT_DEVELOPER_DIR: ${{ runner.os == 'macOS' && '/Applications/Xcode_26.3.app/Contents/Developer' || '' }}
         run: tools/check-all.sh --require-all --only swift
       - name: Test with the thread sanitizer
         if: runner.os == 'macOS'
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
         run: swift test --sanitize=thread --scratch-path .build/tsan --filter nodesOnManyThreads
       - name: Test again on the oldest supported version
-        if: matrix.os == 'ubuntu-24.04'
+        if: matrix.os == 'ubuntu-latest'
         run: |
           rm -rf .build
           docker run --rm -v "$PWD:/work" -w /work -e SWIFT_LIBRARY=present "swift:$SWIFT_OLDEST_VERSION-bookworm" tools/check-all.sh --require-all --only swift

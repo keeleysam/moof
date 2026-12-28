@@ -21,15 +21,15 @@ jobs:
       matrix:
         include:
           - name: linux-x86_64
-            os: ubuntu-24.04
+            os: ubuntu-latest
             image: quay.io/pypa/manylinux_2_28_x86_64@sha256:70ef1f19865cfe172f19bc340a8937d119f29a00822803ae3f1880a6e5ae4de7
           - name: linux-aarch64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             image: quay.io/pypa/manylinux_2_28_aarch64@sha256:1f465d74b21124b939ef162897c89b92d97d287e3e82480618edd5a9ae5126a6
           - name: macos
-            os: macos-15
+            os: macos-latest
           - name: windows-x86_64
-            os: windows-2025
+            os: windows-latest
     defaults:
       run:
         shell: bash
@@ -37,9 +37,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
-          ruby-version: "3.4"
+          ruby-version: ruby
       - name: Build the library in the manylinux image
         if: matrix.image != ''
         env:

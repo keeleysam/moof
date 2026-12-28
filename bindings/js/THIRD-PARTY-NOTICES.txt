@@ -29,8 +29,8 @@ THE SOFTWARE.
 ================================================================================
 
 cfg-if 1.0.5 (MIT OR Apache-2.0)
-wasm-bindgen 0.2.130 (MIT OR Apache-2.0)
-wasm-bindgen-shared 0.2.130 (MIT OR Apache-2.0)
+wasm-bindgen 0.2.131 (MIT OR Apache-2.0)
+wasm-bindgen-shared 0.2.131 (MIT OR Apache-2.0)
 
 Copyright (c) 2014 Alex Crichton
 

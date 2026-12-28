@@ -45,4 +45,8 @@ gem="$out/moof-$version-$platform.gem"
 # What the gem needs has to come with Ruby, so nothing is fetched. Loading it fails if something is missing.
 gem install -q --local --no-document --install-dir "$scratch/gems" --ignore-dependencies "$gem"
 cd "$scratch"
-GEM_PATH="$scratch/gems:$(gem env gempath)" ruby -w -e 'gem "moof"; require "moof"; puts "testing the installed copy at #{$LOADED_FEATURES.grep(/moof\.rb/).first}"; $LOAD_PATH.unshift ARGV[0]; load "#{ARGV[0]}/all.rb"; ARGV.clear' "$root/bindings/ruby/test"
+gems="$scratch/gems"
+separator=:
+# Ruby for Windows doesn't know the paths of this shell.
+if command -v cygpath >/dev/null 2>&1; then gems="$(cygpath -m "$gems")"; separator=";"; fi
+GEM_PATH="$gems$separator$(gem env gempath)" ruby -w -e 'gem "moof"; require "moof"; puts "testing the installed copy at #{$LOADED_FEATURES.grep(/moof\.rb/).first}"; $LOAD_PATH.unshift ARGV[0]; load "#{ARGV[0]}/all.rb"; ARGV.clear' "$root/bindings/ruby/test"

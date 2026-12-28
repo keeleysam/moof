@@ -8,9 +8,9 @@ A runtime that can stop a call checks for that at each turn of a loop: in Go tha
 /// As for C's memcmp: `a` and `b` must each be readable for `n` bytes.
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
-pub unsafe extern "C" fn memcmp(a: *const u8, b: *const u8, n: usize) -> i32 {
+pub unsafe extern "C" fn memcmp(a: *const core::ffi::c_void, b: *const core::ffi::c_void, n: usize) -> i32 {
     // SAFETY: the caller's.
-    unsafe { compare(a, b, n) }
+    unsafe { compare(a.cast(), b.cast(), n) }
 }
 
 // compare is memcmp, under a name that doesn't replace a native platform's.

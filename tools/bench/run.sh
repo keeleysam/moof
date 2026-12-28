@@ -61,7 +61,7 @@ bench_python() {
   cargo build -q --manifest-path ffi-python/Cargo.toml --features cli --bin uniffi-bindgen
   cd "$root/bindings/python"
   uv venv -q "$tmp/venv"
-  PATH="$root/rust/target/debug:$PATH" VIRTUAL_ENV="$tmp/venv" uvx maturin@1.16.0 develop -q --release >"$tmp/python.log" 2>&1 || { cat "$tmp/python.log"; return 1; }
+  PATH="$root/rust/target/debug:$PATH" VIRTUAL_ENV="$tmp/venv" uvx maturin@1.17.1 develop -q --release >"$tmp/python.log" 2>&1 || { cat "$tmp/python.log"; return 1; }
   py="$tmp/venv/bin/python"
   [ -x "$py" ] || py="$tmp/venv/Scripts/python.exe"
   "$py" "$here/bench.py" "$cases" >"$tmp/python.tsv"

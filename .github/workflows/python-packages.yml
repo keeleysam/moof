@@ -9,8 +9,7 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  UV_VERSION: 0.13.15
-  MATURIN_VERSION: 1.16.0
+  MATURIN_VERSION: 1.17.1
 
 jobs:
   # Builds a release wheel per platform, installs it into a fresh environment and runs the Python tests against the installed copy. Linux wheels are built in the pypa manylinux_2_28 images, pinned by digest, with the checkout mounted read-only.
@@ -23,17 +22,17 @@ jobs:
       matrix:
         include:
           - name: linux-x86_64
-            os: ubuntu-24.04
+            os: ubuntu-latest
             image: quay.io/pypa/manylinux_2_28_x86_64@sha256:70ef1f19865cfe172f19bc340a8937d119f29a00822803ae3f1880a6e5ae4de7
           - name: linux-aarch64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             image: quay.io/pypa/manylinux_2_28_aarch64@sha256:1f465d74b21124b939ef162897c89b92d97d287e3e82480618edd5a9ae5126a6
           - name: macos-arm64
-            os: macos-15
+            os: macos-latest
           - name: macos-x86_64
-            os: macos-15-intel
+            os: macos-26-intel
           - name: windows-x86_64
-            os: windows-2025
+            os: windows-latest
     defaults:
       run:
         shell: bash
@@ -68,8 +67,6 @@ jobs:
           workspaces: rust
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: matrix.image == ''
-        with:
-          version: ${{ env.UV_VERSION }}
       - name: Build and test the wheel
         if: matrix.image == ''
         run: MATURIN="uvx maturin@$MATURIN_VERSION" tools/python-wheel.sh "$RUNNER_TEMP/wheels"
@@ -83,15 +80,13 @@ jobs:
   # What pip builds where there is no wheel, such as on Alpine. Installing it needs Rust, and here it gets installed and tested too.
   source:
     name: source package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install
       - name: Build

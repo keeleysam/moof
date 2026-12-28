@@ -493,9 +493,9 @@ pub(crate) fn read_id(s: &str) -> Option<Id> {
     let digits: &[u8; 64] = s.as_bytes().try_into().ok()?;
     let mut id = Id::default();
     // four bytes in each turn: where a runtime can stop a call, the turns are what costs
-    for (four, eight) in id.chunks_exact_mut(4).zip(digits.chunks_exact(8)) {
-        let [a, b, c, d, e, f, g, h] = *eight else { return None };
-        four.copy_from_slice(&[byte([a, b])?, byte([c, d])?, byte([e, f])?, byte([g, h])?]);
+    for (four, eight) in id.as_chunks_mut().0.iter_mut().zip(digits.as_chunks().0) {
+        let [a, b, c, d, e, f, g, h] = *eight;
+        *four = [byte([a, b])?, byte([c, d])?, byte([e, f])?, byte([g, h])?];
     }
     Some(id)
 }
