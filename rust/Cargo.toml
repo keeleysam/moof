@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "spec-tool", "wasm-raw", "ffi-c", "uregex"]
+members = ["core", "spec-tool", "wasm-raw", "ffi-c", "ffi-python", "uregex"]
 
 # The tests run several times faster than without optimization, and still check for overflow.
 [profile.dev]
