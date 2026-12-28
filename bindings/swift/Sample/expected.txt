@@ -1,0 +1,9 @@
+studios: ["studio-1", "Studio-2"]
+recent with Xcode: ["studio-1"]
+not recent: ["Studio-2"]
+studios with one app: ["Studio-2"]
+reads: ["name", "memory", "apps"]
+more than 20: ["studio-1", "Studio-2"]
+half: [32.0, 8.0, 16.0]
+equal: true
+compound: true NSCompoundPredicate
