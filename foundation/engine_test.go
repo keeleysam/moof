@@ -254,8 +254,14 @@ func TestConcurrent(t *testing.T) {
 func TestTrapRebuildsInstance(t *testing.T) {
 	e := testEngine(t)
 	ctx := context.Background()
-	// Poison the instance by taking its module away underneath the engine: the next call panics.
-	e.pool.Idle[0].Module = nil
+	/*
+		Poison the instance by telling its module to stop, underneath the engine: the next call panics.
+
+		Taking the module away would do that too, but reading a nil pointer can end the process on Windows, even with a recover (golang.org/issue/81238).
+	*/
+	stopped, cancel := context.WithCancel(ctx)
+	cancel()
+	e.pool.Idle[0].Module.InterruptOn(stopped)
 	if _, err := e.EvaluatePredicateJSON(ctx, []byte(`{"format":"a == 1","object":{"dictionary":{"a":1}}}`)); !errors.Is(err, ErrTrapped) {
 		t.Fatal("want an error from the poisoned instance")
 	}

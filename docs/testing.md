@@ -67,7 +67,7 @@ If you have a Mac you can check it yourself. This asks your Mac's NSPredicate an
 tools/compare-apple/run.sh
 ```
 
-It needs Rust and `clang`. The library behaves as the macOS version you are on, or as another one if you add `--release 14.8.7`.
+It needs Rust and `clang`. The library behaves as the macOS version you are on, or as another one if you add `--release 14.8.7`. It fails if there is a difference that isn't listed. If your version isn't one of [the recorded ones](releases.md#releases-you-can-name), such as 26.7.3, up to 1 of 1,000 questions can be different before it does.
 
 You can also have it make up random predicates, or random regular expressions:
 
