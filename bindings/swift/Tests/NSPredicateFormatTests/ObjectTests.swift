@@ -107,7 +107,7 @@ nonisolated(unsafe) private let kinds: [(object: Any, alike: Any, other: Any, ar
         "u": url("https://me:pw@a.b:8080/c%20d/e.txt?q=1%202#f"), "r": URL(string: "e/../f.x", relativeTo: url("http://h/d/"))!, "f": URL(fileURLWithPath: "/tmp/a b", isDirectory: true), "m": url("mailto:x@y.z"),
         "n": NSURL(string: "https://a.b")!, "l": [url("https://a.b/c"), url("http://d")],
     ]
-    for format in [
+    var formats = [
         "u.absoluteString == 'https://me:pw@a.b:8080/c%20d/e.txt?q=1%202#f' AND u.relativeString == u.absoluteString AND u.description == u.absoluteString",
         "u.scheme == 'https' AND u.host == 'a.b' AND u.port == 8080 AND u.user == 'me' AND u.password == 'pw' AND u.query == 'q=1%202' AND u.fragment == 'f'",
         "u.path == '/c d/e.txt' AND u.relativePath == u.path AND u.lastPathComponent == 'e.txt' AND u.pathExtension == 'txt' AND u.pathComponents == {'/', 'c d', 'e.txt'}",
@@ -115,11 +115,14 @@ nonisolated(unsafe) private let kinds: [(object: Any, alike: Any, other: Any, ar
         "r.absoluteString == 'http://h/d/f.x' AND r.relativeString == 'e/../f.x' AND r.relativePath == 'e/../f.x' AND r.path == '/d/f.x' AND r.host == 'h' AND r.port == nil AND r.user == nil",
         "r.description == 'e/../f.x -- http://h/d/' AND r.baseURL.absoluteString == 'http://h/d/' AND r.absoluteURL.relativeString == 'http://h/d/f.x' AND r.absoluteURL != r",
         "f.isFileURL == YES AND f.path == '/tmp/a b' AND f.absoluteString == 'file:///tmp/a%20b/' AND f.hasDirectoryPath == YES AND f.host == nil AND f.pathComponents.@count == 3",
-        "m.scheme == 'mailto' AND m.path == nil AND m.host == nil AND m.lastPathComponent == nil AND m.pathExtension == nil AND m.pathComponents == nil AND m.relativePath == nil",
         "n.path == '' AND n.lastPathComponent == '' AND n.pathExtension == '' AND n.pathComponents == {} AND n.host == 'a.b'",
         "l.host == {'a.b', 'd'} AND ANY l.scheme == 'http' AND SUBQUERY(l, $u, $u.scheme == 'https')[0].absoluteString == 'https://a.b/c' AND l[1].host == 'd'",
         "CAST(n, 'NSString') == 'https://a.b' AND (n).host BEGINSWITH 'a' AND n.host MATCHES 'a.b'",
-    ] {
+        "m.scheme == 'mailto' AND m.host == nil",
+    ]
+    // On a Mac these are Apple's classes, and before macOS 27 such a URL has a path.
+    if #available(macOS 27, *) { formats.append("m.path == nil AND m.lastPathComponent == nil AND m.pathExtension == nil AND m.pathComponents == nil AND m.relativePath == nil") }
+    for format in formats {
         for part in format.components(separatedBy: " AND ") { #expect(NSPredicate(format: part).evaluate(with: object), "\(part)") }
         #expect(NSPredicate(format: format).evaluate(with: object), "\(format)")
     }

@@ -329,7 +329,8 @@ if ! want php; then
 elif command -v php >/dev/null 2>&1 && command -v cargo >/dev/null 2>&1 && php -r 'exit(PHP_VERSION_ID >= 80200 && extension_loaded("ffi") && extension_loaded("mbstring") ? 0 : 1);'; then
   echo "== php"
   "$root/tools/build-shared-library.sh" "$root/bindings/php/native"
-  php "$root/bindings/php/tests/run.php"
+  # Xdebug ends a script at 512 levels of calls, which is before the library finds an array that is in itself.
+  XDEBUG_MODE=off php "$root/bindings/php/tests/run.php"
 else
   skip php "php 8.2 with FFI and mbstring, or cargo"
 fi
