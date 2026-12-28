@@ -1,0 +1,646 @@
+# Where a recording of apple-answers/ answers differently from the reference recording, so that the library can behave as each release did. The reference isn't the default release, only the one that the others are compared with. See README.md in this directory.
+#
+# Answers are compared only on the questions both recordings have, with memory addresses (0x...) written as 0x, and a skipped question has no answer, so it isn't compared. An answer is true, false, or the error as recorded (parse: ..., evaluate: ...).
+#
+# Each entry has a stable id, what it is about, a predicate or a shape (a regular expression that matches the predicates, for one difference that many predicates share), the builds that answer it differently, and both answers. A build is a recording name, or "A to B" for every recording from A to B by macOS version. In an answer, * stands for any text (so a recorded * matches too).
+#
+# The entries are grouped by feature, oldest release first. Which recorder produced each recording, and with which SDK, is in its recorder, sdk and deployment_target fields. This matters because Foundation behaves differently depending on the SDK a program was linked with (on 10.6.8 a 10.4u SDK build fails to parse 19 predicates that a 10.5 SDK build parses).
+reference: 27.0.1-26A434
+differences:
+  # Comparison options and string functions arrive in Mac OS X 10.6 (Foundation 751).
+  - id: comparison-options-c-d-cd-n-x-c-parse
+    about: 'comparison options ([c], [d], [cd], [n], [x], [ c ]) on ==, !=, <, <=, > and >= parse only from 10.6: 10.4.11 and 10.5.8 can''t parse a predicate that has one there, while options on BEGINSWITH, CONTAINS, ENDSWITH, LIKE, MATCHES and IN already parse'
+    shape: '(==|!=|<=|>=|=|<|>) *\['
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: '*'
+    answer: 'parse: Unable to parse the format string *'
+  - id: uppercase-lowercase-the-bitwise
+    about: 'uppercase:, lowercase:, the bitwise functions (bitwiseAnd:with:, bitwiseOr:with:, bitwiseXor:with:, leftshift:by:, rightshift:by:, onesComplement:) and noindex: parse only from 10.6'
+    shape: '(uppercase|lowercase|bitwiseAnd:with|bitwiseOr:with|bitwiseXor:with|leftshift:by|rightshift:by|onesComplement|noindex):\('
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: '*'
+    answer: 'parse: Unable to parse function name ''*'' into supported selector*'
+  - id: ternary-parses-only-from-10-6
+    about: 'TERNARY(predicate, a, b) parses only from 10.6: up to 10.5.8, TERNARY is a key like any other, in any case'
+    shape: 'TERNARY\('
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: '*'
+    answer: 'parse: Unable to parse the format string *'
+  - id: distinct-parses-only-from-10-7-and
+    about: 'distinct: parses only from 10.7 (and raises when evaluated in memory on every release that parses it)'
+    predicate: 'distinct:({1, 1, 2}).@count == 2'
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'evaluate: Distinct is only supported for CoreData/SQLite external stores*'
+    answer: 'parse: Unable to parse function name ''distinct:'' into supported selector*'
+  - id: length-parses-only-from-a-release
+    about: 'length: parses only from 10.11'
+    predicate: 'length:(''abc'') == 3'
+    builds: ['10.4.11-8S2167 to 10.10.5-14F2511']
+    reference: 'true'
+    answer: 'parse: Unable to parse function name ''length:'' into supported selector*'
+  - id: function-parses-only-from-10-5
+    about: 'FUNCTION parses only from 10.5'
+    shape: 'FUNCTION\('
+    builds: [10.4.11-8S2167]
+    reference: '*'
+    answer: 'parse: Unable to parse function name ''FUNCTION'' into supported selector*'
+  - id: string-escapes-x-u-u-and-octal-and-a
+    about: 'the string escapes \u and \U (and so a lone surrogate) work as now only from 10.6: before, one ends the string, so ''a\u0041b'' is ''a'', while \x and octal escapes already work on 10.4.11 and 10.5.8'
+    shape: '\\[xuU0-7]'
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'true'
+    answer: 'false'
+  - id: 10-4-and-10-5-find-parts-of-characters
+    about: 'BEGINSWITH, ENDSWITH, CONTAINS and IN find a part of a character on 10.4 and 10.5 (''é'' BEGINSWITH ''e'' is true), and with [d] ignore case too. What ENDSWITH finds begins, at the latest, where the last part as long in UTF-16 units would, marks that follow each other aren''t divided, and a zero width non-joiner and a variation selector are left out'
+    shape: '^''e\x{0301}'' BEGINSWITH ''e''$'
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'false'
+    answer: 'true'
+
+  # Mac OS X 10.4 (Foundation 567), whose only evaluation path is -predicateWithSubstitutionVariables: then -evaluateWithObject: (it has no -evaluateWithObject:substitutionVariables:).
+  - id: 10-4-subquery-substitution-limit-10-4
+    about: '10.4 SUBQUERY substitution limit: 10.4 substitutes the variables before it evaluates, so a variable that isn''t passed in raises "Can''t get value for ... in bindings" even in a clause it wouldn''t reach, and a SUBQUERY whose collection reads a variable that is passed in raises when it is evaluated (one over a constant collection works, or over one that reads the variable of a SUBQUERY around it)'
+    shape: '\$'
+    builds: [10.4.11-8S2167]
+    reference: '*'
+    answer: 'evaluate: Can''t get value for ''*'' in bindings*'
+  - id: subquery-keeps-variables
+    about: 'up to 10.6.8, predicateWithSubstitutionVariables: leaves every variable in a SUBQUERY as it is, in its collection and in its predicate'
+    substituted: 'SUBQUERY(l, $x, $x == $y).@count == 1'
+    variables: {y: 1}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'SUBQUERY(l, $x, $x == 1).@count == 1'
+    answer: 'SUBQUERY(l, $x, $x == $y).@count == 1'
+  - id: text-long-arguments-over-lines-on-10-4
+    about: 'on 10.4, predicateFormat has each argument of a function on a line of its own where they are too long together, with a comma and a space before the end of the line'
+    printed: 'count:(SUBQUERY(applications, $app, $app.name BEGINSWITH "Google" AND $app.version == "143.0.7499.170")) == 1'
+    builds: [10.4.11-8S2167]
+    reference: 'count:(SUBQUERY(applications, $app, $app.name BEGINSWITH "Google" AND $app.version == "143.0.7499.170")) == 1'
+    answer: "count:(\n    SUBQUERY(applications, $app, $app.name BEGINSWITH \"Google\" AND $app.version == \"143.0.7499.170\")\n) == 1"
+  - id: text-arguments-over-lines-on-10-5
+    about: 'on 10.5, predicateFormat has each argument of a function on a line of its own, as the description of an array does'
+    printed: 'modulus:by:(a, 3) == 1'
+    builds: [10.5.8-9L31a]
+    reference: 'modulus:by:(a, 3) == 1'
+    answer: "modulus:by:(\n    a,\n    3\n) == 1"
+  - id: text-option-l-after-n-on-10-6
+    about: 'on 10.6, predicateFormat has the option l after n, [cdnl], where newer releases have [cdln]'
+    printed: 'a ==[cdnl] "x"'
+    builds: [10.6.8-10K549]
+    reference: 'a ==[cdln] "x"'
+    answer: 'a ==[cdnl] "x"'
+  - id: text-keys-without-a-sign-on-10-4
+    about: 'on 10.4, predicateFormat has no # before the keys function, union, minus, intersection and apply'
+    printed: '#function == 1'
+    builds: [10.4.11-8S2167]
+    reference: '#function == 1'
+    answer: 'function == 1'
+  - id: apply-is-read-as-a-key-on-10-4
+    about: 'on 10.4, apply is a key like any other, which newer releases only read with a # before it'
+    predicate: 'apply == 1'
+    builds: [10.4.11-8S2167]
+    reference: 'parse: Unable to parse the format string *'
+    answer: 'false'
+  - id: union-intersect-and-minus-are-keys-on-10-4
+    about: 'on 10.4, UNION, INTERSECT and MINUS are keys like any other, in any case, and no operators'
+    predicate: 'union == 1'
+    builds: [10.4.11-8S2167]
+    reference: 'parse: Unable to parse the format string *'
+    answer: 'false'
+  - id: tokenmatches-is-read-as-a-key-up-to-10-8
+    about: 'up to 10.8.5, tokenmatches is a key like any other, which newer releases only read with a # before it'
+    predicate: 'tokenmatches == 1'
+    builds: ['10.4.11-8S2167 to 10.8.5-12F45']
+    reference: 'parse: Unable to parse the format string *'
+    answer: 'false'
+  - id: text-tokenmatches-without-a-sign-up-to-10-8
+    about: 'up to 10.8.5, predicateFormat has no # before the key tokenmatches'
+    printed: '#tokenmatches == 1'
+    builds: ['10.4.11-8S2167 to 10.8.5-12F45']
+    reference: '#tokenmatches == 1'
+    answer: 'tokenmatches == 1'
+  - id: text-uti-operators-without-a-sign-up-to-10-9
+    about: 'up to 10.9.5, predicateFormat has no # before the keys UTI-EQUALS and UTI-CONFORMS-TO'
+    printed: '%K == 1'
+    arguments: [{keypath: 'uti-equals'}]
+    builds: ['10.4.11-8S2167 to 10.9.5-13F34']
+    reference: '#uti-equals == 1'
+    answer: 'uti-equals == 1'
+  - id: text-option-w-without-a-letter-up-to-10-8
+    about: 'from 10.6.8 to 10.8.5, predicateFormat has empty brackets for the option 16 of an operator that compares, where newer releases have [w]. Up to 10.5.8 it is dropped, as every option of these is'
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {key_path: {key_path: b}}, options: 16}}
+    builds: ['10.6.8-10K549 to 10.8.5-12F45']
+    reference: 'a ==[w] b'
+    answer: 'a ==[] b'
+  - id: text-date-of-254-characters-up-to-10-7
+    about: 'up to 10.7.5, predicateFormat has the first 254 characters of the seconds of a date, where newer releases have all of them'
+    printed: 'a == CAST(1e250, ''NSDate'')'
+    builds: ['10.4.11-8S2167 to 10.7.5-11G63']
+    reference: 'a == CAST(9999999999999999210968330832147026575540427693752222372866517696718412616639336002780474141705354144110364081118142324010404785714541315284281257752757291623642503417072967859774120474650369161140553335192009630674782085554695972153397552576515276800.000000, "NSDate")'
+    answer: 'a == CAST(9999999999999999210968330832147026575540427693752222372866517696718412616639336002780474141705354144110364081118142324010404785714541315284281257752757291623642503417072967859774120474650369161140553335192009630674782085554695972153397552576515276800.000, "NSDate")'
+  - id: description-of-data-with-a-space-at-the-end-on-10-4
+    about: 'on 10.4, the description of data has a space before the > where the last word is a whole one'
+    printed: 'a == %@'
+    arguments: [{value: {data: 'YWJjZA=='}}]
+    builds: [10.4.11-8S2167]
+    reference: 'a == {length = 4, bytes = 0x61626364}'
+    answer: 'a == <61626364 >'
+  - id: dates-before-1582-from-10-8-to-10-13
+    about: 'from 10.8.5 to 10.13.6, the description of a date before 1582-10-15 is in the Gregorian calendar too, where the others have the Julian one'
+    printed: 'a == %@'
+    arguments: [{value: [{date: '1000-01-01T00:00:00Z'}]}]
+    builds: ['10.8.5-12F45 to 10.13.6-17G14042']
+    reference: 'a == {0999-12-27 00:00:00 +0000}'
+    answer: 'a == {1000-01-01 00:00:00 +0000}'
+  - id: 10-4-raises-for-a-key-path-on-a-nil
+    about: '10.4 raises for a key read from nil, be it the object, a key''s value or a nil that is written, where newer releases read nil. The nil of a variable is NSNull, from which it reads nil too'
+    shape: '.*'
+    builds: [10.4.11-8S2167]
+    reference: '*'
+    answer: 'evaluate: NSPredicateFunctionMissingTargetObject: operand of operation is nil'
+  - id: 10-4-raises-for-any-all-none-or-some-on
+    about: '10.4 raises for ANY, ALL, NONE or SOME on a nil (NSNull) operand, where newer releases answer'
+    shape: '(?i)(^|[^a-z])(ANY|ALL|NONE|SOME)([^a-z]|$)'
+    builds: [10.4.11-8S2167]
+    reference: '*'
+    answer: 'evaluate: The left hand side for an ALL or ANY operator must be either an NSArray or an NSSet.'
+  - id: 10-4-cant-match-an-empty-pattern-or-a
+    about: '10.4 can''t match an empty pattern, or a number, with LIKE or MATCHES'
+    shape: '(LIKE|MATCHES)'
+    builds: [10.4.11-8S2167]
+    reference: 'false'
+    answer: 'evaluate: Can''t do regex matching*'
+  - id: 10-4-raises-for-between-null
+    about: '10.4 raises for BETWEEN with anything but an array on the right, whatever is on the left'
+    predicate: '1 BETWEEN NULL OR NULL BETWEEN {1, 2}'
+    builds: [10.4.11-8S2167]
+    reference: 'false'
+    answer: 'evaluate: *** -[NSCFDictionary setObject:forKey:]: attempt to insert nil value'
+  - id: 10-4-answers-between-with-a-null-bound
+    about: '10.4 reads x BETWEEN y as x >= y[FIRST] AND x <= y[LAST]: the bounds have to be in order, there can be one or more than two, and nothing is within NULL'
+    shape: 'BETWEEN \{'
+    builds: [10.4.11-8S2167]
+    reference: 'evaluate: *'
+    answer: 'false'
+  - id: 10-4-orders-non-ascii-strings
+    about: '10.4 orders non-ASCII strings by their UTF-16 code units'
+    predicate: '''a'' <= ''İ'''
+    builds: [10.4.11-8S2167]
+    reference: 'false'
+    answer: 'true'
+  - id: 10-4-orders-non-ascii-strings-2
+    about: '10.4 orders non-ASCII strings by their UTF-16 code units'
+    shape: '^''ä'' < ''b''( AND ''Z'' < ''a'')?$'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'false'
+  - id: 10-4-max-doesnt-give-the-largest-item
+    about: '10.4 min: and max: look only at every other item, from the first on, so max:({1, 5, 2}) is 2'
+    shape: '^max:\(\{1, (5, )?2\}\) == [52]$'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'false'
+  - id: 10-4-casts-nil-to-a-string-that-isnt-nil
+    about: '10.4 casts the nil of a variable to the string <null>, NSNull''s description'
+    predicate: 'CAST($missing2, ''NSString'') == nil'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'false'
+
+  # Mac OS X 10.5.8 (Foundation 677, x86_64).
+  - id: 10-5-8-segfaults-on-arithmetic-over
+    about: '10.5.8 segfaults on arithmetic over substituted variables (and over a dashed key path, which parses as subtraction): the recorder crashed with SIGSEGV where newer releases raise'
+    shape: '[-+*/]'
+    builds: [10.5.8-9L31a]
+    reference: 'evaluate: *'
+    answer: 'crashed: signal 11'
+  - id: count-and-sum-with-no-argument-crash-the
+    about: 'a function with no argument (count:(), sum:(), min:(), sqrt:() and others) crashes the x86_64 recorder on 10.5.8, 10.6.8, 10.8.5 and 10.10.5 to 10.12.6, where 10.7.5, 10.9.5 and newer raise'
+    shape: '^(count|sum):\(\) == 0$'
+    builds: [10.5.8-9L31a, 10.6.8-10K549, 10.8.5-12F45, '10.10.5-14F2511 to 10.12.6-16G2136']
+    reference: 'evaluate: Invoked *'
+    answer: 'crashed: signal 11'
+
+  # Mac OS X 10.4 to 10.9.
+  - id: a-hexadecimal-literal-past-64-bits
+    about: 'a hexadecimal literal past 64 bits is the greatest unsigned 64-bit integer up to 10.12.6, where newer releases read 0'
+    predicate: '0x10000000000000000 == 0'
+    builds: ['10.4.11-8S2167 to 10.12.6-16G2136']
+    reference: 'true'
+    answer: 'false'
+  - id: the-least-integer-up-to-10-12
+    about: '-9223372036854775808 is -9223372036854775807 up to 10.12.6, as the number without its minus sign is the greatest that fits'
+    printed: 'a == -9223372036854775808'
+    builds: ['10.4.11-8S2167 to 10.12.6-16G2136']
+    reference: 'a == -9223372036854775808'
+    answer: 'a == -9223372036854775807'
+  - id: nil-2-is-false-on-10-5-8-to-10-9-5-and
+    about: 'from 10.5.8 to 10.10.5 nil is 0 as the base of a power and as the argument of sqrt:, log:, ln:, exp:, floor:, ceiling: and trunc:, which raise for it on 10.4.11 and from 10.11.6'
+    predicate: '$a3 ** 2 == 2'
+    builds: ['10.5.8-9L31a to 10.10.5-14F2511']
+    reference: 'evaluate: *'
+    answer: 'false'
+  - id: arithmetic-with-a-date-raises-up-to-10-9
+    about: 'arithmetic with a date (a date and a number of seconds, or two dates) raises up to 12.7.6, and works from 13.7.4'
+    predicate: 'CAST(1, ''NSDate'') - 1 == CAST(0, ''NSDate'') AND 1 + CAST(0, ''NSDate'') == CAST(1, ''NSDate'') AND CAST(1, ''NSDate'') - CAST(0, ''NSDate'') == 1'
+    builds: ['10.4.11-8S2167 to 12.7.6-21H1320']
+    reference: 'true'
+    answer: 'evaluate: *objCType*'
+  - id: a-dates-description-has-the-form-2001-01
+    about: 'a date''s description has the form 2001-01-01 00:00:00 +0000 only from 10.7'
+    predicate: 'CAST(CAST(0, ''NSDate''), ''NSString'') == ''2001-01-01 00:00:00 +0000'''
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'false'
+
+  # macOS 13.7.4 (22H420).
+  - id: cast-to-nsnumber-13-7-4-doesnt-cast-a
+    about: 'up to 13.7.4, CAST refuses a value that is of the class already: a number or boolean to NSNumber, and a date to NSDate. A constant one is refused while the predicate is parsed, any other when it is evaluated'
+    shape: '^(CAST\(9007199254740993, ''NSNumber''\) == 9007199254740993|CAST\(TRUE, ''NSNumber''\) == YES|-CAST\(YES, ''NSNumber''\) == -1|CAST\(1, ''NSString'', ''x''\) == ''1'' AND CAST\(TRUE, ''NSNumber'', \$a2\) == 1 AND CAST\(nil, ''NSString'', ''x''\) == nil)$'
+    builds: ['10.4.11-8S2167 to 13.7.4-22H420']
+    reference: 'true'
+    answer: 'parse: Don''t know how to cast (*) into type "NSNumber"'
+  - id: cast-to-nsnumber-13-7-4-doesnt-cast-a-2
+    about: 'up to 13.7.4, CAST refuses a value that is of the class already: a number or boolean to NSNumber, and a date to NSDate. A constant one is refused while the predicate is parsed, any other when it is evaluated'
+    predicate: 'CAST(TRUE, ''NSNumber'') + 1 == 2'
+    builds: ['10.4.11-8S2167 to 13.7.4-22H420']
+    reference: 'evaluate: Unknown number type or nil passed to arithmetic function expression.'
+    answer: 'parse: Don''t know how to cast (1) into type "NSNumber"'
+  - id: cast-to-nsnumber-13-7-4-doesnt-cast-a-3
+    about: 'up to 13.7.4, CAST refuses a value that is of the class already: a number or boolean to NSNumber, and a date to NSDate. A constant one is refused while the predicate is parsed, any other when it is evaluated'
+    predicate: '{0 / CAST(min:({3.14159, 0}) / 0, "NSNumber")} CONTAINS 0'
+    builds: ['10.4.11-8S2167 to 13.7.4-22H420']
+    reference: 'false'
+    answer: 'evaluate: Don''t know how to cast (nan) into type "NSNumber"'
+
+  # macOS 12.7.6 (21H1320).
+  - id: string-vs-number-ordering-12-7-6-returns
+    about: 'from 10.10.5 to 12.7.6, <, <=, >, >= and BETWEEN order text against a whole number or a date, where older and newer releases raise: any text is above a date and a whole number, but below a negative one. A real number or a boolean raises there too'
+    shape: '^''a'' < 1$'
+    builds: ['10.10.5-14F2511 to 12.7.6-21H1320']
+    reference: 'evaluate: -[__NSCFNumber _fastCStringContents:]: unrecognized selector sent to instance 0x'
+    answer: 'false'
+  - id: string-vs-number-ordering-12-7-6-returns-2
+    about: 'from 10.10.5 to 12.7.6, <, <=, >, >= and BETWEEN order text against a whole number or a date, where older and newer releases raise: any text is above a date and a whole number, but below a negative one. A real number or a boolean raises there too'
+    shape: '^(\$family > 3|\$s2 >= 1|SUBQUERY\(\{1, ''a''\}, \$t, \$t < 2\)\.@count == 1)$'
+    builds: ['10.10.5-14F2511 to 12.7.6-21H1320']
+    reference: 'evaluate: -[__NSCFNumber _fastCStringContents:]: unrecognized selector sent to instance 0x'
+    answer: 'true'
+
+  # Wording only: both answers raise, or both don't parse, and the message differs (other class names such as __NSCFString for NSTaggedPointerString, the other operand of nil arithmetic, "mathematical functions require NSNumber parameters" for "incompatible parameters passed to mathematical function").
+  - id: an-expression-after-a-key-paths-dot
+    about: 'an expression after a key path''s dot raises naming componentsSeparatedByString: on 13.7.4, 14.8.7, 15.4 and 26.0 and length on 27.0.1 (the recordings between them don''t have these questions)'
+    shape: '^(1\.\(2\) == 1|\{1, 2\}\.\{1, 2\} == 1|2\.\.0 == 1 OR 0\.-7 == 1 OR 1\. x == 1)$'
+    builds: ['13.7.4-22H420', '14.8.7-23J520', '15.4-24E248', '26.0-25A354']
+    reference: 'evaluate: -[* length]: unrecognized selector sent to instance 0x'
+    answer: 'evaluate: -[* componentsSeparatedByString:]: unrecognized selector sent to instance 0x'
+  - id: an-exception-is-worded-differently
+    about: 'an exception is worded differently'
+    shape: '.*'
+    builds: ['10.4.11-8S2167 to 12.7.6-21H1320']
+    reference: 'evaluate: *'
+    answer: 'evaluate: *'
+  - id: a-parse-error-is-worded-differently
+    about: 'a parse error is worded differently'
+    shape: '.*'
+    builds: ['10.4.11-8S2167 to 10.9.5-13F34']
+    reference: 'parse: *'
+    answer: 'parse: *'
+  # Operators with values of each type, and regular expressions. Each entry has one of the predicates.
+  - id: comparison-options-need-text
+    about: 'from 10.6.8 to 10.14.6, ==, !=, <, <=, > and >= with [c], [d] or [n] raise for text on the left and a value that isn''t text or nil on the right, where newer releases compare them as without the option'
+    predicate: 'text ==[c] whole'
+    builds: ['10.6.8-10K549 to 10.14.6-18G9323']
+    reference: 'false'
+    answer: 'evaluate: *'
+  - id: like-and-matches-with-n-raise-on-10-6-8
+    about: 'LIKE[n] and MATCHES[n] raise on 10.6.8'
+    predicate: '''abc'' LIKE[n] ''a*'''
+    builds: [10.6.8-10K549]
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: 10-4-and-10-5-ignore-the-option-n
+    about: '10.4 and 10.5 ignore the option [n]'
+    predicate: '''é'' LIKE[n] ''?'''
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'false'
+    answer: 'true'
+  - id: functions-and-powers-read-text-up-to-10-10
+    about: 'up to 10.10.5, text is read as a number (its doubleValue) as the base of a power and as the argument of sqrt:, log:, ln:, exp:, floor:, ceiling: and trunc:, which raise for it from 10.11.6'
+    predicate: 'sqrt:(text) != nil'
+    builds: ['10.4.11-8S2167 to 10.10.5-14F2511']
+    reference: 'evaluate: *'
+    answer: 'true'
+  - id: boolvalue-is-a-number-up-to-10-6
+    about: 'up to 10.6.8, boolValue is a number, 0 or 1, which can be added to, where newer releases have a boolean, which can''t'
+    predicate: '$n.boolValue + 1 == 2'
+    variables: {n: 5}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'evaluate: *'
+    answer: 'true'
+  - id: distancetolocation-parses-from-10-9
+    about: 'distanceToLocation:fromLocation: parses from 10.9.5 on'
+    predicate: 'distanceToLocation:fromLocation:(a, b) < 1'
+    builds: ['10.4.11-8S2167 to 10.8.5-12F45']
+    reference: 'evaluate: *'
+    answer: 'parse: *'
+  - id: canonical-parses-from-10-15
+    about: 'canonical: parses from 10.15.8 on'
+    predicate: 'canonical:(a) == 1'
+    builds: ['10.4.11-8S2167 to 10.14.6-18G9323']
+    reference: 'evaluate: *'
+    answer: 'parse: *'
+  - id: canonical-keeps-the-length-up-to-27-0
+    about: 'up to 27.0.1, which the others are compared with, the answer of canonical: has as many UTF-16 units as its argument: it is cut off, or has what was at the end of the buffer after it; 27.3 gives the whole answer and nothing after it'
+    predicate: 'canonical:($text) == ''fi'''
+    variables: {text: "\uFB01n"}
+    builds: ['10.15.8-19H2036 to 27.0.1-26A434']
+    reference: 'true'
+    answer: 'true'
+  - id: randomn-of-0-ends-the-process-up-to-12
+    about: 'up to 12.7.6, on Intel, randomn: of 0, nil or a fraction below 1 ends the process with a division by zero, where 14.8.7 and newer give any number; on 10.4 a multiple of 2^32 does too, as it only looks at 32 bits'
+    predicate: 'randomn:(0) >= 0'
+    builds: ['10.4.11-8S2167 to 12.7.6-21H1320']
+    reference: 'true'
+    answer: 'crashed: *'
+  - id: years-before-1-without-a-sign-from-10-5-to-10-9
+    about: 'from 10.5.8 to 10.9.5, the description of a date before the year 1 has the year before Christ and no sign, 0003 for -0002'
+    predicate: 'CAST(CAST(-63200000000, ''NSDate''), ''NSDecimalNumber'') == 3'
+    builds: ['10.5.8-9L31a to 10.9.5-13F34']
+    reference: 'false'
+    answer: 'true'
+  - id: 10-4-describes-a-collection-on-one-line
+    about: 'on 10.4, the description of a list or a dictionary is on one line, (1, 2) and {k = v; }, and its lines have a space at the end if it is too long for one; that of a set has its address in memory'
+    predicate: 'CAST({1, 2}, ''NSString'') == ''(1, 2)'''
+    builds: ['10.4.11-8S2167']
+    reference: 'false'
+    answer: 'true'
+  - id: 10-4-describes-a-long-collection-over-lines
+    about: 'on 10.4, a list whose description has 100 characters is over several lines, and one with 50 isn''t'
+    predicate: 'CAST($list, ''NSString'') CONTAINS '', '''
+    variables: {list: ["1", "2"]}
+    builds: ['10.4.11-8S2167']
+    reference: 'false'
+    answer: 'true'
+  - id: collections-quote-more-from-10-7
+    about: 'up to 10.6.8, a number, a null and a date have no quotes in the description of a list or a dictionary, whatever is in them, and neither has a set'
+    predicate: 'CAST({1.5}, ''NSString'') CONTAINS ''"'''
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'false'
+  - id: sets-in-a-collection-are-indented-on-10-5
+    about: 'on 10.5, the description of a set in a list or a dictionary is indented as that of a list is'
+    predicate: 'CAST({$set}, ''NSString'') BEGINSWITH ''(\n        {('''
+    variables: {set: {set: [1]}}
+    builds: ['10.5.8-9L31a']
+    reference: 'false'
+    answer: 'true'
+  - id: charvalue-is-an-int-up-to-10-6
+    about: 'arithmetic with a charValue raises only from 10.7; 10.4 has an int for every number there, and 10.5 and 10.6 for the ones from -1 to 12, which they have ready'
+    predicate: '$n.charValue + 1 == 6'
+    variables: {n: 5}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'evaluate: *'
+    answer: 'true'
+  - id: unsigned-values-are-negative-on-10-4
+    about: 'on 10.4, unsignedIntValue and the other unsigned values are the signed ones of the same size, longValue and unsignedLongValue have 32 bits, and a real outside of 32 bits is -2147483648 for intValue, shortValue and charValue; newer releases wrap around'
+    predicate: '$n.unsignedIntValue == -5'
+    variables: {n: -5}
+    builds: ['10.4.11-8S2167']
+    reference: 'false'
+    answer: 'true'
+  - id: bool-value-of-32-bits-from-10-5-to-10-14
+    about: 'from 10.5.8 to 10.14.6, boolValue of a whole number looks at its low 32 bits, so 4294967296 is false'
+    predicate: '(4294967296).boolValue == 1'
+    builds: ['10.5.8-9L31a to 10.14.6-18G9323']
+    reference: 'true'
+    answer: 'false'
+  - id: union-of-arrays-takes-values-on-10-5-and-10-6
+    about: 'on 10.5 and 10.6, @unionOfArrays and @distinctUnionOfArrays take the values of a dictionary among the values, where newer releases take its keys; for the items of a set, @distinctUnionOfArrays takes its keys there and raises on newer releases'
+    predicate: '$list.@unionOfArrays.k == {1}'
+    variables: {list: [{dictionary: {k: {dictionary: {a: 1}}}}]}
+    builds: ['''10.5.8-9L31a to 10.6.8-10K549''']
+    reference: 'false'
+    answer: 'true'
+  - id: union-of-arrays-has-no-dictionaries-on-10-7
+    about: 'on 10.7, @unionOfArrays and @distinctUnionOfArrays raise for a dictionary among the values, where newer releases take its keys'
+    predicate: '$list.@unionOfArrays.k == {''a''}'
+    variables: {list: [{dictionary: {k: {dictionary: {a: 1}}}}]}
+    builds: ['10.7.5-11G63']
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: union-of-sets-has-no-dictionaries-up-to-10-5
+    about: 'up to 10.5.8, @unionOfSets raises for a dictionary among the values, where newer releases take its values'
+    predicate: '$list.@unionOfSets.k == {1}'
+    variables: {list: [{dictionary: {k: {dictionary: {a: 1}}}}]}
+    builds: ['''10.4.11-8S2167 to 10.5.8-9L31a''']
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: distinct-union-of-sets-takes-values-on-10-4
+    about: 'on 10.4, @distinctUnionOfSets takes the values of a dictionary among the values, for which newer releases raise'
+    predicate: '$list.@distinctUnionOfSets.k == {1}'
+    variables: {list: [{dictionary: {k: {dictionary: {a: 1}}}}]}
+    builds: ['10.4.11-8S2167']
+    reference: 'evaluate: *'
+    answer: 'true'
+  - id: extensions-with-spaces-up-to-10-11
+    about: 'up to 10.11.6, the extension of a path can have a space in it, and stringByDeletingPathExtension takes away a dot at the end'
+    predicate: '''a.b c''.pathExtension == ''b c'''
+    builds: ['''10.4.11-8S2167 to 10.11.6-15G22010''']
+    reference: 'false'
+    answer: 'true'
+  - id: no-percents-in-nothing-on-10-9
+    about: 'on 10.9, stringByRemovingPercentEncoding of an empty string is nil, and newer releases give an empty string'
+    predicate: '''''.stringByRemovingPercentEncoding == nil'
+    builds: ['10.9.5-13F34']
+    reference: 'false'
+    answer: 'true'
+  - id: uti-equals-parses-from-10-10
+    about: 'UTI-EQUALS parses from 10.10.5 on'
+    predicate: 'A UTI-EQUALS B'
+    builds: ['10.4.11-8S2167 to 10.9.5-13F34']
+    reference: 'false'
+    answer: 'parse: *'
+  - id: string-vs-whole-real-ordering-returns
+    about: 'from 10.11.6 to 12.7.6, text is above a real number that is whole, a negative one too, in <, <=, >, >= and BETWEEN, where other releases raise'
+    predicate: '''a'' <= -1e3'
+    builds: ['10.11.6-15G22010 to 12.7.6-21H1320']
+    reference: 'evaluate: *'
+    answer: 'false'
+  - id: patterns-invalid-once-composed-raise-up-to-10-13
+    about: 'up to 10.13.6, a pattern of LIKE or MATCHES that isn''t valid in its compatibility composition raises (''（'' LIKE ''（'', and [é-ſ], which becomes [é-s]), where newer releases take it in its canonical composition'
+    predicate: '''（'' LIKE ''（'''
+    builds: ['10.4.11-8S2167 to 10.13.6-17G14042']
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: full-width-operators-with-c-or-d-up-to-10-11
+    about: 'up to 10.11.6, a full-width operator in a pattern of MATCHES[c], MATCHES[d] and the same of LIKE is the operator it is composed to (．is any character), where newer releases take it as itself'
+    predicate: '''a'' MATCHES[c] ''．'''
+    builds: ['10.4.11-8S2167 to 10.11.6-15G22010']
+    reference: 'false'
+    answer: 'true'
+  - id: hangul-composed-from-other-letters-on-10-4-and-10-5
+    about: 'on 10.4 and 10.5, MATCHES and LIKE compose a syllable of Hangul from any letters that become its parts, so ㄱ and ᅡ are 가, and 가 and ᆨ are 각; newer releases only do for letters that are its parts as they are written'
+    predicate: '''ㄱᅡ'' MATCHES ''.'''
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'false'
+    answer: 'true'
+  - id: 10-4-dot-doesnt-match-a-line-break
+    about: 'on 10.4, . in a pattern of MATCHES and * and ? in one of LIKE don''t match a line break'
+    predicate: '''a\nb'' LIKE ''a*b'''
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'false'
+  - id: 10-4-any-contains-qualifies-the-right-side
+    about: '10.4 reads x CONTAINS y as y IN x, so ANY, ALL, NONE and SOME go through the items of y'
+    predicate: 'ANY {''abc'', ''b''} CONTAINS ''b'''
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: 10-4-any-between-and-between-nothing-dont-parse
+    about: 'ANY, ALL, NONE and SOME with BETWEEN, and BETWEEN {}, don''t parse on 10.4'
+    predicate: 'ANY {1, 2} BETWEEN {0, 2}'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'parse: *'
+  - id: 10-4-has-no-integervalue-or-boolvalue
+    about: '10.4 has no boolValue, integerValue or longLongValue of text, and no integerValue or unsignedIntegerValue of a number'
+    predicate: '''1''.integerValue == 1'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: 10-4-a-nil-that-isnt-a-variables-isnt-nsnull
+    about: 'on 10.4 a nil that is written in the predicate or that a key path or an index gives isn''t the NSNull that a variable''s nil is: + - * and / crash on it, ** reads it as 0, and it casts to a nil string'
+    predicate: '(3 + nil) != nil'
+    builds: [10.4.11-8S2167]
+    reference: 'evaluate: *'
+    answer: 'crashed: *'
+  - id: description-of-data-up-to-10-14
+    about: 'the description of data is <616263 64> up to 10.14.6, and {length = 4, bytes = 0x61626364} on newer releases'
+    predicate: '$d.description == "<616263>"'
+    variables: {d: {data: YWJj}}
+    builds: ['10.4.11-8S2167 to 10.14.6-18G9323']
+    reference: 'false'
+    answer: 'true'
+  - id: 10-6-options-d-c-and-n
+    about: 'on 10.6, == and the ordering operators ignore case with [d] alone between ASCII strings, < and the others with [c] order by the canonical decomposition, and CONTAINS and IN ignore [n]'
+    predicate: '''A'' ==[d] ''a'''
+    builds: [10.6.8-10K549]
+    reference: 'false'
+    answer: 'true'
+  - id: collections-with-a-boolean-and-a-number-up-to-10-5
+    about: 'up to 10.5.8, == between two collections has a boolean in one unequal to a number in the other'
+    predicate: '{1, 2} == {YES, 2}'
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'true'
+    answer: 'false'
+  - id: a-decimal-nan-is-before-all-numbers-up-to-10-6
+    about: 'up to 10.6.8, an NSDecimalNumber that isn''t a number, such as @sum of words, is less than every number it is compared with, where it is more than the negative ones from 10.7'
+    predicate: '$list.@sum.k > -1'
+    variables: {list: [{dictionary: {k: a}}]}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'false'
+  - id: collections-compare-numbers-exactly-on-10-5
+    about: 'on 10.5, == between two collections compares the numbers in them exactly: -0.0 is not 0, and a whole number only equals the real of just its value'
+    predicate: '{0} == {-0.0}'
+    builds: [10.5.8-9L31a]
+    reference: 'true'
+    answer: 'false'
+  - id: 10-4-in-and-contains-tell-a-boolean-from-a-number
+    about: 'on 10.4, IN and CONTAINS don''t find a number equal to a boolean in a collection, nor the other way round'
+    predicate: '1 IN {YES, NO}'
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'false'
+  - id: sets-tell-a-boolean-from-an-integer-up-to-10-6
+    about: 'up to 10.6.8, a set has true and 1 as two items'
+    predicate: '$set.@count == 1'
+    variables: {set: {set: [1, true]}}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'false'
+  - id: sets-tell-a-boolean-from-a-real-up-to-10-7
+    about: 'up to 10.7.5, a set has true and 1.0 as two items'
+    predicate: '$set.@count == 1'
+    variables: {set: {set: [1.0, true]}}
+    builds: ['10.4.11-8S2167 to 10.7.5-11G63']
+    reference: 'true'
+    answer: 'false'
+  - id: sets-tell-minus-zero-from-zero-from-10-5-to-10-7
+    about: 'from 10.5.8 to 10.7.5, a set has 0.0 and -0.0 as two items'
+    predicate: '$set.@count == 1'
+    variables: {set: {set: [0.0, -0.0]}}
+    builds: ['10.5.8-9L31a to 10.7.5-11G63']
+    reference: 'true'
+    answer: 'false'
+  - id: sets-compare-numbers-exactly-on-10-5-and-10-6
+    about: 'on 10.5 and 10.6, a set has a whole number and a real as one item only where they have exactly the same value'
+    predicate: '$set.@count == 1'
+    variables: {set: {set: [9007199254740993, 9007199254740992.0]}}
+    builds: ['10.5.8-9L31a to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'false'
+  - id: union-of-arrays-needs-arrays-on-10-4
+    about: 'on 10.4, @unionOfArrays and @distinctUnionOfArrays raise for a set or a dictionary among the values that isn''t empty, which newer releases take'
+    predicate: '$list.@unionOfArrays.k == {1}'
+    variables: {list: [{dictionary: {k: {set: [1]}}}]}
+    builds: [10.4.11-8S2167]
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: union-of-sets-needs-sets-up-to-10-6
+    about: 'up to 10.6.8, @unionOfSets raises for a list among the values, which newer releases take'
+    predicate: '$list.@unionOfSets.k == {1}'
+    variables: {list: [{dictionary: {k: [1]}}]}
+    builds: ['10.4.11-8S2167 to 10.6.8-10K549']
+    reference: 'true'
+    answer: 'evaluate: *'
+  - id: distinct-union-of-sets-takes-lists-on-10-5-and-10-6
+    about: 'on 10.5 and 10.6, @distinctUnionOfSets takes a list among the values, or the keys of a dictionary, for which the others raise'
+    predicate: '$list.@distinctUnionOfSets.k == {1}'
+    variables: {list: [{dictionary: {k: [1]}}]}
+    builds: ['10.5.8-9L31a to 10.6.8-10K549']
+    reference: 'evaluate: *'
+    answer: 'true'
+  - id: characters-newer-than-the-release
+    about: 'a character that came with a later Unicode than the release''s has no case, isn''t a mark and has no properties in a pattern: Unicode 6 on 10.7, 7 on 10.10, 8 on 10.12, 9 on 10.13, 11 on 10.14, 12 on 10.15, 13 on 11 and 14 on 12'
+    predicate: '$text ==[c] $other'
+    variables: {text: "\u10D0", other: "\u1C90"}
+    builds: ['10.4.11-8S2167 to 10.13.6-17G14042']
+    reference: 'true'
+    answer: 'false'
+  - id: searches-within-indic-syllables-up-to-14
+    about: 'up to 14.8.7, BEGINSWITH, ENDSWITH, CONTAINS and IN take an Indic syllable for letters with marks: a vowel sign or the last consonant is found in it, and the first consonant isn''t where a virama is after it, where 27.0.1 has it the other way round for Devanagari, Bengali and Gujarati, and finds க் in க்க; what is found doesn''t end after a joiner between two letters, except from 10.13.6 to 14.8.7, nor from 10.10.5 between two emoji'
+    predicate: '$text CONTAINS $part'
+    variables: {text: "\u0915\u094D\u0937", part: "\u0937"}
+    builds: ['10.6.8-10K549 to 14.8.7-23J520']
+    reference: 'false'
+    answer: 'true'
+  - id: 10-4-and-10-5-compare-all-text-by-the-collation
+    about: 'on 10.4 and 10.5, BEGINSWITH, ENDSWITH, CONTAINS and IN compare all text as ICU''s collation does: the digits of every script are the same, but for one looked for without [d], and with [c] or [d] so are the forms of a letter (ª and a, ⑴ and (1)) and the two kinds of kana. From 10.6 to 14.8.7 they do this for none, and newer releases for text that begins with a digit'
+    predicate: '$text CONTAINS[c] $part'
+    variables: {text: "\u00AA", part: "a"}
+    builds: ['10.4.11-8S2167 to 10.5.8-9L31a']
+    reference: 'false'
+    answer: 'true'
+  - id: searches-for-digits-up-to-14
+    about: 'from 10.6.8 to 14.8.7, BEGINSWITH, ENDSWITH, CONTAINS and IN compare text that begins with a digit like any other, so [d] finds 1 in １, and 1 isn''t in ١ or ½, where newer releases go by ICU''s collation: the digits of every script are the same, [c] ignores the form of a character and all marks, and [d] changes nothing'
+    predicate: '$text CONTAINS $part'
+    variables: {text: "\u0661", part: "1"}
+    builds: ['10.6.8-10K549 to 14.8.7-23J520']
+    reference: 'true'
+    answer: 'false'
+  - id: apples-own-characters-in-patterns
+    about: 'Apple''s own characters have other properties in the patterns of MATCHES: up to 14.8.7 those from U+F7F0 to U+F7F2, and up to 10.6.8 those to U+F801, are for private use only; on 10.4 the others are symbols, but for the marks from U+F870 to U+F87F; and from 10.5 to 10.12.6 some of the marks have a combining class'
+    predicate: '$text MATCHES $part'
+    variables: {text: "\uF7F0", part: "\\p{So}"}
+    builds: ['10.4.11-8S2167 to 14.8.7-23J520']
+    reference: 'true'
+    answer: 'false'
+  - id: words-of-hangul-up-to-10-8
+    about: 'up to 10.8.5, a syllable of Hangul is in one word with a letter of another script before or after it for \b under (?w), where newer releases end a word between them'
+    predicate: '$text MATCHES $part'
+    variables: {text: "\uD55Ca", part: "(?w).\\b."}
+    builds: ['10.4.11-8S2167 to 10.8.5-12F45']
+    reference: 'true'
+    answer: 'false'
