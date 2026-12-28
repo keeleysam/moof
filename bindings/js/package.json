@@ -1,0 +1,31 @@
+{
+  "name": "@keeleysam/moof",
+  "version": "0.1.0",
+  "description": "NSPredicate, NSRegularExpression and other parts of Apple's Foundation, with the same answers that Apple's give, compiled from Rust to WebAssembly",
+  "keywords": ["nspredicate", "nsregularexpression", "macos", "foundation", "munki"],
+  "homepage": "https://github.com/keeleysam/moof",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keeleysam/moof.git",
+    "directory": "bindings/js"
+  },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "type": "module",
+  "exports": {
+    "./foundation": {
+      "types": "./foundation.d.mts",
+      "default": "./foundation.mjs"
+    },
+    "./installerjs": {
+      "types": "./installerjs.d.mts",
+      "default": "./installerjs.mjs"
+    }
+  },
+  "files": ["foundation.mjs", "foundation.d.mts", "compiled.mjs", "nodes.mjs", "view.mjs", "view.d.mts", "errors.mjs", "module.mjs", "strings.mjs", "installerjs.mjs", "installerjs.d.mts", "codes.mjs", "codes.d.mts", "pkg", "LICENSE", "THIRD-PARTY-NOTICES.txt"],
+  "license": "MIT AND Unicode-3.0 AND ICU",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
