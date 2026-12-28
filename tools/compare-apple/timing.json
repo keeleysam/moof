@@ -1,0 +1,14 @@
+[
+  {"name": "50 names with OR",
+   "format": "name == \"item-00\" OR name == \"item-01\" OR name == \"item-02\" OR name == \"item-03\" OR name == \"item-04\" OR name == \"item-05\" OR name == \"item-06\" OR name == \"item-07\" OR name == \"item-08\" OR name == \"item-09\" OR name == \"item-10\" OR name == \"item-11\" OR name == \"item-12\" OR name == \"item-13\" OR name == \"item-14\" OR name == \"item-15\" OR name == \"item-16\" OR name == \"item-17\" OR name == \"item-18\" OR name == \"item-19\" OR name == \"item-20\" OR name == \"item-21\" OR name == \"item-22\" OR name == \"item-23\" OR name == \"item-24\" OR name == \"item-25\" OR name == \"item-26\" OR name == \"item-27\" OR name == \"item-28\" OR name == \"item-29\" OR name == \"item-30\" OR name == \"item-31\" OR name == \"item-32\" OR name == \"item-33\" OR name == \"item-34\" OR name == \"item-35\" OR name == \"item-36\" OR name == \"item-37\" OR name == \"item-38\" OR name == \"item-39\" OR name == \"item-40\" OR name == \"item-41\" OR name == \"item-42\" OR name == \"item-43\" OR name == \"item-44\" OR name == \"item-45\" OR name == \"item-46\" OR name == \"item-47\" OR name == \"item-48\" OR name == \"item-49\"",
+   "object": {"name":"item-49"}},
+  {"name": "SUBQUERY",
+   "format": "SUBQUERY(items, $i, $i.price > 10 AND $i.name BEGINSWITH 'a').@count > 2",
+   "object": {"items":[{"name":"apple-0","price":0.5},{"name":"banana-1","price":1.5},{"name":"avocado-2","price":2.5},{"name":"cherry-3","price":3.5},{"name":"apple-4","price":4.5},{"name":"banana-5","price":5.5},{"name":"avocado-6","price":6.5},{"name":"cherry-7","price":7.5},{"name":"apple-8","price":8.5},{"name":"banana-9","price":9.5},{"name":"avocado-10","price":10.5},{"name":"cherry-11","price":11.5},{"name":"apple-12","price":12.5},{"name":"banana-13","price":13.5},{"name":"avocado-14","price":14.5},{"name":"cherry-15","price":15.5},{"name":"apple-16","price":16.5},{"name":"banana-17","price":17.5},{"name":"avocado-18","price":18.5},{"name":"cherry-19","price":19.5}]}},
+  {"name": "MATCHES",
+   "format": "version MATCHES '[0-9]+\\\\.[0-9]+(\\\\.[0-9]+)?'",
+   "object": {"version":"14.8.7"}},
+  {"name": "CONTAINS[cd]",
+   "format": "title CONTAINS[cd] 'resume'",
+   "object": {"title":"A Short Guide to Writing Your Résumé"}}
+]

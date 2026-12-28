@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "uregex"]
+members = ["core", "spec-tool", "uregex"]
 
 # The tests run several times faster than without optimization, and still check for overflow.
 [profile.dev]
