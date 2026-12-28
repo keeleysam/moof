@@ -1,6 +1,6 @@
-name: Mac runners
+name: Intel Mac runner
 
-# Every test and package that needs a Mac, in one job on each image, to see which ones get a machine and pass.
+# The Python wheel for Apple Silicon and every test that needs a Mac, on an Intel machine.
 on: push
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15, xcode-27]
+        os: [macos-26-intel]
     defaults:
       run:
         shell: bash
@@ -60,6 +60,15 @@ jobs:
       - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
         with:
           tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Build the wheel for Apple Silicon
+        run: |
+          MATURIN="uvx maturin@$MATURIN_VERSION" MATURIN_ARGS="--target aarch64-apple-darwin" TEST_WHEEL=no tools/python-wheel.sh "$RUNNER_TEMP/arm64"
+          ls -l "$RUNNER_TEMP/arm64"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-wheel-macos-arm64
+          path: ${{ runner.temp }}/arm64/*.whl
+          if-no-files-found: error
       - name: Install TypeScript and ICU 78
         run: |
           npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts typescript@latest
