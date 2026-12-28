@@ -1,0 +1,85 @@
+name: Mac runners
+
+# Every test and package that needs a Mac, in one job on each image, to see which ones get a machine and pass.
+on: push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  WASM_BINDGEN_VERSION: 0.2.131
+  MATURIN_VERSION: 1.17.1
+
+jobs:
+  mac:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, xcode-27]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # the default one of macOS 15 has a Swift older than 6.2
+      - name: Use the newest Xcode
+        run: |
+          xcode="$(printf '%s\n' /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          ls -d /Applications/Xcode*.app
+          [ -z "$xcode" ] || sudo xcode-select -s "$xcode"
+          sw_vers; xcodebuild -version; swift --version; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+      - name: Install Rust
+        run: |
+          rustup toolchain install
+          cd rust && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache-dependency-path: tools/go.sum
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: ruby
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Install TypeScript and ICU 78
+        run: |
+          npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts typescript@latest
+          echo "$RUNNER_TEMP/typescript/node_modules/.bin" >> "$GITHUB_PATH"
+          brew install --quiet icu4c@78
+      - name: Check
+        run: |
+          failed=()
+          try() {
+            name="$1"; shift; from=$SECONDS
+            echo "::group::$name"
+            if "$@"; then result=ok; else result=FAILED; failed+=("$name"); fi
+            echo "::endgroup::"
+            echo "$result $name $((SECONDS - from))s"
+            echo "| $name | $result | $((SECONDS - from)) s |" >> "$GITHUB_STEP_SUMMARY"
+          }
+          printf '| | | |\n| --- | --- | --- |\n' >> "$GITHUB_STEP_SUMMARY"
+          for section in rust rust-release c core.wasm js go python ruby java swift uregex apple; do
+            try "$section" tools/check-all.sh --require-all --only "$section"
+          done
+          try wheel env MATURIN="uvx maturin@$MATURIN_VERSION" tools/python-wheel.sh "$RUNNER_TEMP/wheels"
+          try gem tools/ruby-gem.sh "$RUNNER_TEMP/gems"
+          [ ${#failed[@]} = 0 ] || { echo "::error::failed: ${failed[*]}"; exit 1; }
