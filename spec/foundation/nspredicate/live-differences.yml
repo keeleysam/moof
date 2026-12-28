@@ -1,0 +1,50 @@
+# Where this library is known to answer differently from the NSPredicate of the Mac that tools/compare-apple runs on, and why, besides the differences of eval.yml, parse.yml and recording-differences.yml.
+# codes: errors of this library where NSPredicate may do something else, in any question.
+codes:
+  - code: date-out-of-range
+    reason: 'NSExpression gives any date, and this library only those of the years 0000 to 9999'
+  - code: value-is-symbol
+    reason: 'NSExpression gives its private object for FIRST, LAST or SIZE, which no value here is'
+  - code: view-not-modelled
+    reason: 'NSPredicate has expressions that this library makes nothing of, such as an assignment made without a format'
+  - code: nesting-too-deep
+    reason: 'this library has a limit on nesting, so that no predicate can run out of stack'
+  - code: format-argument-kind
+    reason: 'NSPredicate takes an NSExpression or NSPredicate as an argument; this library takes values and key paths'
+# parts: text in an expression whose value is asked for. A comparison seldom shows these.
+parts:
+  - part: 'floatValue.'
+    reason: 'the number is a 32-bit float in NSPredicate, which has fewer digits as text than the 64-bit one that this library keeps'
+  - part: unsignedIntegerValue
+    reason: 'past 2^63 it is an unsigned integer in NSPredicate, whose text has all of its digits and whose arithmetic takes it as negative; this library has a real'
+  - part: unsignedLongValue
+    reason: 'the same as for unsignedIntegerValue'
+  - part: unsignedLongLongValue
+    reason: 'the same as for unsignedIntegerValue'
+# arithmetic: a number of a random predicate that counts as another one, taken_as, where NSPredicate adds or subtracts it. Only an answer that is true for one and false for the other is known, which has to be this library's own answer with taken_as in its place.
+arithmetic:
+  - part: '-1.unsignedIntegerValue'
+    taken_as: '-1'
+    reason: 'it is 2^64 - 1, and a sum with it wraps around in NSPredicate, as if it were -1; this library has a real'
+  - part: '-1.unsignedLongValue'
+    taken_as: '-1'
+    reason: 'the same as for -1.unsignedIntegerValue'
+  - part: '-1.unsignedLongLongValue'
+    taken_as: '-1'
+    reason: 'the same as for -1.unsignedIntegerValue'
+# questions: single questions, by the id of the fixture for one of examples/, or by the format.
+questions:
+  - format: '$d == now()'
+    reason: 'now() is the clock of the Mac for NSPredicate, and a fixed time for this library'
+  - format: 'A UTI-CONFORMS-TO B'
+    reason: 'UTI-CONFORMS-TO isn''t read by this library'
+  - format: 'a UTI-CONFORMS-TO b'
+    reason: 'UTI-CONFORMS-TO isn''t read by this library'
+  - id: examples:apple-guide-evaluating-attachments-of-an-app-extension-item
+    reason: 'UTI-CONFORMS-TO isn''t read by this library'
+  - id: examples:couchbase-issue-1668-function-with-regexp-like-expects-mar
+    reason: 'FUNCTION passes more arguments than its selector takes, which this library refuses'
+  - id: examples:couchbase-translates-to-the-json-query-where-regexp-like-e
+    reason: 'FUNCTION passes more arguments than its selector takes, which this library refuses'
+# texts: questions that are answered the same, with another predicateFormat and without a warning about it, by the id of the fixture. text-differences.yml has the ones that were recorded.
+texts: []

@@ -1,0 +1,633 @@
+{"op":"regex_info","request":{"pattern":"(a)(?:b)(?<year>c)"},"response":{"groups":2,"names":{"year":2}}}
+{"op":"regex_info","request":{"pattern":"(?<n>a)(?<nn>b)"},"response":{"groups":2,"names":{"n":1,"nn":2}}}
+{"op":"regex_info","request":{"pattern":"a"},"response":{"groups":0,"names":{}}}
+{"op":"regex_info","request":{"pattern":""},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"","options":4},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"("},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(","options":4},"response":{"groups":0,"names":{}}}
+{"op":"regex_info","request":{"pattern":"a # b)","options":2},"response":{"groups":0,"names":{}}}
+{"op":"regex_info","request":{"pattern":"a # b)"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"["},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"*"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"\\p{Nope}"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(?<n>a)(?<n>b)"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(?<=a*)b"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"\\2(a)"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"a{2,1}"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"\\"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a","string":"banana"},"response":{"matches":[[1,1],[3,1],[5,1]]}}
+{"op":"regex_count","request":{"pattern":"a","string":"banana"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"A","options":1,"string":"banana"},"response":{"matches":[[1,1],[3,1],[5,1]]}}
+{"op":"regex_count","request":{"pattern":"A","options":1,"string":"banana"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"a n","options":2,"string":"banana"},"response":{"matches":[[1,2],[3,2]]}}
+{"op":"regex_count","request":{"pattern":"a n","options":2,"string":"banana"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"a.n","options":4,"string":"a.nxn"},"response":{"matches":[[0,3]]}}
+{"op":"regex_count","request":{"pattern":"a.n","options":4,"string":"a.nxn"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"a b","options":6,"string":"ab a b"},"response":{"matches":[[0,2]]}}
+{"op":"regex_count","request":{"pattern":"a b","options":6,"string":"ab a b"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":".","options":4,"string":"a.b"},"response":{"matches":[[1,1]]}}
+{"op":"regex_count","request":{"pattern":".","options":4,"string":"a.b"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"a.b","string":"a\nb"},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"a.b","string":"a\nb"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"a.b","options":8,"string":"a\nb"},"response":{"matches":[[0,3]]}}
+{"op":"regex_count","request":{"pattern":"a.b","options":8,"string":"a\nb"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"^b$","string":"a\nb\r\nc"},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"^b$","string":"a\nb\r\nc"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"^b$","options":16,"string":"a\nb\r\nc"},"response":{"matches":[[2,1]]}}
+{"op":"regex_count","request":{"pattern":"^b$","options":16,"string":"a\nb\r\nc"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":".+","string":"a\rb\nc"},"response":{"matches":[[0,1],[2,1],[4,1]]}}
+{"op":"regex_count","request":{"pattern":".+","string":"a\rb\nc"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":".+","options":32,"string":"a\rb\nc"},"response":{"matches":[[0,3],[4,1]]}}
+{"op":"regex_count","request":{"pattern":".+","options":32,"string":"a\rb\nc"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"can't 3.5"},"response":{"matches":[[0,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","string":"can't 3.5"},"response":{"count":8}}
+{"op":"regex_matches","request":{"pattern":"\\b","options":64,"string":"can't 3.5"},"response":{"matches":[[0,0],[5,0],[6,0],[9,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","options":64,"string":"can't 3.5"},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"(a)|(b)","string":"ab"},"response":{"matches":[[0,1,0,1,-1,0],[1,1,-1,0,1,1]]}}
+{"op":"regex_count","request":{"pattern":"(a)|(b)","string":"ab"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"(?<n>a)?b","string":"bab"},"response":{"matches":[[0,1,-1,0],[1,2,1,1]]}}
+{"op":"regex_count","request":{"pattern":"(?<n>a)?b","string":"bab"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"axb"},"response":{"matches":[[0,0],[1,1],[2,0],[3,0]]}}
+{"op":"regex_count","request":{"pattern":"x*","string":"axb"},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"x*","string":""},"response":{"matches":[[0,0]]}}
+{"op":"regex_count","request":{"pattern":"x*","string":""},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"a|","string":"aab"},"response":{"matches":[[0,1],[1,1],[2,0],[3,0]]}}
+{"op":"regex_count","request":{"pattern":"a|","string":"aab"},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"(?=(a))","string":"aba"},"response":{"matches":[[0,0,0,1],[2,0,2,1]]}}
+{"op":"regex_count","request":{"pattern":"(?=(a))","string":"aba"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"\\Ga","string":"aaba"},"response":{"matches":[[0,1],[1,1]]}}
+{"op":"regex_count","request":{"pattern":"\\Ga","string":"aaba"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"(?<=a)b","string":"abb"},"response":{"matches":[[1,1]]}}
+{"op":"regex_count","request":{"pattern":"(?<=a)b","string":"abb"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"strasse","options":1,"string":"STRAßE"},"response":{"matches":[[0,6]]}}
+{"op":"regex_count","request":{"pattern":"strasse","options":1,"string":"STRAßE"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"ß","options":1,"string":"SS"},"response":{"matches":[[0,2]]}}
+{"op":"regex_count","request":{"pattern":"ß","options":1,"string":"SS"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"é","string":"é"},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"é","string":"é"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"é👨‍👩x"},"response":{"matches":[[0,2],[2,5],[7,1]]}}
+{"op":"regex_count","request":{"pattern":"\\X","string":"é👨‍👩x"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n\n\r "},"response":{"matches":[[0,2],[2,1],[3,1],[4,1]]}}
+{"op":"regex_count","request":{"pattern":"\\R","string":"\r\n\n\r "},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"😀+","string":"a😀😀b"},"response":{"matches":[[1,4]]}}
+{"op":"regex_count","request":{"pattern":"😀+","string":"a😀😀b"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":".","string":"a😀b"},"response":{"matches":[[0,1],[1,2],[3,1]]}}
+{"op":"regex_count","request":{"pattern":".","string":"a😀b"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"(?=(a))\\1b","string":"ab"},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"(?=(a))\\1b","string":"ab"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"(\\w)\\1","string":"aabccd"},"response":{"matches":[[0,2,0,1],[3,2,3,1]]}}
+{"op":"regex_count","request":{"pattern":"(\\w)\\1","string":"aabccd"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"\\d+","string":"12 ٣٤"},"response":{"matches":[[0,2],[3,2]]}}
+{"op":"regex_count","request":{"pattern":"\\d+","string":"12 ٣٤"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"(?i)k","string":"K"},"response":{"matches":[[0,1]]}}
+{"op":"regex_count","request":{"pattern":"(?i)k","string":"K"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"a.*\\b","options":8,"string":"ab "},"response":{"matches":[[0,3]]}}
+{"op":"regex_count","request":{"pattern":"a.*\\b","options":8,"string":"ab "},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"\\w+","string":" "},"response":{"matches":[[0,3]]}}
+{"op":"regex_count","request":{"pattern":"\\w+","string":" "},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"\\p{So}|\\p{Nd}","string":""},"response":{"matches":[[1,1],[3,1]]}}
+{"op":"regex_count","request":{"pattern":"\\p{So}|\\p{Nd}","string":""},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"\\p{Co}","string":"豈"},"response":{"matches":[[1,1],[3,1]]}}
+{"op":"regex_count","request":{"pattern":"\\p{Co}","string":"豈"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"[[:Common:]&&[^\\p{S}]]","string":""},"response":{"matches":[[1,1]]}}
+{"op":"regex_count","request":{"pattern":"[[:Common:]&&[^\\p{S}]]","string":""},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"\\p{nv=13}|\\p{lb=OP}|\\p{ea=F}|\\p{bc=R}","string":""},"response":{"matches":[[0,1],[1,1],[2,1],[3,1]]}}
+{"op":"regex_count","request":{"pattern":"\\p{nv=13}|\\p{lb=OP}|\\p{ea=F}|\\p{bc=R}","string":""},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"a"},"response":{"matches":[[0,2],[2,1],[3,1]]}}
+{"op":"regex_count","request":{"pattern":"\\X","string":"a"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":" a"},"response":{"matches":[[1,0],[3,0],[5,0],[6,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","string":" a"},"response":{"count":4}}
+{"op":"regex_matches","request":{"pattern":"\\b","options":64,"string":" a"},"response":{"matches":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","options":64,"string":" a"},"response":{"count":7}}
+{"op":"regex_matches","request":{"pattern":"","options":1,"string":""},"response":{"matches":[[0,1]]}}
+{"op":"regex_count","request":{"pattern":"","options":1,"string":""},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"[[:alpha}:]]","string":"a}:1"},"response":{"matches":[[0,1],[1,1]]}}
+{"op":"regex_count","request":{"pattern":"[[:alpha}:]]","string":"a}:1"},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"[[:^alpha}0-9:]]","string":"a}:1"},"response":{"matches":[[2,1]]}}
+{"op":"regex_count","request":{"pattern":"[[:^alpha}0-9:]]","string":"a}:1"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"[[:IsLu}-[A]{ß}:]]","options":1,"string":"aBß}"},"response":{"matches":[[1,1],[2,1],[3,1]]}}
+{"op":"regex_count","request":{"pattern":"[[:IsLu}-[A]{ß}:]]","options":1,"string":"aBß}"},"response":{"count":3}}
+{"op":"regex_matches","request":{"pattern":"[[:a}:]]","string":"a}:1"},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"[[:a}:]]","string":"a}:1"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\b","options":64,"string":"한a a한글 한1 한_ ᄒa 한́한 一한 한ก"},"response":{"matches":[[0,0],[1,0],[2,0],[3,0],[4,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0],[15,0],[16,0],[18,0],[19,0],[20,0],[21,0],[22,0],[23,0],[24,0],[25,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","options":64,"string":"한a a한글 한1 한_ ᄒa 한́한 一한 한ก"},"response":{"count":23}}
+{"op":"regex_matches","request":{"pattern":"\\b","options":64,"string":"a:b a：b a.b"},"response":{"matches":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[11,0]]}}
+{"op":"regex_count","request":{"pattern":"\\b","options":64,"string":"a:b a：b a.b"},"response":{"count":10}}
+{"op":"regex_matches","request":{"pattern":"^a$","string":"bab","range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"^a$","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"^a$","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"^a$","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"^a$","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\Aa\\z","string":"bab","range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\Aa\\z","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\Aa\\z","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\Aa\\z","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\Aa\\z","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\ba\\b","string":"bab","range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\ba\\b","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\ba\\b","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\ba\\b","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\ba\\b","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?=b)","string":"bab","range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?=b)","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?=b)","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a(?=b)","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?=b)","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a(?!b)","string":"bab","range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a(?!b)","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a(?!b)","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?!b)","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a(?!b)","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<=b)a","string":"bab","range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=b)a","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=b)a","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=b)a","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=b)a","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<!b)a","string":"bab","range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!b)a","string":"bab","matchingOptions":4,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!b)a","string":"bab","matchingOptions":8,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!b)a","string":"bab","matchingOptions":16,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!b)a","string":"bab","matchingOptions":24,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"aab a","range":[1,3]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"aab a","matchingOptions":4,"range":[1,3]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"aab a","matchingOptions":8,"range":[1,3]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"aab a","matchingOptions":16,"range":[1,3]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"aab a","matchingOptions":24,"range":[1,3]},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"baa","range":[0,3]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"baa","matchingOptions":4,"range":[0,3]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"baa","matchingOptions":8,"range":[0,3]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"baa","matchingOptions":16,"range":[0,3]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"baa","matchingOptions":24,"range":[0,3]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"aab","range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"aab","matchingOptions":4,"range":[1,2]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"aab","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"aab","matchingOptions":16,"range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"x*","string":"aab","matchingOptions":24,"range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"","string":"a","range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"","string":"a","matchingOptions":4,"range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"","string":"a","matchingOptions":8,"range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"","string":"a","matchingOptions":16,"range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"","string":"a","matchingOptions":24,"range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":4,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":8,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":16,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":24,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"$","string":"a","range":[1,0]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"$","string":"a","matchingOptions":4,"range":[1,0]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"$","string":"a","matchingOptions":8,"range":[1,0]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"$","string":"a","matchingOptions":16,"range":[1,0]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"$","string":"a","matchingOptions":24,"range":[1,0]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","range":[1,1]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":4,"range":[1,1]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":8,"range":[1,1]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":16,"range":[1,1]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":24,"range":[1,1]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","range":[2,0]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":4,"range":[2,0]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":8,"range":[2,0]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":16,"range":[2,0]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":"a","string":"a","matchingOptions":24,"range":[2,0]},"error":"range-outside-string"}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀","range":[0,3]},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀","matchingOptions":4,"range":[0,3]},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀","matchingOptions":8,"range":[0,3]},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀","matchingOptions":16,"range":[0,3]},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀","matchingOptions":24,"range":[0,3]},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀😀","range":[1,4]},"response":{"matches":[[1,1],[2,2],[4,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀😀","matchingOptions":4,"range":[1,4]},"response":{"matches":[[1,1],[2,2],[4,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀😀","matchingOptions":8,"range":[1,4]},"response":{"matches":[[1,1],[2,2],[4,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀😀","matchingOptions":16,"range":[1,4]},"response":{"matches":[[1,1],[2,2],[4,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀😀😀","matchingOptions":24,"range":[1,4]},"response":{"matches":[[1,1],[2,2],[4,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀x","range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀x","matchingOptions":4,"range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀x","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀x","matchingOptions":16,"range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀x","matchingOptions":24,"range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"é","range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"é","matchingOptions":4,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"é","matchingOptions":8,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"é","matchingOptions":16,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"é","matchingOptions":24,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"éx","range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"éx","matchingOptions":4,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"éx","matchingOptions":8,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"éx","matchingOptions":16,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X","string":"éx","matchingOptions":24,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n","range":[0,1]},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n","matchingOptions":4,"range":[0,1]},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n","matchingOptions":8,"range":[0,1]},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n","matchingOptions":16,"range":[0,1]},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\R","string":"\r\n","matchingOptions":24,"range":[0,1]},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\G|.","string":"😀😀","range":[0,3]},"response":{"matches":[[0,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\G|.","string":"😀😀","matchingOptions":4,"range":[0,3]},"response":{"matches":[[0,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\G|.","string":"😀😀","matchingOptions":8,"range":[0,3]},"response":{"matches":[[0,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\G|.","string":"😀😀","matchingOptions":16,"range":[0,3]},"response":{"matches":[[0,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"\\G|.","string":"😀😀","matchingOptions":24,"range":[0,3]},"response":{"matches":[[0,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"(.*)😀","string":"a😀","range":[2,1]},"response":{"matches":[[2,1,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*)😀","string":"a😀","matchingOptions":4,"range":[2,1]},"response":{"matches":[[2,1,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*)😀","string":"a😀","matchingOptions":8,"range":[2,1]},"response":{"matches":[[2,1,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*)😀","string":"a😀","matchingOptions":16,"range":[2,1]},"response":{"matches":[[2,1,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*)😀","string":"a😀","matchingOptions":24,"range":[2,1]},"response":{"matches":[[2,1,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":".*(?=😀)","string":"a😀","range":[2,1]},"response":{"matches":[[-1,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":".*(?=😀)","string":"a😀","matchingOptions":4,"range":[2,1]},"response":{"matches":[[-1,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":".*(?=😀)","string":"a😀","matchingOptions":8,"range":[2,1]},"response":{"matches":[[-1,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":".*(?=😀)","string":"a😀","matchingOptions":16,"range":[2,1]},"response":{"matches":[[-1,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":".*(?=😀)","string":"a😀","matchingOptions":24,"range":[2,1]},"response":{"matches":[[-1,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\b(?=😀)|a","string":"a😀","range":[2,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\b(?=😀)|a","string":"a😀","matchingOptions":4,"range":[2,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\b(?=😀)|a","string":"a😀","matchingOptions":8,"range":[2,1]},"response":{"matches":[[2,0,2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\b(?=😀)|a","string":"a😀","matchingOptions":16,"range":[2,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\b(?=😀)|a","string":"a😀","matchingOptions":24,"range":[2,1]},"response":{"matches":[[2,0,2,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":4,"range":[1,2]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":16,"range":[1,2]},"response":{"matches":[[1,0],[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":24,"range":[1,2]},"response":{"matches":[[1,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","range":[1,1]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":4,"range":[1,1]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":8,"range":[1,1]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":16,"range":[1,1]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","string":"𐐀a ","matchingOptions":24,"range":[1,1]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\b.)","string":"𐐀","range":[1,1]},"response":{"matches":[[2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\b.)","string":"𐐀","matchingOptions":4,"range":[1,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\b.)","string":"𐐀","matchingOptions":8,"range":[1,1]},"response":{"matches":[[2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\b.)","string":"𐐀","matchingOptions":16,"range":[1,1]},"response":{"matches":[[2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\b.)","string":"𐐀","matchingOptions":24,"range":[1,1]},"response":{"matches":[[2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"xb\r\n\r","range":[1,2]},"response":{"matches":[[1,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"xb\r\n\r","matchingOptions":4,"range":[1,2]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"xb\r\n\r","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"xb\r\n\r","matchingOptions":16,"range":[1,2]},"response":{"matches":[[1,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"xb\r\n\r","matchingOptions":24,"range":[1,2]},"response":{"matches":[[1,0],[2,2]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"b\r\n\r","range":[0,2]},"response":{"matches":[[0,0],[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"b\r\n\r","matchingOptions":4,"range":[0,2]},"response":{"matches":[[0,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"b\r\n\r","matchingOptions":8,"range":[0,2]},"response":{"matches":[[0,0],[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"b\r\n\r","matchingOptions":16,"range":[0,2]},"response":{"matches":[[0,0],[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?=b)|\\R","string":"b\r\n\r","matchingOptions":24,"range":[0,2]},"response":{"matches":[[0,0],[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","range":[2,2]},"response":{"matches":[[2,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":4,"range":[2,2]},"response":{"matches":[[2,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":8,"range":[2,2]},"response":{"matches":[[2,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":16,"range":[2,2]},"response":{"matches":[[2,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":24,"range":[2,2]},"response":{"matches":[[2,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","range":[0,3]},"response":{"matches":[[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":4,"range":[0,3]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":8,"range":[0,3]},"response":{"matches":[[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":16,"range":[0,3]},"response":{"matches":[[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=\\R)","string":"\r\n\r\n","matchingOptions":24,"range":[0,3]},"response":{"matches":[[2,0],[3,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=x)|\\R","string":"xb\r\n\r","range":[1,2]},"response":{"matches":[[1,0],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=x)|\\R","string":"xb\r\n\r","matchingOptions":4,"range":[1,2]},"response":{"matches":[[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=x)|\\R","string":"xb\r\n\r","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,0],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=x)|\\R","string":"xb\r\n\r","matchingOptions":16,"range":[1,2]},"response":{"matches":[[1,0],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<=x)|\\R","string":"xb\r\n\r","matchingOptions":24,"range":[1,2]},"response":{"matches":[[1,0],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"banana","limit":1},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"a","string":"banana","limit":1,"range":[2,4]},"response":{"matches":[[3,1]]}}
+{"op":"regex_matches","request":{"pattern":"\ud83d","string":"a\ud83db"},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":"\ud83d","options":4,"string":"a\ud83db"},"response":{"matches":[[1,1]]}}
+{"op":"regex_matches","request":{"pattern":".","string":"😀\ude00"},"response":{"matches":[[0,2],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":".","options":4,"string":"😀\ude00"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"[\ud83d]","string":"\ud83d😀"},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"[\ud83d]","options":4,"string":"\ud83d😀"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\ud83d.","string":"\ud83da"},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\ud83d.","options":4,"string":"\ud83da"},"response":{"matches":[[0,2]]}}
+{"op":"regex_replace","request":{"pattern":"a","string":"banana","template":""},"response":{"string":"bnn","count":3}}
+{"op":"regex_replace","request":{"pattern":"a","string":"banana","template":"<$0>"},"response":{"string":"b<a>n<a>n<a>","count":3}}
+{"op":"regex_replace","request":{"pattern":"(a)(n)?","string":"banana","template":"[$1$2$3]"},"response":{"string":"b[an][an][a]","count":3}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$10"},"response":{"string":"a0","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$01"},"response":{"string":"a1","count":1}}
+{"op":"regex_replace","request":{"pattern":"a","string":"a","template":"$10"},"response":{"string":"0","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)(k)","string":"abcdefghijk","template":"$1 $10 $11 $110 $12 $99 $01"},"response":{"string":"a j k k0   a","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$"},"response":{"string":"$","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$$1"},"response":{"string":"$a","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"\\$1"},"response":{"string":"$1","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"\\\\$1"},"response":{"string":"\\a","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"\\n\\"},"response":{"string":"n","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$x${1}"},"response":{"string":"$x${1}","count":1}}
+{"op":"regex_replace","request":{"pattern":"(?<n>a)","string":"a","template":"${n}$n$<n>"},"response":{"string":"${n}$n$<n>","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"$١"},"response":{"string":"$١","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"\\😀$1"},"response":{"string":"😀$1","count":1}}
+{"op":"regex_replace","request":{"pattern":"(a)","string":"a","template":"😀$1"},"response":{"string":"😀a","count":1}}
+{"op":"regex_replace","request":{"pattern":"(\\$1)","string":"$1","template":"$1$1"},"response":{"string":"$1$1","count":1}}
+{"op":"regex_replace","request":{"pattern":"x*","string":"ab","template":"-"},"response":{"string":"-a-b-","count":3}}
+{"op":"regex_replace","request":{"pattern":"(?=(b))","string":"ab","template":"$1"},"response":{"string":"abb","count":1}}
+{"op":"regex_replace","request":{"pattern":"()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()(a)(b)","string":"ab","template":"$100 $99 $099 $1000 $101 $98"},"response":{"string":"b a a b0  ","count":1}}
+{"op":"regex_replace","request":{"pattern":"(.*)😀","string":"a😀","range":[2,1],"template":"$0"},"response":{"string":"a😀","count":1}}
+{"op":"regex_replace","request":{"pattern":".*(?=😀)","string":"a😀","range":[2,1],"template":"$0"},"error":"range-outside-string"}
+{"op":"regex_replace","request":{"pattern":"(.*)😀","string":"a😀","range":[2,1],"template":"<$1|$0>"},"response":{"string":"a\ud83d<|\ude00>","count":1}}
+{"op":"regex_replace","request":{"pattern":".*(?=😀)","string":"a😀","range":[2,1],"template":"<$1|$0>"},"error":"range-outside-string"}
+{"op":"regex_replace","request":{"pattern":"(.*)😀","string":"a😀","range":[2,1],"template":"x"},"response":{"string":"a\ud83dx","count":1}}
+{"op":"regex_replace","request":{"pattern":".*(?=😀)","string":"a😀","range":[2,1],"template":"x"},"error":"range-outside-string"}
+{"op":"regex_replace","request":{"pattern":"a","string":"aaa","range":[1,1],"template":"b"},"response":{"string":"aba","count":1}}
+{"op":"regex_replace","request":{"pattern":"a","string":"aabaa","matchingOptions":4,"template":"$0$0"},"response":{"string":"aaaabaa","count":2}}
+{"op":"regex_replace","request":{"pattern":"x*","string":"😀","range":[1,1],"template":"b"},"response":{"string":"\ud83db\ude00b","count":2}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,1,1,2,1],"offset":0,"template":"$2$1$0"},"response":{"string":"cbbc"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,1,1,2,1],"offset":1,"template":"$2$1$0"},"response":{"string":"dccd"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[2,2,2,1,3,1],"offset":-1,"template":"$2$1$0"},"response":{"string":"cbbc"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,-1,0],"offset":0,"template":"<$1>"},"response":{"string":"<>"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2],"offset":0,"template":"<$1>"},"response":{"string":"<>"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,9,1],"offset":0,"template":"$0"},"response":{"string":"bc"}}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,9,1],"offset":0,"template":"$1"},"error":"range-outside-string"}
+{"op":"regex_replacement","request":{"pattern":"(a)","string":"abcde","match":[1,2,9,0],"offset":0,"template":"<$1>"},"response":{"string":"<>"}}
+{"op":"regex_escape","request":{"string":"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~","template":false},"response":{"string":"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#\\$%&'\\(\\)\\*\\+,-\\.\\/0123456789:;<=>\\?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\[\\\\]\\^_`abcdefghijklmnopqrstuvwxyz\\{\\|\\}~"}}
+{"op":"regex_escape","request":{"string":"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~","template":true},"response":{"string":"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#\\$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"}}
+{"op":"regex_escape","request":{"string":"a.😀.é.\ud83d..a.\ude00\ud83d$$","template":false},"response":{"string":"a\\.😀\\.é\\.\ud83d.\\.a\\.\ude00\ud83d\\$\\$"}}
+{"op":"regex_escape","request":{"string":"a.😀.é.\ud83d..a.\ude00\ud83d$$","template":true},"response":{"string":"a.😀.é.\ud83d..a.\ude00\ud83d\\$\\$"}}
+{"op":"regex_escape","request":{"string":"","template":false},"response":{"string":""}}
+{"op":"regex_escape","request":{"string":"","template":true},"response":{"string":""}}
+{"op":"regex_matches","request":{"pattern":"(?>(?m)|a{1,}?[\n&&b--[a]]b{1,3}+)\\zß*?|","string":"","matchingOptions":28},"response":{"matches":[[0,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","options":88,"string":"@:_́👨한👨.@:_́👨한👨.@:_́👨한👨.@:_́👨한👨.@:_́👨한👨.@:_́👨한👨.","matchingOptions":16,"range":[54,0]},"response":{"matches":[[54,0]]}}
+{"op":"regex_count","request":{"pattern":"(?i:\\h?+\\W(\\d(?d:(?-i)){0,12}?){1,}?)(\\1(?i-s:a(?i)|)\\z)","options":2,"string":"abſ-","matchingOptions":12,"range":[2,1]},"response":{"count":0}}
+{"op":"regex_replace","request":{"pattern":"[--[. -z🇨]é-ſ🇨a]++😀(?=\\d\\V|a{2,}[b\\v]😀\\p{Lu})","options":33,"string":"","matchingOptions":20,"range":[0,0],"template":"$"},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"(?:b(?<n>\\p{Ll})*+(?s)ς*?){0}ς\\p{Script=Common}[b-é]","template":false},"response":{"string":"\\(\\?:b\\(\\?<n>\\\\p\\{Ll\\}\\)\\*\\+\\(\\?s\\)ς\\*\\?\\)\\{0\\}ς\\\\p\\{Script=Common\\}\\[b-é]"}}
+{"op":"regex_matches","request":{"pattern":"ς\\n","options":17,"string":"bς.-กé.٣","matchingOptions":16},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"(?<=(?<!)+\\p{nv=13})\\z??\\d*+{2,11}","options":32,"string":"","range":[0,0],"template":"$01$٣"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[\\p{Script=Greek}]*+(?<n>[^a[\\n--[^[:^L:]\\p{nv=13}\t]]]\\x41(?:(?!))a{0,}|\ta{0,12}?)+?","string":"b","matchingOptions":16},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"\\w+(?=😀)","options":8,"string":" á","matchingOptions":4,"range":[1,0]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"(\\X?)𐐀\\X*$(?<!.)","options":8,"string":"b\r\n😀b 😀","range":[4,4]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p{M}*+\\vb*","string":"aaab","range":[5,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p{Lu}\\n*?","options":9,"string":"- k"},"response":{"matches":[[4,1]]}}
+{"op":"regex_info","request":{"pattern":"'k+","options":4},"response":{"groups":0,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"(?<n>\r\n)++1","string":"aab","matchingOptions":24},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?i)","string":"bb 2b","range":[0,1]},"response":{"matches":[[0,0],[1,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?<n>^+(?x)(K[&[^[baK]b&&[bbaa]]])|)","options":8,"string":"ςbbK'😀","range":[0,5],"limit":1},"response":{"matches":[[0,0,0,0,-1,0]]}}
+{"op":"regex_matches","request":{"pattern":"[[a\\p{So}A-😀]b:é-ſ]{0,2}?","options":65,"string":"aaabk","matchingOptions":16,"range":[1,2],"limit":1},"response":{"matches":[[1,0]]}}
+{"op":"regex_replace","request":{"pattern":"b{1,3}+","options":50,"string":"f\ud83d","matchingOptions":16,"range":[2,0],"template":"😀"},"response":{"string":"f\ud83d","count":0}}
+{"op":"regex_matches","request":{"pattern":"(.*?)\\ba*😀$","string":"a \r\n","matchingOptions":12,"range":[1,3]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?!(?:)((?i: )|\\z\\V\n{0,1})\\Qa.b\\E\n|[\\db&&[[ᄒ]ab]\\p{Script=Common}]\\Z\\Z{2,11})(?=a)a{2}","string":"a\n","matchingOptions":8,"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[^\n -é]Σ\\b[^[:word}:]]","options":2,"string":"aกkb‍ak","limit":1},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"\\Qa.b\\E{2}(?x: ([baB]a|(?<n>[--b])){2,11}\\s|[\\Daß-éa]++(?i:)\\Qa.b\\E)(?<!(?#a|[b-za\\p{M}K]?\\k<n>(?:)){2})?","options":1,"string":"abB́‍aK","template":"$2"},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"A","string":"é","range":[1,0],"template":"$1\n"},"response":{"string":"é","count":0}}
+{"op":"regex_count","request":{"pattern":"i{1,3}+(?i)a","options":66,"string":"bif","matchingOptions":16},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\p{Co}{0}(?=(?>\\U0001F600{0,1}\\w(?#a?+){2,11}|b){0}a(?<n>)+f|(?<n\\cA{2} )){2,}[--b ष ](?i-\ud83ds:ष{0,1})","options":1,"string":" f aषa","matchingOptions":16,"range":[6,0]},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(?m-i:\\)"},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"fष‍fष‍fष‍fष‍fष‍","template":false},"response":{"string":"fष‍fष‍fष‍fष‍fष‍"}}
+{"op":"regex_replace","request":{"pattern":"()()()()()()(?!(?x)[^ -ſß-z](?>(?<!aa|))\\b)*?\\u0061","options":32,"string":"faßbſbafaßbſbafaßbſba","range":[8,9],"template":"$00"},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"\\p{Co}{2,11}","options":64,"string":"ᅡ😀😀😀ᅡᅡ"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"a\\p{Latin}a","options":2,"string":"ii","range":[0,2]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"ŉ","string":"aŉ ßŉ","range":[5,0],"limit":1},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"\\W{0,2}a😀.*+","options":8,"string":"a😀😀́ab","range":[2,6]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\Z(?m)\n{1}\n?+","options":16,"string":"aa","matchingOptions":4,"range":[1,1],"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\h[b](b‍|\\d((?<!(?d))c)+)c{1,3}+","options":64,"string":"ﬃbb","matchingOptions":24,"range":[1,2]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"()()b","options":65,"string":"b🈀\udde8","matchingOptions":20,"range":[2,2]},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"(?s)(?::\r)+?(?m)","options":2,"string":"","range":[1,0]},"response":{"count":0}}
+{"op":"regex_replacement","request":{"pattern":"k{1}","options":64,"string":"ŉ","match":[1,0,-1,0,0,1,-1,0,-1,0],"offset":0,"template":"$a$0"},"response":{"string":"$a"}}
+{"op":"regex_info","request":{"pattern":"(?:(a${1,2}){0,1}(ŉ(?=ŉ|[^\\H--[\\p{Latin}ß-😀]]a*+))+)b","options":38},"response":{"groups":0,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"\t\\H\\v[b&&[:^IsLu}:]]","options":1,"string":"\tb&abb👨٣","limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\w+.*(?<=a)(?<=\\b.)a*","options":24,"string":"😀𐐀","range":[3,0]},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"&ᅡᅡ&ς","template":false},"response":{"string":"&ᅡᅡ&ς"}}
+{"op":"regex_matches","request":{"pattern":"(?<!\\A|$\\p{M}$)(sb|sbs{1,2}(|))","options":17,"string":"กabbasb","matchingOptions":12,"range":[5,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"([^a]{0,2})a((?:a|.){0,2})","options":8,"string":" \r\na\r\n😀","range":[5,3]},"response":{"matches":[]}}
+{"op":"regex_replacement","request":{"pattern":"\\s(?:aİa{2,})(?m-i:\\U0001F600[^aaa]{1,}?)*?a{0,12}?","options":25,"string":"aİ","match":[1,1,1,1,-1,0,2,0,-1,0],"offset":0,"template":"$<n>$$0"},"response":{"string":"$<n>$İ"}}
+{"op":"regex_matches","request":{"pattern":"[&&[&[^\\p{Lu}٣][bA-z\\p{Script=Greek}b]٣]--[f]](?![٣a])(?![a\\Wff]a\\y|\\Bs\\P{L}\\v{0,})","options":97,"string":"b한ffs","matchingOptions":12,"range":[2,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"\\y++(b(?<n>){1,3}+\\H.)\\p{L}","options":8,"string":"..aᄒ","match":[-1,0],"offset":0,"template":"\""},"response":{"string":"\""}}
+{"op":"regex_replace","request":{"pattern":"(?=(?:))([ß-ſß-é[ᅡ]]ᅡ[^\\p{L}[^ᅡab&][^&&[ab]ᅡᅡ]]{2,11}{1,2}){2,11}(?m)😀","options":8,"string":"b ᅡbb ᅡbb ᅡb","range":[3,6],"template":"\n$01"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?<=(?:b{0,}_){0}\\x41{0,2}?क()|(?m-i:\\1{1,}?))क\\p{Lu}{1,}?","string":"क","matchingOptions":4,"limit":1},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"a","options":24,"string":"ᅡbaᅡᅡaa","matchingOptions":20,"template":"😀"},"response":{"string":"ᅡbaᅡᅡaa","count":0}}
+{"op":"regex_matches","request":{"pattern":"(?i:\\p{Latin}*+(?-m))2*a+\\012","options":32,"string":"b한a","matchingOptions":24},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"(\\w{0,2})(?<=\\R)\\B[^a]?a","options":40,"string":"\r\n","range":[2,0]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\x{df}(?d:(?<!)\\cA{1}|\\p{InThai}(?i:2(?x: |a))){2,11}\\p{Script=Greek}*?[^한[b--[^b\\p{nv=13}b-éb]]\\s[b&&[:InThai}}}:]&&[a-k]]","options":2,"string":"2","range":[1,0]},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"K[b&&[:sc=Greek}:]]","options":1,"string":"K\ud83d","match":[1,1,1,0,0,2,2,0,2,0,0,2],"offset":3,"template":"́$n"},"response":{"string":"́$n"}}
+{"op":"regex_replacement","request":{"pattern":"\\b","options":80,"string":",\r🇨\n1_🇨\ud83dㅎ😀글b","match":[1,5,-1,0,2,1,9,2,9,4,6,9],"offset":0,"template":"é$00"},"response":{"string":"é\r🇨\n10"}}
+{"op":"regex_matches","request":{"pattern":"\\p{nv=13}[1-z]a{1,2}(?>[.[1-ſ]&[.\\p{Ll}&\\p{Script=Common}]\t]{2,11}[é-éa[\\W\\p{nv=13}\\p{L}]]?+(?i-s:[[:alpha:].:]A[İ]{2})\\W)","options":1,"string":"\t.cष\t‍"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p{InThai}{1,}?A","string":"ŉA🇦a-ष"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"İ{1}\\cA\ud83d**","string":"\n","range":[0,2]},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"(?=(?x: |कBB*)\\x{df}++(\\p{Lu}[b\\W\\]]|a*?ba))-{1,}?\\w","template":false},"response":{"string":"\\(\\?=\\(\\?x: \\|कBB\\*\\)\\\\x\\{df\\}\\+\\+\\(\\\\p\\{Lu\\}\\[b\\\\W\\\\]]\\|a\\*\\?ba\\)\\)-\\{1,\\}\\?\\\\w"}}
+{"op":"regex_replace","request":{"pattern":"\\v*+a[b&&[:sc=Greek}A-Z:]&&[a-k]]","string":"éषषष","template":"\\$110$$1"},"response":{"string":"éषषष","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\p{Script=Common}(?m)(?<n>[^a[\\p{ASCII}\r\\p{Script=Greek}]][^a-ſaa\\h])\\p{M}","options":1,"string":"\rกषba"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"[&&\\n&[[&]a]]b{1,}?[ab]{1,}?(?:(?![a-zé-😀]{1,3}+)[&a-za-9])","options":19,"string":"2&ﬃ&&"},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"‍++\\x41a","string":"‍‍","match":[1,1,2,0,1,1,-1,0,1,1,0,0,0,1,0,0,0,2,2,0,1,1],"offset":3,"template":"\\\\"},"response":{"string":"\\"}}
+{"op":"regex_matches","request":{"pattern":"\\B{1,3}+((?-m))","options":35,"string":""},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"(?<=[&[:\\p{Script=Common}a-é\\p{So}]])?+[^[K]\\p{L}]","options":2,"string":"KK","matchingOptions":24,"template":"é"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\x{df}??","options":3,"string":"٣\ud83dﬃก","matchingOptions":8},"response":{"matches":[[0,0],[1,0],[2,0],[3,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"(?-i)[bA-😀b\\p{Lu}]","string":"b‍a","matchingOptions":8,"range":[1,2]},"response":{"matches":[[1,1],[2,1]]}}
+{"op":"regex_matches","request":{"pattern":"(\\X)","options":24,"string":"😀 a","matchingOptions":16,"range":[3,1]},"response":{"matches":[[3,1,3,1]]}}
+{"op":"regex_matches","request":{"pattern":"a\\d","options":2,"string":"a‍ab‍","matchingOptions":16,"range":[1,4]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"((?=(?:aa[[क्]b]){0,12}?\\p{Nope}\\V{1})\\Dक्{1,3}+)\\v[\\D&[a&[^क]्]क]","string":"ᄒ\r","matchingOptions":4,"range":[0,2]},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"b(?d:(?x: b(?<!b)|)|[^&[^b🇨]]\\p{InThai}?+)[\\p{Lu}🇨]{1}","string":"🇨a","template":"\\$0"},"response":{"string":"🇨a","count":0}}
+{"op":"regex_replace","request":{"pattern":"(.*)(?<=\\R)\\X*?|\\1","options":8,"string":"😀\r\ń😀 ","matchingOptions":16,"range":[1,7],"template":""},"response":{"string":"\ud83d́😀 ","count":2}}
+{"op":"regex_matches","request":{"pattern":"[^ß]\\V(?x: a([&[^é-é\\p{So}b[:^L:]]Ka&&[a--[a\\p{InThai}^b-😀]]]a?+|b+[ßé-é]\\012)(?!\\p{M}[ -z])\\z|[bb](?:b{1,}?|b))*+[[éé]\\p{IsAlphabetic}]","string":"","range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?i:b)bﬃ(?<n>ﬃ{1}(?<n>a?+(?:ﬃ\\D{1}ﬃ)?(?d))){0}","string":"ﬃbﬃab","range":[5,0]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\D*","options":32,"string":"\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n\n\r\n","range":[38,10]},"response":{"matches":[[38,10],[48,0]]}}
+{"op":"regex_matches","request":{"pattern":"한++","options":72,"string":"","limit":1},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"(?-i)-(?<!b[a&[^-b]ba]{2,})[a][ab[:Lu}s:]&&[a-k]]","options":11,"string":"bb-a","template":"\ude00"},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"(?d)\\Qa.b\\E[&[[:^L:]]ß-😀](?:b.Σ{1,3}+)[^[:^IsL}[:]--b]","string":"Abᄒกกก","match":[7,0,8,0,3,4,3,2,-1,0,4,3,6,0,0,1],"offset":0,"template":"$3${n}$é"},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"\\Qa.b\\E","options":8,"string":"ᄒ","match":[1,0,1,0,1,0],"offset":3,"template":"é"},"response":{"string":"é"}}
+{"op":"regex_matches","request":{"pattern":"(?>bba{0,12}?(?!ŉ|a)){0,}\\s*\\p{Script=Common}","options":26,"string":".bbषa","matchingOptions":8,"limit":1},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?<n>\\V{1,}?|s)\\b{,2}","options":8,"string":""},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"\\b\\w+\\b","options":98,"string":"한b··א1한","match":[5,2,-1,0,3,0,0,4,7,0,2,2,-1,0,7,0,-1,0,2,5,6,0],"offset":0,"template":"a$$$٣"},"response":{"string":"a$$$٣"}}
+{"op":"regex_replace","request":{"pattern":"(?:\\R(?:\n){2,11}\n++)(?#\\b\\0101\\U0001F600){0,2}?[\\p{InThai}[--[b1\n]ib\\p{So}]\\p{So}]","options":1,"string":"b\t\nb","matchingOptions":12,"range":[0,1],"template":"éa"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[^é-é\n:1-ſ](?i-s:\\U0001F600bb{0,1}|(?:[b[\n&[\na\\N{X} -ſ]é-z&&[ab]]]{1})b){2,11}\\p{Co}+\\A??","options":1,"string":"a","range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\D","options":1,"string":"bbᅡ👨ᅡᅡb","range":[0,8]},"response":{"matches":[[0,1],[1,1],[2,1],[3,2],[5,1],[6,1],[7,1]]}}
+{"op":"regex_matches","request":{"pattern":"(\\w*+)\\X?a[^a]*+(?i:\\1)","options":24,"string":"a b","matchingOptions":16,"range":[3,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"b\\D(?m-i:(?<!)?+)[[bA-éb2]&&[^\\Dŉ\\S]2k]{2}[[:sc=Greek}]:]--b]","options":33,"string":"ŉ","matchingOptions":24,"range":[1,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a(?<!b[\\p{M}&&[^\\Dac]][:]){0,2}?c","options":8,"string":"","range":[0,0]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?<=(?=|)|a+(?s))","options":24,"string":"2🇦","range":[2,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\p{Ll}{2,11}\\p{M}","options":13,"string":"b_ſ_","range":[4,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\b\\w+\\b","options":72,"string":"🇦\",1 .ᆫ","range":[6,0]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"b","options":8,"string":"_b٣_b٣٣","template":""},"response":{"string":"_٣_٣٣","count":2}}
+{"op":"regex_matches","request":{"pattern":" (?:\\Z[ [:alpha:]a]++[\\W--[b]])[  a]+(?:a**)[b&&[:^InThai}{}$:]]","options":17,"string":"b \ude00","range":[1,1]},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"b(?m-i:[^ -ſ🇨🇨]b{2}\\Z)\\p{Ll}b","template":true},"response":{"string":"b(?m-i:[^ -ſ🇨🇨]b{2}\\\\Z)\\\\p{Ll}b"}}
+{"op":"regex_replace","request":{"pattern":"(?m)ai\\p{IsAlphabetic}","string":"ibiς","range":[2,0],"template":"\\\\"},"response":{"string":"ibiς","count":0}}
+{"op":"regex_replace","request":{"pattern":"[b&&[:^Ll}-[a-k]A-Z:]--b]","string":"ca1Kca1Kca1Kca1Kca1Kca1Kca1Kca1K","range":[14,14],"template":"$100😀$2"},"response":{"string":"ca1Kca1Kca1Kca1Kca1Kca1Kca1Kca1K","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\u0061","options":18,"string":"'\r\nİ","limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p\ude00{Script=Common}\tk\\Qa.b\\E+?","options":64,"string":"","matchingOptions":16,"range":[0,0]},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"\\p{Script=Greek}{0,12}?[^--[^&&[ab]ab][a -z&[^b]&&[ba]]](?i-s:(?i)(?m-i:b(?i:bb{1}\\p{Latin}*)))","string":"bbaaa","range":[4,0],"template":"$٣$<n>"},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"c","template":true},"response":{"string":"c"}}
+{"op":"regex_escape","request":{"string":"éb‍😀‍","template":true},"response":{"string":"éb‍😀‍"}}
+{"op":"regex_matches","request":{"pattern":"((?:a|.)+)\\b😀(.?)","options":8,"string":"baa","matchingOptions":16,"range":[3,0]},"response":{"matches":[]}}
+{"op":"regex_replacement","request":{"pattern":"a한[&[é-😀]][^[:^IsLu}[a[B]-[s]][A-Z:]]","string":"aa한b","match":[1,3,3,0,1,0,-1,0],"offset":0,"template":"$$1\n$9$٣"},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(?=\\B??)(?<n>\\B{0,2}?)","options":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\B","options":72,"string":"٣'ᆫ_\néא.","range":[8,0],"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(b\\d{2,}(?m)|😀(?x: a[a-é]b?)b)\\S*+","string":"bbbbaabbbbbaabbbbbaabbbbbaab","matchingOptions":16,"range":[12,2],"limit":1},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"a","options":2,"string":"b","matchingOptions":20,"range":[1,0],"template":"$$1$$1"},"response":{"string":"b","count":0}}
+{"op":"regex_matches","request":{"pattern":"(?:(|)|a){1,}?[‍]{1,3}+(?d)","options":65,"string":"","range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"(.?)\\R.","string":"𐐀𐐀b","range":[4,0],"template":"\"$30"},"response":{"string":"𐐀𐐀b","count":0}}
+{"op":"regex_replace","request":{"pattern":"[:]ก\\v+(?d)","options":1,"string":"bbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\r","range":[30,0],"template":"\\\\"},"response":{"string":"bbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\rbbb_\ude00กb\r","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\W*(?=(.))(?<=\\b.)((?:a|.)+)\\b(?=.)","options":1,"string":"😀b\r\n","matchingOptions":16,"range":[4,1]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"(?:्+?|\\cA\\p{M})[\\p{Latin}](?i-s:b?+)\\U0001F600","string":"a","template":"$110\"0\ude00\n"},"response":{"string":"a","count":0}}
+{"op":"regex_escape","request":{"string":"कa😀","template":false},"response":{"string":"कa😀"}}
+{"op":"regex_escape","request":{"string":"AaSSb","template":false},"response":{"string":"AaSSb"}}
+{"op":"regex_replace","request":{"pattern":"-","options":33,"string":"b","matchingOptions":4,"template":"$$$9\ude00"},"response":{"string":"b","count":0}}
+{"op":"regex_count","request":{"pattern":"(a*)(?=😀)","string":"\r\n","matchingOptions":24,"range":[1,1]},"response":{"count":0}}
+{"op":"regex_replace","request":{"pattern":"[é-ſa‍‍]","options":33,"string":"bb\ude00","template":"$$<n>\\\\$2"},"response":{"string":"bb\ude00","count":0}}
+{"op":"regex_replace","request":{"pattern":"(a)","options":8,"string":"𐐀 ","matchingOptions":4,"range":[0,3],"template":"$"},"response":{"string":"𐐀 ","count":0}}
+{"op":"regex_info","request":{"pattern":"[b-ſ]*?[\\p{Nope}\\P{L}][[^&\\ha-😀a]a]*"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"é\\012(b*+(?d)[--b1-😀[]]]|[^1-😀\\H[:^L:]]\\p{Co}{2,11}(?m-i:b{1,}?))","string":"bé","range":[0,5]},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"ﬃ","template":false},"response":{"string":"ﬃ"}}
+{"op":"regex_matches","request":{"pattern":"1[^baé-😀é-z]?+[ ]","options":24,"string":"aaaaa","matchingOptions":16,"range":[4,1]},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"(\\w+)(\\w*)(?<=\\b.)","string":"  ","matchingOptions":24,"range":[1,1]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\Z{2}1a(?i-s:b[aA-ſa-ſ])","options":8,"string":"b1b\ud83d\t1b1","matchingOptions":16,"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a(?<n>\\W){1,2}\\X","string":"a\n🇦asa","matchingOptions":8},"response":{"matches":[[1,5,3,2]]}}
+{"op":"regex_replace","request":{"pattern":"a{1,3}+","options":2,"string":"a🇨","matchingOptions":24,"range":[1,0],"template":"$10́$3${n}"},"response":{"string":"a🇨","count":0}}
+{"op":"regex_matches","request":{"pattern":"([a]a^(?x))a(\\0001F600[^b\\n]{2,11}[é-😀&&[b]]|b)\\P{L}{1,2}","string":"","matchingOptions":8,"limit":1},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"\\p{Script=Common}(?x: (?i:(|aᅡ))\\Qa.b\\E)b\\R[b&&[:IsL}A-ZB&[A-Z]:]]","template":false},"response":{"string":"\\\\p\\{Script=Common\\}\\(\\?x: \\(\\?i:\\(\\|aᅡ\\)\\)\\\\Qa\\.b\\\\E\\)b\\\\R\\[b&&\\[:IsL\\}A-ZB&\\[A-Z]:]]"}}
+{"op":"regex_count","request":{"pattern":"(?!ﬃ|a\\z){2a","options":1,"string":"🇦b🇦b🇦b","matchingOptions":12,"range":[0,2]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\|A","options":64,"string":"b bab","matchingOptions":20},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"Σ+?","options":2,"string":"\ud83d ΣaΣ\tbb","range":[8,0]},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"\\p{Lu}(?i)(?:(?m-i:)*\\A){2,11}[b&&[:^L}\\p{Lu[a[B]-[s]]^:]--b]","template":true},"response":{"string":"\\\\p{Lu}(?i)(?:(?m-i:)*\\\\A){2,11}[b&&[:^L}\\\\p{Lu[a[B]-[s]]^:]--b]"}}
+{"op":"regex_count","request":{"pattern":"\\D(?<=\\b.)","string":"𐐀😀","matchingOptions":16,"range":[3,1]},"response":{"count":0}}
+{"op":"regex_escape","request":{"string":"(?<!\\Qa.b\\E){2}a?+b","template":false},"response":{"string":"\\(\\?<!\\\\Qa\\.b\\\\E\\)\\{2\\}a\\?\\+b"}}
+{"op":"regex_escape","request":{"string":"c\raaaaab","template":false},"response":{"string":"c\raaaaab"}}
+{"op":"regex_matches","request":{"pattern":".{0,2}\\R","string":"\r\n","matchingOptions":16,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\z{1,2}{2,}","options":2,"string":"́aaa","range":[0,1]},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"(?x: [^&[]][^]b{2,11})[:[--[b\\P{L}][\r\n\\p{So}]]a](?x: (?<=(?>aa)(?!(?m)\\.|))?+)","options":9},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a","string":"bbbb\rab"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"[👨👨]?\\p{Lu}\\B","options":19,"string":"한ก","matchingOptions":28,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_info","request":{"pattern":"(?<n>ς[\\p{ASCII}](?:(?s)ς|(?:|)++ŉ{2,11}(?!\\012(?-i)))|\\b)\\p{Script=Greek}+?(?!\\Ha (?m)|[^ς\\p{Script=Common}](?<= (?x)(?x))ﬃ)[^ς][^[:^Ll}:]--b]","options":8},"response":{"groups":1,"names":{"n":1}}}
+{"op":"regex_matches","request":{"pattern":"\\X*","string":"b😀","range":[2,1]},"response":{"matches":[[2,1],[3,0]]}}
+{"op":"regex_replace","request":{"pattern":".*+(?=😀)(?=😀)(?:a|.)+([^a]*+)","options":16,"string":"𐐀a","range":[3,0],"template":"\"$2"},"response":{"string":"𐐀a","count":0}}
+{"op":"regex_matches","request":{"pattern":"ß\\D\\p{Co}\\B","options":24,"string":"","matchingOptions":12,"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"[ก]{0,1}ß(?x)","options":16,"string":"ŉß","matchingOptions":16},"response":{"matches":[[1,1]]}}
+{"op":"regex_replace","request":{"pattern":"b्éa{1,2}","options":8,"string":"a","template":"\""},"response":{"string":"a","count":0}}
+{"op":"regex_count","request":{"pattern":"\\p{L}(?d:[ab[^&[b-ſbab]bi]\\P{L}])i","options":16,"string":"iiaiibab"},"response":{"count":1}}
+{"op":"regex_matches","request":{"pattern":"(?d:🇨{1,2}\\S[^🇨&[^--[1-ſ🇨\\p{Latin}]b]b]a{0,12}?|b\\p{IsNope}){1,}?b","options":40,"string":"","matchingOptions":16,"range":[0,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"(?i)[[ ]é-😀a](?m)\\v","options":1,"string":"🇦-aa한aa🇦-aa한aa🇦-aa한aa🇦-aa한aa🇦-aa한aa","matchingOptions":8,"range":[1,28]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\n\\S{2,11}","string":"ς😀"},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"\\p{Ll}\\p{Script=Common}\\z","options":70,"string":"aaaaa\r\r\na"},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"(?<n>\\p{So}[é-z&[\\s.]]|(?i:(?m)\\x41{0,}|))*[^[:Ll} :]&&[a-k]]","string":".bfaaᄒ","limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a(?<n>(?<n>ﬃ)(?i:ﬃ{0,12}?)[b\\p{InThai}][ﬃ\\p{ASCII}\\p{Lu}])\\p{Lu}{0,2}?b","string":"aabaaaba","range":[6,1]},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"\\0101++","options":8,"string":"aa","match":[-1,0],"offset":3,"template":" "},"response":{"string":" "}}
+{"op":"regex_matches","request":{"pattern":"[^a]\\b\\R((?:a|.)*+)(\\w?)(?=😀)","string":"́😀😀𐐀b","range":[4,0]},"response":{"matches":[]}}
+{"op":"regex_replacement","request":{"pattern":"&&b","options":2,"string":"","match":[0,0,0,0,0,0,0,0],"offset":0,"template":""},"response":{"string":""}}
+{"op":"regex_matches","request":{"pattern":"\\p{IsAlphabetic}?+\\W[--[\\s&&[\\P{L}]a]]","options":40,"string":"aﬃﬃ","range":[4,0]},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"्a ","template":true},"response":{"string":"्a "}}
+{"op":"regex_escape","request":{"string":"👨b","template":false},"response":{"string":"👨b"}}
+{"op":"regex_replace","request":{"pattern":"\\D?(?=b)(\\W)\\1\\1","options":16,"string":"😀 𐐀","range":[1,4],"template":""},"response":{"string":"😀 𐐀","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\p{Lu}\\p{nv=13}{1,2}\\p{InThai}{2,}","options":32,"string":"SS1한ᄒ\t","matchingOptions":4},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!.?)(?<n>^(?:(?>‍a{2,}a|){0,2}?(\\y\\p{Co}'|){0}|)++)(?-i)","string":"'bfaa","range":[5,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a(?<=\\U0001F600[[🇨A-z][🇨&&[1-😀K]٣]🇨a-é](?-m)🇨){0}\\v","string":"Ka\t","range":[0,2]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"((?i-s:\\Vb))b?(?<n>\\x{110000}{2}\\d{0}|K((?<!a*+b|aKb)))+?[bK&[^é-ſ\\p{IsAlphabetic}--[b][^--[b]b--b]]b]{0,}","string":"1ab","matchingOptions":20},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[\\V--[&&[^AbaA]b\\p{Latin}b]]A[[\\p{L}a\\p{InThai}]A]\\p{nv=13}[b&&[:word}1:]--b]","string":"\ude00AbbbAb","range":[1,2]},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"()()()()b{0,2}?","string":"कi-‍कi-‍कi-‍कi-‍कi-‍","matchingOptions":12,"range":[34,3]},"error":"range-outside-string"}
+{"op":"regex_escape","request":{"string":"[bb]${1,3}+","template":true},"response":{"string":"[bb]\\${1,3}+"}}
+{"op":"regex_info","request":{"pattern":"\\cA","options":64},"response":{"groups":0,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"(.{0,2}).(?=.)","options":1,"string":"a","matchingOptions":20,"range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"(?<=(?-m)[b&[&&[^:\\p{L}\\hb]ba-é]a](?i:\\u0061|[b-é\\h]++)\\v|\\w[\\p{ASCII}b]){2}[ab[:sc=Greek}[a-k]-1:]]","template":false},"response":{"string":"\\(\\?<=\\(\\?-m\\)\\[b&\\[&&\\[\\^:\\\\p\\{L\\}\\\\hb]ba-é]a]\\(\\?i:\\\\u0061\\|\\[b-é\\\\h]\\+\\+\\)\\\\v\\|\\\\w\\[\\\\p\\{ASCII\\}b]\\)\\{2\\}\\[ab\\[:sc=Greek\\}\\[a-k]-1:]]"}}
+{"op":"regex_count","request":{"pattern":"b","string":"ab🇦2B\ude00_\t","matchingOptions":16,"range":[1,0]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"(?s)\\p{Script=Greek}{1,2}[[:Lu}\\p{Lu[a-k]&:]]","string":"a&🇨"},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"(?:[^&&[a1-ſa1-z]i](?>){99999999999}\\A|[^ii]+?(?<!(?=a)(?:|)?+){0,1}\\R(?-i)){1,2}[ß-z\\d1-z][aib]a","options":2,"string":"aibicb","matchingOptions":4,"range":[6,0]},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"(\\Sb|[b^\\p{InThai}b][[A-ſ]])*?","options":64,"string":"","match":[0,0,-1,0,0,0],"offset":0,"template":"$2$1"},"response":{"string":""}}
+{"op":"regex_matches","request":{"pattern":"a|","options":1,"string":"👨a👨aB👨👨a","matchingOptions":16,"range":[5,7],"limit":1},"response":{"matches":[[5,1]]}}
+{"op":"regex_matches","request":{"pattern":"b*+","options":4,"string":"b्","matchingOptions":16,"range":[1,1],"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?i-s:(?i-s:B)${0}्+)\\012[&&[&&[a]b\\p{So}]A-ſ\\Sa]b","options":2,"string":"́a","matchingOptions":4},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?d:(?i:(?<=\\p{ASCII}*+)a)aa)++(?:(?d:ςb)?+[b-😀]a[\\p{Co}aς])","options":11,"string":"ςς"},"error":"regex-invalid"}
+{"op":"regex_escape","request":{"string":"a(?: {2}्){1,2}(?!b{0,12}?)[^ [^\\]्\\n]a\\]]{1,3}+","template":false},"response":{"string":"a\\(\\?: \\{2\\}्\\)\\{1,2\\}\\(\\?!b\\{0,12\\}\\?\\)\\[\\^ \\[\\^\\\\]्\\\\n]a\\\\]]\\{1,3\\}\\+"}}
+{"op":"regex_replace","request":{"pattern":"(?P<n>\\H\r\n?(\r\n{2,11}(?<=a\\012| ab{1,2})*\\Z){0,1})a\r\n(?x: \\p{Script=Greek})+?","options":72,"string":"bsa ","range":[1,3],"template":"😀 "},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\b","options":80,"string":";：글_٣:","range":[3,1]},"response":{"matches":[[3,0],[4,0]]}}
+{"op":"regex_matches","request":{"pattern":"((?:a|.)+)^𐐀(.*+)((?:a|.){0,2}).","options":8,"string":" a𐐀a𐐀","matchingOptions":4,"range":[3,4]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\V","options":16,"string":"ᄒ","range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"\\b","options":64,"string":"👨😀\"","template":"$$$<n>$"},"response":{"string":"$$$<n>$👨$$$<n>$😀$$$<n>$\"$$$<n>$","count":4}}
+{"op":"regex_matches","request":{"pattern":"\\X*(\\W?)(?<!.).(\\D*?)","options":1,"string":"😀","range":[1,1]},"response":{"matches":[[1,1,1,0,2,0]]}}
+{"op":"regex_replace","request":{"pattern":"(?d:\\u0061[--[b]b]\\h{2,}|\\p{L}\\D(?d:(?:|\\012[&[^1-ſa]cc]b)(?x)){1,}?{1,}?)","string":"İ","range":[0,0],"template":"$<n>$\\$${n}"},"response":{"string":"İ","count":0}}
+{"op":"regex_matches","request":{"pattern":"(?m-i:[İß[ß&&[^ -ſİ]\\p{nv=13}]]\\cA{2,}|[^--bİ](?!(?x: [[:^L:]])){0})(\\p{Co}+?\\X){2,}(?i-s:İ(?d:\\y))[&İa[ab]]","options":9,"string":"bİ","matchingOptions":16},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"ŉ{1,2}a[^a\\W[^--[^ß-ſ1-😀\\p{ASCII}\\p{Ll}]a--[\\p{Ll}\\P{L}Aa]é-é]]","options":16,"string":"cca","template":"\\\\$9\\\\"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"😀{2,}","string":"ᄒ_ᄒ_ᄒ_ᄒ_ᄒ_ᄒ_ᄒ_ᄒ_ᄒ_","matchingOptions":16},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a\\B","options":48,"string":"fß","matchingOptions":16,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p{M}{0,12}?\\V\\d+?","options":8,"string":"́b","matchingOptions":12,"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?m)[bŉ[[b:b^]\\S]]\\u0061","options":65,"string":"ba_"},"response":{"matches":[[0,2]]}}
+{"op":"regex_matches","request":{"pattern":"\r\nb+?(?!aé*?(?s)[^b]?+){1,3}+","options":8,"string":"ß","matchingOptions":4,"range":[1,0]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(\\012)(?<!\\U0001F600 (?<n>)ᄒ)[^&[[b&b]A-😀] A-é]","options":33,"string":"aﬃ","matchingOptions":4,"limit":1},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"्","options":1,"string":"bbaabbaa","matchingOptions":8,"range":[5,0],"template":"\n\\$$$1"},"response":{"string":"bbaabbaa","count":0}}
+{"op":"regex_count","request":{"pattern":"([^a]*+)\\R.|\\R","string":"\n a\r\n \r\n","matchingOptions":16,"range":[4,3]},"response":{"count":2}}
+{"op":"regex_matches","request":{"pattern":"(a*)(?=b)","string":"😀😀\r\ńab","range":[9,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?=-+?b\\V|\\G*?--{0,})+\\0101\\u0061{2,}(?!^(?i)(?-i)|)","options":32,"string":"","matchingOptions":16},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[^A-é]","options":1,"string":"ς","matchingOptions":8,"range":[0,1]},"response":{"matches":[[0,1]]}}
+{"op":"regex_matches","request":{"pattern":"b\\H++a","options":8,"string":"éc"},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"ᅡ{0,}a","options":48,"string":"-f1aA"},"response":{"matches":[[3,1]]}}
+{"op":"regex_matches","request":{"pattern":"b[^&[ab]&&[&&[^22b-ſb-é]A-😀&]2]","string":"\ude00😀😀a22&2😀","matchingOptions":16,"range":[3,5]},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"()()()(?:b)","options":1},"response":{"groups":3,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"\\B","options":72,"string":"글:ᆫᆫ","matchingOptions":4,"range":[0,4],"limit":1},"response":{"matches":[]}}
+{"op":"regex_info","request":{"pattern":".++","options":6},"response":{"groups":0,"names":{}}}
+{"op":"regex_escape","request":{"string":"f{0,1}\\V{0,2}?(?s)","template":true},"response":{"string":"f{0,1}\\\\V{0,2}?(?s)"}}
+{"op":"regex_matches","request":{"pattern":"\\w?(?<!.)\\R","options":32,"string":"́😀😀́́","matchingOptions":4,"range":[4,3]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"\r\n","string":"aéaa","range":[3,2],"template":"$2$$\\"},"response":{"string":"aéaa","count":0}}
+{"op":"regex_count","request":{"pattern":"[^&&[[--bb\n]]ß\n]a*?","options":2,"string":"aก","matchingOptions":8},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"(\\cAab+\\p{So}){2,11}[&[&[a\\]\\p{So}][:^L:]a-ſ&&[bbb]]🇦]a","string":"षa🇦b👨a🇦","range":[0,7],"template":"$$\\\\\ud83d$$3"},"response":{"string":"षa🇦b👨a🇦","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\V*?(?-m)é\\p{IsAlphabetic}","string":"bกbéกaaa","range":[6,5]},"error":"range-outside-string"}
+{"op":"regex_info","request":{"pattern":"(?>\\cAa+?1{2})\\v"},"response":{"groups":0,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"\\p{Co}[^&&[^--[bb\\H]b]a👨b](?>a[^&[^\\v\\p{Latin}]\\Wb[^a-ſ]][&&[👨[b]]a&&[^--[\\Wb\\p{Co}]é-😀]ß-ſ]+)){0,2}?","options":24,"string":"ab👨👨","matchingOptions":8,"range":[1,4]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\P{L}&[&a]?","string":"b&😀&"},"response":{"matches":[[3,3]]}}
+{"op":"regex_replace","request":{"pattern":"\\P{L}$\\Rß{0,1}","string":"ba","matchingOptions":8,"template":" \\$\n$0"},"response":{"string":"ba","count":0}}
+{"op":"regex_escape","request":{"string":"b[^[👨&&[ab]👨]](?d:(?!b++\\v👨)[^[:^L:]&&[[é-éb] -😀👨]]+)a","template":true},"response":{"string":"b[^[👨&&[ab]👨]](?d:(?!b++\\\\v👨)[^[:^L:]&&[[é-éb] -😀👨]]+)a"}}
+{"op":"regex_matches","request":{"pattern":"b[\t[:^L:]]{0}","options":4,"string":"กab","range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"ß[[^&\\p{IsAlphabetic}é-ſ]ab\\S]","string":"ßcßcßcßcßc","matchingOptions":4,"range":[3,4],"limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"a*(?=b)\\b\\D?(?:a|.)+\\B\\b","options":16,"string":"😀𐐀𐐀","range":[1,2]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?i:ᅡ\\A|\\X[[^&[[:alpha:]ß-za]\\p{Co}]])b*?a","options":72,"string":"\tᅡ\tᅡ\tᅡ\tᅡ\tᅡ\tᅡ","matchingOptions":8,"range":[11,0]},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"(.)","string":"𐐀😀","matchingOptions":4,"range":[1,3],"template":"$1$$1${n}"},"response":{"string":"𐐀$\udc00${n}😀$😀${n}","count":2}}
+{"op":"regex_escape","request":{"string":"\r\nb{1,}?","template":false},"response":{"string":"\r\nb\\{1,\\}\\?"}}
+{"op":"regex_matches","request":{"pattern":"\\.b(?P<n>\\P{L}[ab&[A-ébb]]|[\\n]b)++[b&&[:sc=Greek}[a[B]-[s]]ßs:]--b]","string":"ba","range":[0,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"\\p{Ll}","options":8},"response":{"groups":0,"names":{}}}
+{"op":"regex_matches","request":{"pattern":"(?<n>b[\\p{Latin}[ﬃ&[^ﬃﬃ]aa]aa-\\w])b","string":"aab_2ﬃᄒﬃ","range":[4,2]},"error":"regex-invalid"}
+{"op":"regex_info","request":{"pattern":"ﬃ\\p{Script=Common}(?m)","options":16},"response":{"groups":0,"names":{}}}
+{"op":"regex_count","request":{"pattern":"(?:a|.)?\\D*^a(\\D*)(?=😀)","options":24,"string":"😀","matchingOptions":16,"range":[2,0]},"response":{"count":0}}
+{"op":"regex_count","request":{"pattern":"ﬃ(?:aa\n{1,}?\\p{Script=Greek}++){2,}b(?<!(?<n>(?m-i:ﬃ{,2}a|\na)(?m))[bﬃﬃ]\\1){1,}?","options":8,"string":"akb","range":[2,1]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"a\\d‍?+\\0101","options":1,"string":"bß‍b‍ßa","matchingOptions":20,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\p{Script=Greek}*\\G{2}b\\0101*?[b&&[:IsL}A-Z-:]--b]","options":64,"string":"","matchingOptions":8,"limit":1},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"2^[[[bb]a--b[्b-é\\p{Script=Common}]]b1&[[a1b2]\\d]]","options":9,"string":"한्1","range":[1,1],"template":"\\$$01"},"response":{"string":"한्1","count":0}}
+{"op":"regex_replace","request":{"pattern":"(?d:abé\\cA){2}b{2,}\\p{Co}+","string":"ᅡabb","matchingOptions":8,"template":"\\$01$110$n"},"response":{"string":"ᅡabb","count":0}}
+{"op":"regex_replacement","request":{"pattern":"[^bß-z\\Wß-ſ]k(?m-i:\\h\\p{Latin})??k","string":"b\ud83da","match":[3,0,-1,0,-1,0,2,0,3,0,3,0,0,3,2,0,1,0,3,0,0,2,-1,0],"offset":0,"template":"\n"},"error":"regex-invalid"}
+{"op":"regex_replacement","request":{"pattern":"(?:a(?<n>[\\Sb[[bá]b-é]]|)\\p{Latin}){0,}??a{0}","options":5,"string":"👨","match":[-1,0,-1,0],"offset":0,"template":""},"response":{"string":""}}
+{"op":"regex_replacement","request":{"pattern":"[a&&b]?+bς\ud83d\\R","options":2,"string":"ςςςab","match":[3,1,4,0],"offset":0,"template":"\\$n$$1$00"},"response":{"string":"$n$a0"}}
+{"op":"regex_matches","request":{"pattern":".\\p{InThai}\\b(?<=\\v(?<![^:]++\\S)(?:.[b]{1,2})b{0}|()b(?d:[A-ſbbb])){1}","options":4,"string":".aa.b.bs","matchingOptions":8,"range":[6,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<!(?<n>\\R\\A))(?d)(\\H{2,}b{0,2}?)\\1","options":4,"string":"\naab😀","limit":1},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?<n\\y)(?>\\b)b","options":34,"string":"2🇨bb2","matchingOptions":16,"range":[0,5],"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"b{0}c+?([^é-ſ]?+|k{2,})?+k??","options":64,"string":"bkk́k","matchingOptions":8},"response":{"matches":[]}}
+{"op":"regex_count","request":{"pattern":"(?<n>()?s))","options":2,"string":"Σ"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?:- |(?>S[^[^\\p{So}b\\]-]é-ſS&](?:a\\p{ASCII})){0,} ++)[[:L}[^a]{}:]]","string":"S٣Sbb_ S٣Sbb_ ","matchingOptions":4,"limit":1},"response":{"matches":[]}}
+{"op":"regex_replacement","request":{"pattern":"한","options":17,"string":"","match":[0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0],"offset":0,"template":"$$1"},"response":{"string":"$"}}
+{"op":"regex_replace","request":{"pattern":"\\b\\w+\\b","options":96,"string":"@\n‍","range":[3,0],"template":"\n"},"response":{"string":"@\n‍","count":0}}
+{"op":"regex_matches","request":{"pattern":"ébb","options":64,"string":"bé_ß","matchingOptions":4,"range":[0,3]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"b(?<!\\p{Script=Common}(?i)b{1})","options":72,"string":"A😀a&ſ\ud83dſb","template":"$<n>é́$1"},"response":{"string":"A😀a&ſ\ud83dſ$<n>é́","count":1}}
+{"op":"regex_replacement","request":{"pattern":"a","options":16,"string":"क&bb&","match":[2,0,-1,0,-1,0,-1,0,1,0],"offset":0,"template":""},"response":{"string":""}}
+{"op":"regex_matches","request":{"pattern":"()()a\\P{L}*+","options":1,"string":"a","range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(\\S)*?1[1-ſ]","options":8,"string":"ก1aa"},"response":{"matches":[[0,3,0,1]]}}
+{"op":"regex_matches","request":{"pattern":"\\X+","string":"b😀","matchingOptions":24,"range":[0,3]},"response":{"matches":[[0,3]]}}
+{"op":"regex_count","request":{"pattern":"(\\w*)(?<=a)a","options":8,"string":"́ ","range":[2,0]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"\\x41","options":16,"string":"c\ud83dbaa","matchingOptions":8,"range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_info","request":{"pattern":"(?m)","options":2},"response":{"groups":0,"names":{}}}
+{"op":"regex_replace","request":{"pattern":"(a*)^😀([^a]*+)\\R|\\R","options":32,"string":"😀","matchingOptions":4,"range":[1,1],"template":"$$$01\\$"},"response":{"string":"😀","count":0}}
+{"op":"regex_matches","request":{"pattern":"\\V(?:[한\\p{Ll}b]{0,2}?||[a--[^bb]]*?(?=(?x: a)))\\w{0}a","options":8,"string":"ष a한b한"},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"🇨&\r\nßBb","template":true},"response":{"string":"🇨&\r\nßBb"}}
+{"op":"regex_matches","request":{"pattern":"(?!🇨){0,2}?\\012́[🇨ς]","options":8,"string":"ᅡbb🇨ς","matchingOptions":12,"range":[2,2]},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\p{IsAlphabetic}","string":"baaa"},"response":{"matches":[[0,1],[1,1],[2,1],[3,1]]}}
+{"op":"regex_info","request":{"pattern":"\\012*_^*+_"},"response":{"groups":0,"names":{}}}
+{"op":"regex_replace","request":{"pattern":"[^a]?.\\W*😀(?<=\\b.)","string":"\r\nb\n\na","range":[5,1],"template":"\\$$1$3"},"response":{"string":"\r\nb\n\na","count":0}}
+{"op":"regex_replace","request":{"pattern":"\\B","options":90,"string":"😀\"a😀\udc68글","matchingOptions":4,"template":"\\"},"response":{"string":"😀\"a😀\udc68글","count":0}}
+{"op":"regex_matches","request":{"pattern":"(?-m)b*?(?i:[2Kba]|a?a)K","string":"bſab"},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"\\d한(?d:(?i)(?i:\\Z(?i)[한ka])\\Hb+|[a--[^한k]कß-ſ]क){1,2}k+?","options":19,"string":"","matchingOptions":8,"template":""},"response":{"string":"","count":0}}
+{"op":"regex_matches","request":{"pattern":"((?:a|.)*)(?<!.)\\R\\W{0,2}(?<!.)\\1(?:a|.){0,2}^","options":1,"string":"\r\n","range":[2,0]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?!\n\\p{Lu}(?!́*))(?m)[^[:IsL}&{a}:]--b]","options":8,"string":"bc","matchingOptions":24,"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(\\D{0,2})a*?(?<=a)(?=\\R)","string":"́","range":[1,0]},"response":{"matches":[]}}
+{"op":"regex_replacement","request":{"pattern":"(?>(?:)bb{3,1}){0,12}? \\w","options":40,"string":" _b ","match":[3,0,-1,0,-1,0,3,0,3,1,0,1,1,2,2,1,2,2,4,0],"offset":0,"template":""},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?x: \\\\012\\Z\\p{InThai}\\R)\\p{Lu}\\V","string":"","matchingOptions":16,"range":[0,0]},"response":{"matches":[]}}
+{"op":"regex_escape","request":{"string":"a ","template":true},"response":{"string":"a "}}
+{"op":"regex_matches","request":{"pattern":"(?x)\\Qa.b\\E[--[\\Vé&]é]s","string":"́","range":[0,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"\\X+a(?=(.))","string":"a","range":[0,1]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"[^b\\p{Script=Greek}--[^ab]][^&]|Σ","string":"Σb"},"response":{"matches":[[0,2]]}}
+{"op":"regex_replacement","request":{"pattern":"(?!(a){0,12}?){2,}","options":18,"string":"ba","match":[-1,0,2,0,0,2,2,0,1,1,2,0,1,1,1,1,1,1,-1,0,2,0,2,0],"offset":3,"template":"0😀$2"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"(?<!\r\n(?=|(?i:\\p{M}{2,})\r\n){1,3}+\r\n)","string":"\r\nİ","range":[0,1],"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"b[--[ab-z]&a\\w]{0,1}[^&&A-z]*+a","options":1,"string":"s"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\b.+?\\b","options":65,"string":"한😀🇨🇨‍éא@ᄒ","matchingOptions":8,"limit":1},"response":{"matches":[[0,1]]}}
+{"op":"regex_escape","request":{"string":"b","template":true},"response":{"string":"b"}}
+{"op":"regex_matches","request":{"pattern":"a{1,}?(?i:\\x{df}*+a){1}\\cA\\y{1}","options":8,"string":"b٣","range":[0,2]},"response":{"matches":[]}}
+{"op":"regex_matches","request":{"pattern":"(?i-s:\\x{df}{0,}[b[\\h[a[:alpha:]--ba-Z]A-ſb]‍]b+?|b(?d:\\.){1,2}\\d+?)","string":"‍aabb"},"error":"regex-invalid"}
+{"op":"regex_replace","request":{"pattern":"a+(?=(.))","options":9,"string":"\r\nb\r\nb","range":[6,0],"template":""},"response":{"string":"\r\nb\r\nb","count":0}}
+{"op":"regex_replace","request":{"pattern":"ﬃﬃ+?a+a","options":1,"string":"ﬃa٣aaﬃﬃ","range":[4,2],"template":"$1$"},"response":{"string":"ﬃa٣aaﬃﬃ","count":0}}
+{"op":"regex_escape","request":{"string":"\\B","template":false},"response":{"string":"\\\\B"}}
+{"op":"regex_replace","request":{"pattern":"\\b((?x: \\n\r)*?)+\\D{0,}\r{0,2}?","options":2,"string":"ᄒᄒ\taᄒᄒ\taᄒᄒ\taᄒᄒ\ta","matchingOptions":4,"template":"\\\\"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"\\p{Latin}++","options":65,"string":"b👨","matchingOptions":16},"response":{"matches":[[0,1]]}}
+{"op":"regex_replacement","request":{"pattern":"(\\Qa.b\\E\\x41)\\u0061([ba]{0,})","options":64,"string":"abb_","match":[4,0,4,0,4,0,2,0,2,2,3,1,1,3,3,0,0,1],"offset":0,"template":"$n"},"response":{"string":"$n"}}
+{"op":"regex_matches","request":{"pattern":"a*+(?m)\\w{99999999999}","options":2,"string":"","range":[0,0],"limit":1},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"","options":8,"string":"aabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbbaabbb","matchingOptions":8,"range":[62,4]},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"👨[^&&[1-ſ--[👨k\\P{L}&]]--[b-z👨--[k]]]\\cA","options":65,"string":"a👨ébkacb","range":[7,1],"template":"$n$2"},"error":"regex-invalid"}
+{"op":"regex_matches","request":{"pattern":"[c]??b","options":32,"string":"bcaacaab","range":[3,5]},"response":{"matches":[[7,1]]}}
+{"op":"regex_matches","request":{"pattern":"(?d:(?<=\\p{Co}[b\r]\\R*?)*)\\R?+\\cA","string":"ca_b","range":[6,1]},"error":"regex-invalid"}
+{"op":"regex_count","request":{"pattern":"\\Qa.b\\E(?d)ς","options":2,"string":"ςb.bΣSςb","matchingOptions":8,"range":[6,1]},"response":{"count":0}}
+{"op":"regex_matches","request":{"pattern":"(?i:aa(?i:))","options":33,"string":"1baİb1baİb1baİb1baİb1baİb1baİb1baİb1baİb1baİb1baİb1baİb","matchingOptions":8,"range":[2,39],"limit":1},"response":{"matches":[]}}
+{"op":"regex_replace","request":{"pattern":"\\v{2}🇨b++(?<n>\\G){1}","options":17,"string":"🇨K","range":[0,0],"template":"\\\\́"},"response":{"string":"🇨K","count":0}}
+{"op":"regex_matches","request":{"pattern":"()()()()()()()()()()(?-m)","options":18,"string":"B","matchingOptions":16},"response":{"matches":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]]}}
+{"op":"regex_matches","request":{"pattern":"\\b","options":64,"string":"b😀🇨_:'😀·éאa"},"response":{"matches":[[0,0],[1,0],[3,0],[5,0],[6,0],[7,0],[8,0],[10,0],[11,0],[14,0]]}}
+{"op":"regex_matches","request":{"pattern":"\r\n{0,1}\\p{Co}\\p{So}","string":"aiab","matchingOptions":8,"range":[0,7],"limit":1},"error":"range-outside-string"}
+{"op":"regex_replace","request":{"pattern":"[b[bé^]]","options":8,"string":"ŉaé한","template":"\\$$$$01"},"response":{"string":"ŉ$$$1a$$$e1$$$́1한","count":3}}
+{"op":"regex_matches","request":{"pattern":"🇦\\W(?m)","string":"ᅡá","matchingOptions":8,"range":[3,0]},"response":{"matches":[]}}
+{"op":"regex_info","request":{"pattern":"[a-é]{1,}?[^ -😀](?-i)\\s"},"response":{"groups":0,"names":{}}}
+{"op":"regex_replace","request":{"pattern":"[b]\\p{Script=Greek}??","options":1,"string":"कक","matchingOptions":16,"range":[0,0],"template":""},"response":{"string":"कक","count":0}}
+{"op":"regex_matches","request":{"pattern":"c[\\p{Script=Greek}\\V\n]\\V\n","string":"baa\nbb1","matchingOptions":8},"response":{"matches":[]}}

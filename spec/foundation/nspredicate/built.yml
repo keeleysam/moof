@@ -1,0 +1,430 @@
+# Predicates made from their parts and not from a format, and what they answer. The ones without a release were compared with macOS 27.3 by tools/compare-apple. README.md has the fields.
+cases:
+  # An AND in an AND stays one, where a format's is flattened, and so does a NOT of a NOT
+  - id: and-in-and
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{compound: {compound_predicate_type: 1, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}, {constant: {value: true}}]}}, {constant: {value: true}}]}}
+    object: {dictionary: {a: 1}}
+    result: true
+    canonical: '(a == 1 AND TRUEPREDICATE) AND TRUEPREDICATE'
+    isnt_equal_to: '(a == 1 AND TRUEPREDICATE) AND TRUEPREDICATE'
+  - id: or-in-or
+    view: {compound: {compound_predicate_type: 2, subpredicates: [{constant: {value: false}}, {compound: {compound_predicate_type: 2, subpredicates: [{constant: {value: false}}, {constant: {value: false}}]}}]}}
+    result: false
+    canonical: 'FALSEPREDICATE OR (FALSEPREDICATE OR FALSEPREDICATE)'
+    isnt_equal_to: 'FALSEPREDICATE OR FALSEPREDICATE OR FALSEPREDICATE'
+  - id: not-of-not
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}]}}]}}
+    object: {dictionary: {a: 1}}
+    result: true
+    canonical: 'NOT NOT a == 1'
+    isnt_equal_to: 'NOT NOT a == 1'
+  - id: flat-and
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{constant: {value: true}}, {constant: {value: false}}, {constant: {value: true}}]}}
+    result: false
+    canonical: 'TRUEPREDICATE AND FALSEPREDICATE AND TRUEPREDICATE'
+    equal_to: '(TRUEPREDICATE AND FALSEPREDICATE) AND TRUEPREDICATE'
+
+  # An AND or OR of fewer than two, which no format has
+  - id: and-of-none
+    view: {compound: {compound_predicate_type: 1, subpredicates: []}}
+    result: true
+    canonical: 'TRUEPREDICATE'
+    approximate: true
+    isnt_equal_to: 'TRUEPREDICATE'
+  - id: or-of-none
+    view: {compound: {compound_predicate_type: 2, subpredicates: []}}
+    result: false
+    canonical: 'FALSEPREDICATE'
+    approximate: true
+    isnt_equal_to: 'FALSEPREDICATE'
+  - id: and-of-one
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}]}}
+    object: {dictionary: {a: 1}}
+    result: true
+    canonical: 'a == 1'
+    approximate: true
+    isnt_equal_to: 'a == 1'
+  - id: or-of-one
+    view: {compound: {compound_predicate_type: 2, subpredicates: [{compound: {compound_predicate_type: 0, subpredicates: [{compound: {compound_predicate_type: 1, subpredicates: []}}]}}]}}
+    result: false
+    canonical: 'NOT TRUEPREDICATE'
+    approximate: true
+  - id: and-of-none-in-a-subquery
+    view: {comparison: {left_expression: {function: {function: 'count:', operand: null, arguments: [{subquery: {collection: {key_path: {key_path: l}}, variable: x, predicate: {compound: {compound_predicate_type: 1, subpredicates: []}}}}]}}, right_expression: {constant_value: {constant_value: 2}}}}
+    object: {dictionary: {l: [1, 2]}}
+    result: true
+    canonical: 'count:(SUBQUERY(l, $x, TRUEPREDICATE)) == 2'
+    approximate: true
+  - id: and-of-none-on-15.5
+    view: {compound: {compound_predicate_type: 1, subpredicates: []}}
+    release: '15.5'
+    result: true
+    approximate: true
+    warnings: [release-not-recorded]
+  - id: and-of-one-on-10.4
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{constant: {value: false}}]}}
+    release: '10.4.11'
+    result: false
+    approximate: true
+  - id: and-of-none-on-10.5
+    view: {compound: {compound_predicate_type: 1, subpredicates: []}}
+    release: '10.5.8'
+    result: true
+    approximate: true
+  - id: and-of-none-on-10.4
+    view: {compound: {compound_predicate_type: 1, subpredicates: []}}
+    release: '10.4.11'
+    error: constructor-unavailable
+  - id: and-of-two-on-10.4
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{constant: {value: true}}, {constant: {value: true}}]}}
+    release: '10.4.11'
+    result: true
+
+  # A NOT of several, which no format has. It answers for the first one alone
+  - id: not-of-two
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{constant: {value: true}}, {constant: {value: false}}]}}
+    result: false
+    canonical: 'NOT TRUEPREDICATE'
+    isnt_equal_to: 'NOT TRUEPREDICATE'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-three
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 3}}}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT a == 2'
+    isnt_equal_to: 'NOT a == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-a-not-of-two
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 1}}}}]}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT NOT a == 1'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-compounds
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{compound: {compound_predicate_type: 1, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 1}}}}]}}, {compound: {compound_predicate_type: 2, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 1}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 1}}}}]}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT (a == 1 AND b == 1)'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-in-an-and
+    view: {compound: {compound_predicate_type: 1, subpredicates: [{compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}]}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT a == 2 AND b == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-an-and-of-one-and-another
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{compound: {compound_predicate_type: 1, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}]}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT a == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-in-a-subquery
+    view: {comparison: {left_expression: {function: {function: 'count:', operand: null, arguments: [{subquery: {collection: {key_path: {key_path: l}}, variable: x, predicate: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {variable: {variable: x}}, right_expression: {constant_value: {constant_value: 1}}}}, {comparison: {left_expression: {variable: {variable: x}}, right_expression: {constant_value: {constant_value: 2}}}}]}}}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {l: [1, 2]}}
+    result: true
+    canonical: 'count:(SUBQUERY(l, $x, NOT $x == 1)) == 1'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-without-a-value-for-the-second
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {variable: {variable: x}}}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    variables: {y: 1}
+    result: true
+    canonical: 'NOT a == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-where-the-second-raises
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, predicate_operator_type: 6}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT a == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-without-a-value-for-the-first
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {variable: {variable: x}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}]}}
+    object: {dictionary: {a: 1, b: 2}}
+    variables: {y: 1}
+    error: variable-not-bound
+    canonical: 'NOT a == $x'
+    approximate: true
+    warnings: [not-ignores-predicates]
+  - id: not-of-two-on-10.4
+    view: {compound: {compound_predicate_type: 0, subpredicates: [{comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: 2}}}}, {comparison: {left_expression: {key_path: {key_path: b}}, right_expression: {constant_value: {constant_value: 2}}}}]}}
+    release: '10.4.11'
+    object: {dictionary: {a: 1, b: 2}}
+    result: true
+    canonical: 'NOT a == 2'
+    approximate: true
+    warnings: [not-ignores-predicates]
+
+  # What can't be made
+  - id: not-of-none
+    view: {compound: {compound_predicate_type: 0, subpredicates: []}}
+    error: not-without-predicate
+  - id: compound-type-3
+    view: {compound: {compound_predicate_type: 3, subpredicates: [{constant: {value: true}}]}}
+    error: view-invalid
+    apple: 'false'
+    reason: 'NSPredicate makes it, and it is always false'
+  - id: operator-type-12
+    view: {comparison: {left_expression: {evaluated_object: {}}, right_expression: {constant_value: {constant_value: 1}}, predicate_operator_type: 12}}
+    error: operator-type-unknown
+  - id: modifier-3
+    view: {comparison: {left_expression: {evaluated_object: {}}, right_expression: {constant_value: {constant_value: 1}}, comparison_predicate_modifier: 3}}
+    error: modifier-unknown
+    apple: raises
+    reason: 'NSPredicate makes it and raises when it is evaluated'
+  - id: options-4096
+    view: {comparison: {left_expression: {evaluated_object: {}}, right_expression: {constant_value: {constant_value: a}}, options: 4097}}
+    object: A
+    error: options-not-modelled
+    apple: 'true'
+    reason: 'NSPredicate keeps the bits it has no option for'
+  - id: unknown-function
+    view: {comparison: {left_expression: {function: {function: 'nonsense:', operand: null, arguments: [{constant_value: {constant_value: 1}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    error: view-invalid
+  - id: function-named-cast
+    view: {comparison: {left_expression: {function: {function: CAST, operand: null, arguments: [{key_path: {key_path: a}}, {constant_value: {constant_value: NSString}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    error: view-invalid
+  - id: function-named-function
+    view: {comparison: {left_expression: {function: {function: FUNCTION, operand: null, arguments: [{key_path: {key_path: a}}, {constant_value: {constant_value: description}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    error: view-invalid
+  - id: variable-that-isnt-a-word
+    view: {comparison: {left_expression: {variable: {variable: é b}}, right_expression: {constant_value: {constant_value: 1}}}}
+    variables: {é b: 1}
+    error: view-not-modelled
+    apple: 'true'
+    reason: 'a format can only have a variable that is a word, and so can the canonical format'
+
+  # A BETWEEN has no options
+  - id: options-of-a-between
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: [a, c]}}, predicate_operator_type: 100, options: 5}}
+    keeps: 0
+    object: {dictionary: {a: B}}
+    result: false
+    canonical: 'a BETWEEN %@'
+    arguments: [{value: [a, c]}]
+
+  # A key path is only its keys, whatever they look like
+  - id: key-with-a-space
+    view: {comparison: {left_expression: {key_path: {key_path: b c}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {b c: 1}}
+    result: true
+    canonical: '%K == 1'
+    arguments: [{keypath: b c}]
+  - id: key-self
+    view: {comparison: {left_expression: {key_path: {key_path: self}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {self: 1}}
+    result: true
+    canonical: '#self == 1'
+    isnt_equal_to: 'SELF == 1'
+  - id: key-self-before-another
+    view: {comparison: {left_expression: {key_path: {key_path: self.a}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {self: {dictionary: {a: 1}}, a: 2}}
+    result: true
+    canonical: '#self.a == 1'
+    isnt_equal_to: 'SELF.a == 1'
+  - id: key-self-after-another
+    view: {comparison: {left_expression: {key_path: {key_path: a.SELF}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {SELF: 1, self: 2}}}}
+    result: true
+    canonical: 'a.#SELF == 1'
+    isnt_equal_to: 'a.SELF == 1'
+  - id: union-in-minus
+    view: {comparison: {left_expression: {minus_set: {left_expression: {key_path: {key_path: s}}, right_expression: {union_set: {left_expression: {key_path: {key_path: r}}, right_expression: {key_path: {key_path: l}}}}}}, right_expression: {key_path: {key_path: nope}}}}
+    object: {dictionary: {s: {set: [1, 2]}, r: {set: [2, 3]}, l: [1, 1], n: 1}}
+    result: false
+    canonical: 's MINUS (r UNION l) == nope'
+    isnt_equal_to: 's MINUS r UNION l == nope'
+  - id: minus-in-union
+    view: {comparison: {left_expression: {union_set: {left_expression: {minus_set: {left_expression: {key_path: {key_path: s}}, right_expression: {key_path: {key_path: r}}}}, right_expression: {key_path: {key_path: l}}}}, right_expression: {intersect_set: {left_expression: {key_path: {key_path: s}}, right_expression: {key_path: {key_path: l}}}}}}
+    object: {dictionary: {s: {set: [1, 2]}, r: {set: [2, 3]}, l: [1, 1], n: 1}}
+    result: true
+    canonical: 's MINUS r UNION l == s INTERSECT l'
+    equal_to: '(s MINUS r) UNION l == s INTERSECT l'
+  - id: union-on-10.4
+    release: '10.4.11'
+    view: {comparison: {left_expression: {union_set: {left_expression: {key_path: {key_path: s}}, right_expression: {key_path: {key_path: r}}}}, right_expression: {key_path: {key_path: s}}}}
+    error: constructor-unavailable
+  - id: key-with-a-number-sign
+    view: {comparison: {left_expression: {key_path: {key_path: '#a.#self'}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {'#a': {dictionary: {'#self': 1, self: 2}}, a: 2}}
+    result: true
+    canonical: '%K.%K == 1'
+    arguments: [{keypath: '#a'}, {keypath: '#self'}]
+  - id: key-with-a-subscript
+    view: {comparison: {left_expression: {key_path: {key_path: 'l[0]'}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {l: [2], 'l[0]': 1}}
+    result: true
+    canonical: '%K == 1'
+    arguments: [{keypath: 'l[0]'}]
+    isnt_equal_to: 'l[0] == 1'
+  - id: key-that-is-empty
+    view: {comparison: {left_expression: {key_path: {key_path: ''}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {'': 1}}
+    result: true
+    canonical: '%K == 1'
+    arguments: [{keypath: ''}]
+  - id: key-with-a-dot-at-the-end
+    view: {comparison: {left_expression: {key_path: {key_path: 'a.'}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {'': 1}}}}
+    result: true
+    canonical: 'a.%K == 1'
+    arguments: [{keypath: ''}]
+  - id: key-that-is-a-reserved-word
+    view: {comparison: {left_expression: {key_path: {key_path: and.like.nil}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {and: {dictionary: {like: {dictionary: {nil: 1}}}}}}
+    result: true
+    canonical: '%K.#like.#nil == 1'
+    arguments: [{keypath: and}]
+  - id: key-count
+    view: {comparison: {left_expression: {key_path: {key_path: 'l.@count'}}, right_expression: {constant_value: {constant_value: 2}}}}
+    object: {dictionary: {l: [1, 2]}}
+    result: true
+    canonical: 'l.@count == 2'
+    equal_to: 'l.@count == 2'
+  - id: key-with-a-dollar-sign
+    view: {comparison: {left_expression: {key_path: {key_path: $a}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {$a: 1}}
+    result: true
+    canonical: '%K == 1'
+    arguments: [{keypath: $a}]
+  - id: missing-key
+    view: {comparison: {left_expression: {key_path: {key_path: a.b}}, right_expression: {constant_value: {constant_value: null}}}}
+    object: {dictionary: {c: 1}}
+    result: true
+  - id: variable-without-a-value
+    view: {comparison: {left_expression: {variable: {variable: a}}, right_expression: {constant_value: {constant_value: null}}}}
+    error: variable-not-bound
+
+  # expressionForFunction:selectorName:arguments: reads a key path from any expression
+  - id: key-path-of-a-variable
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {variable: {variable: v}}, arguments: [{constant_value: {constant_value: a}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    variables: {v: {dictionary: {a: 1}}}
+    result: true
+    canonical: 'FUNCTION($v, "valueForKeyPath:", "a") == 1'
+    equal_to: '$v.''a'' == 1'
+    isnt_equal_to: '$v.a == 1'
+  - id: key-path-of-an-aggregate
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {aggregate: {collection: [{constant_value: {constant_value: 1}}, {key_path: {key_path: a}}]}}, arguments: [{constant_value: {constant_value: '@count'}}]}}, right_expression: {constant_value: {constant_value: 2}}}}
+    result: true
+
+  # objectFrom:withIndex: takes from all of its first argument, where the subscript in a.b[0] is of b
+  - id: item-of-a-key-path
+    view: {comparison: {left_expression: {function: {function: 'objectFrom:withIndex:', arguments: [{key_path: {key_path: a.b}}, {constant_value: {constant_value: 0}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {b: [1]}}}}
+    result: true
+    canonical: '(a.b)[0] == 1'
+    equal_to: '(a.b)[0] == 1'
+    isnt_equal_to: 'a.b[0] == 1'
+  - id: key-path-of-an-item
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {key_path: {key_path: a}}, arguments: [{function: {function: 'objectFrom:withIndex:', arguments: [{key_path: {key_path: b}}, {constant_value: {constant_value: 0}}]}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {k: 1}}, b: [k]}}
+    result: true
+    canonical: 'FUNCTION(a, "valueForKeyPath:", b[0]) == 1'
+    equal_to: 'a.b[0] == 1'
+    isnt_equal_to: '(a.b)[0] == 1'
+  - id: key-path-that-is-read-from-a-key
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {key_path: {key_path: a}}, arguments: [{key_path: {key_path: k}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {b: 1, k: 2}}, k: b}}
+    result: true
+    canonical: 'FUNCTION(a, "valueForKeyPath:", k) == 1'
+    isnt_equal_to: 'a.k == 1'
+  - id: method-of-a-function
+    view: {comparison: {left_expression: {function: {function: uppercaseString, operand: {function: {function: 'canonical:', operand: null, arguments: [{key_path: {key_path: a}}]}}, arguments: []}}, right_expression: {constant_value: {constant_value: E}}}}
+    object: {dictionary: {a: é}}
+    result: true
+    canonical: 'FUNCTION(canonical:(a), "uppercaseString") == "E"'
+    equal_to: "FUNCTION(canonical:(a), 'uppercaseString') == 'E'"
+  - id: key-path-from-a-function
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {key_path: {key_path: a}}, arguments: [{function: {function: 'lowercase:', arguments: [{constant_value: {constant_value: B}}]}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    object: {dictionary: {a: {dictionary: {b: 1}}}}
+    result: true
+    canonical: 'FUNCTION(a, "valueForKeyPath:", lowercase:("B")) == 1'
+    equal_to: 'a.lowercase:("B") == 1'
+    isnt_equal_to: 'a.b == 1'
+
+  # Constants and functions aren't worked out early
+  - id: minus-a-boolean
+    view: {comparison: {left_expression: {function: {function: 'from:subtract:', operand: null, arguments: [{constant_value: {constant_value: 0}}, {constant_value: {constant_value: true}}]}}, right_expression: {constant_value: {constant_value: -1}}}}
+    error: arithmetic-boolean
+    canonical: '0 - TRUE == -1'
+  - id: cast-of-a-constant
+    view: {comparison: {left_expression: {function: {function: 'castObject:toType:', operand: null, arguments: [{constant_value: {constant_value: '5'}}, {constant_value: {constant_value: NSNumber}}]}}, right_expression: {constant_value: {constant_value: 5}}}}
+    result: true
+    canonical: 'castObject:toType:("5", "NSNumber") == 5'
+    isnt_equal_to: 'CAST("5", "NSNumber") == 5'
+  - id: constant-of-another-type
+    view: {comparison: {left_expression: {constant_value: {constant_value: true}}, right_expression: {constant_value: {constant_value: {real: '1'}}}}}
+    result: true
+    equal_to: '1 == YES'
+
+  # Constructors that older releases don't have
+  - id: contains-on-10.4
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, predicate_operator_type: 99}}
+    release: '10.4.11'
+    error: constructor-unavailable
+  - id: contains-on-10.5
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, predicate_operator_type: 99}}
+    release: '10.5.8'
+    object: {dictionary: {a: abc}}
+    result: true
+  - id: between-on-10.4
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: [1, 2]}}, predicate_operator_type: 100}}
+    release: '10.4.11'
+    error: constructor-unavailable
+
+  # Options that NSComparisonPredicate drops on older releases, without an error
+  - id: normalized-on-10.5
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, options: 4}}
+    release: '10.5.8'
+    keeps: 0
+    object: {dictionary: {a: b}}
+    result: true
+    canonical: 'a == "b"'
+  - id: ignoring-case-on-10.5
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, options: 1}}
+    release: '10.5.8'
+    keeps: 0
+    object: {dictionary: {a: B}}
+    result: false
+    canonical: 'a == "b"'
+  - id: search-ignoring-case-on-10.4
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, predicate_operator_type: 8, options: 13}}
+    release: '10.4.11'
+    keeps: 1
+    object: {dictionary: {a: Bc}}
+    result: true
+    canonical: 'a BEGINSWITH[c] "b"'
+  - id: contains-normalized-on-10.6
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, predicate_operator_type: 99, options: 15}}
+    release: '10.6.8'
+    keeps: 3
+    object: {dictionary: {a: aBc}}
+    result: true
+    canonical: 'a CONTAINS[cd] "b"'
+  - id: normalized-on-10.6
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {constant_value: {constant_value: b}}, options: 4}}
+    release: '10.6.8'
+    object: {dictionary: {a: b}}
+    result: true
+  - id: function-with-an-operand-on-10.4
+    view: {comparison: {left_expression: {function: {function: uppercaseString, operand: {key_path: {key_path: a}}, arguments: []}}, right_expression: {constant_value: {constant_value: B}}}}
+    release: '10.4.11'
+    error: constructor-unavailable
+  - id: key-path-of-a-variable-on-10.4
+    view: {comparison: {left_expression: {function: {function: 'valueForKeyPath:', operand: {variable: {variable: v}}, arguments: [{constant_value: {constant_value: a}}]}}, right_expression: {constant_value: {constant_value: 1}}}}
+    release: '10.4.11'
+    variables: {v: {dictionary: {a: 1}}}
+    error: constructor-unavailable
+  - id: aggregate-on-10.4
+    view: {comparison: {left_expression: {key_path: {key_path: a}}, right_expression: {aggregate: {collection: [{constant_value: {constant_value: 1}}, {constant_value: {constant_value: 2}}]}}, predicate_operator_type: 10}}
+    release: '10.4.11'
+    object: {dictionary: {a: 2}}
+    result: true

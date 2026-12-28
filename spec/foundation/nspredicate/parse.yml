@@ -1,0 +1,186 @@
+# Predicates that must parse, and predicates that must not with the code of their syntax error (../messages.yml) and its position: a 0-based offset in Unicode code points. A failing case may be marked as one NSPredicate parses anyway: a known difference, with its reason. See README.md in this directory.
+parses:
+  - 'TRUEPREDICATE'
+  - 'falsepredicate'
+  - '1-1 == 0'
+  - '2 ** 3 ** 2 == 64'
+  - '.5 < 1'
+  - '-.5 < 0'
+  - '1.5E-3 < 1'
+  - '1e999 > 1'
+  - '{1, ''two'', NULL, nil, YES, no, TRUE, FALSE} CONTAINS 1'
+  - '{} == {}'
+  - '@invalid == ''AppleTV'''
+  - 'device.model.family == "Mac"'
+  - 'door-is-closed == true'
+  - '(1 + 2) == 3'
+  # Unusual forms that NSPredicate parses too.
+  - '0x1F == 31 AND 0o17 == 0 AND 0b101 == 0'
+  - '1.e2 == 1 AND 1.@count == 1'
+  - 'NOT .5 == 1 AND ALL.5 == 1'
+  - '$ x == 1'
+  - '1 ==[x] 1 AND 1 ==[ c ] 1'
+  - '''a\rb\x41\u00e9\101'' == 1'
+  - "1 ==\v1"
+  - 'sum({1, 2}) == 3'
+  - '1 ==[cd] .5 AND @ count == 1'
+  - '$#SELF == 1 AND @#like == 1 AND #trunc:(-1.5) == -1'
+  - 'ANYKEY == 1 AND ANY anykey CONTAINS[c] 1 OR NOT ((AnyKey IN {1}))'
+  - '1 | 2 == 3 AND 1+2&3 == 3'
+  - 'a^b<<1>>~~c&-d <1'
+  - '$x:=1+2 == 3 AND {-$y := 1, $#and := $x := 2 & 1} == l[$x := 0]'
+  - '~a[0] == ~ (a & b).k OR l[a|1] IN {a & 1}'
+  # A function with too few arguments can parse.
+  - 'count:() == 0 AND sqrt:() == 1 AND multiply:by:() == 1 AND distanceToLocation:fromLocation:(1) == 1'
+  # An expression after a dot, which is read as a key path, and the call that a subscript is.
+  - '1.(2) == 1'
+  - '{1, 2}.{1, 2} == 1'
+  - '2..0 == 1 OR 0.-7 == 1 OR 1. x == 1'
+  - 'objectFrom:withIndex:({1, 2}, 0) == 1'
+  - 'a.$k == 1 AND a.(1 + 1) == 1 AND a.-b == 1 AND a.~b[0].c == 1'
+  - 'a..5 == 1 AND a. 5 == 1 AND 1.5. 5 == 1 AND 0x1.(b) == 1'
+  - 'a.now() == 1 AND a.CAST(b, ''NSString'') == 1 AND a.FUNCTION(b, ''self'') == 1 AND a.TERNARY(b == 1, ''c'', ''d'') == 1'
+  - 'a.SUBQUERY(b, $x, $x == 1)[0] == 1 AND a.noindex(b) == 1 AND a.objectFrom:withIndex:(b, 0) == 1'
+fails:
+  - {predicate: '1. == 1', code: number-trailing-dot, pos: 0}
+  - {predicate: '$ == 1', code: variable-without-name, pos: 0}
+  - {predicate: '@ == 1', code: at-without-name, pos: 0}
+  - {predicate: '%K == ''x''', code: format-specifier, pos: 0}
+  - {predicate: '# == 1', code: unexpected-character, pos: 0}
+  - {predicate: '1٣ == 1', code: expected-comparison-operator, pos: 1}
+  - {predicate: '(1 + 2) ==', code: expected-value, pos: 10}
+  - {predicate: '((1 + 2) == 3', code: unclosed-parenthesis, pos: 13}
+  - {predicate: 'CAST == 1', code: needs-arguments, pos: 0}
+  - {predicate: 'AND == 1', code: keyword-not-value, pos: 0}
+  # NSPredicate has no use for apply, and tokenmatches is an operator, but both are reserved words.
+  - {predicate: 'apply == 1', code: keyword-not-value, pos: 0}
+  - {predicate: '1 == TokenMatches', code: keyword-not-value, pos: 5}
+  - {predicate: 'a.APPLY == 1', code: expected-key, pos: 2}
+  - {predicate: 'a[tokenmatches] == 1', code: keyword-not-value, pos: 2}
+  - {predicate: '$apply == 1', code: reserved-word, pos: 0}
+  - {predicate: 'a.@tokenmatches == 1', code: reserved-word, pos: 2}
+  - {predicate: 'a ==[apply] 1', code: expected-value, pos: 4}
+  - {predicate: '== 1', code: expected-value, pos: 0}
+  - {predicate: '{1, 2 == 1', code: unclosed-list, pos: 6}
+  - {predicate: 'now(1 == 1', code: unclosed-call, pos: 6}
+  - {predicate: 'foo:(1) == 1', code: unknown-function, pos: 0}
+  - {predicate: 'SUBQUERY == 1', code: subquery-expected-parenthesis, pos: 9}
+  # Unusual forms that NSPredicate refuses too.
+  - {predicate: "'a\nb' == 1", code: string-line-break, pos: 2}
+  - {predicate: "'\\0' == 1", code: string-octal-escape, pos: 1}
+  - {predicate: "'\\01' == 1", code: string-octal-escape, pos: 1}
+  - {predicate: "1 ==\u00a01", code: non-ascii-character, pos: 4}
+  - {predicate: '1 <- 1', code: expected-comparison-operator, pos: 2}
+  - {predicate: '1<-1', code: expected-comparison-operator, pos: 1}
+  # NSPredicate parses these, and this library doesn't.
+  # The bitwise operators bind looser than + and -, and NSPredicate has no predicate of two values.
+  - {predicate: 'a & b', code: expected-comparison-operator, pos: 5}
+  - {predicate: 'a & & b == 2', code: expected-value, pos: 4}
+  - {predicate: 'a < < 1 == 12', code: expected-value, pos: 4}
+  - {predicate: 'a <<< 1 == 2', code: expected-value, pos: 4}
+  - {predicate: 'a & TRUEPREDICATE', code: keyword-not-value, pos: 4}
+  - {predicate: 'a & (b == 2)', code: unclosed-parenthesis, pos: 7}
+  - {predicate: '$SELF == 1', code: reserved-word, pos: 0}
+  - {predicate: '1 == $ first', code: reserved-word, pos: 5}
+  - {predicate: '@yes == 1', code: reserved-word, pos: 0}
+  - {predicate: '1 > @180', code: at-without-name, pos: 4}
+  - {predicate: '''\1012'' == 1', code: string-octal-escape, pos: 1}
+  - {predicate: 'random:(5) < 6', code: unknown-function, pos: 0}
+  - {predicate: '1 == TRUEPREDICATE', code: keyword-not-value, pos: 5}
+  - {predicate: '1 ==[LAST] 1', code: expected-value, pos: 4}
+  - {predicate: 'CAST() == 1', code: cast-arguments, pos: 0}
+  - {predicate: 'CAST(1) == 1', code: cast-arguments, pos: 0}
+  - {predicate: 'CAST(''inf'', ''NSNumber'') > 1', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(''1e400'', ''NSNumber'') > 1', code: cast-constant, pos: 0}
+  # an NSDecimalNumber has a power of ten from -128 to 127
+  - {predicate: 'CAST(1e128, ''NSDecimalNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(1.5e-128, ''NSDecimalNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(''50.9e804'', ''NSDecimalNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(''0e999'', ''NSDecimalNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(''inf'', ''NSDecimalNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(''0e128'', ''NSNumber'') == 0', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(1, ''NSArray'') == 1', code: cast-constant, pos: 0}
+  - {predicate: 'CAST(1, ''NSFoo'') == 1', code: cast-constant, pos: 0}
+  - predicate: '1 foo:(''a'')'
+    code: expected-comparison-operator
+    pos: 2
+    nspredicate: parses
+    reason: 'a value followed by name:(argument) is a predicate in NSPredicate that calls that method with the argument; this library doesn''t model it'
+  # More forms of the constructs above, and where NSPredicate stops.
+  - predicate: 'u ase:1'
+    code: expected-comparison-operator
+    pos: 2
+    nspredicate: parses
+    reason: 'a value followed by name: and any expression is a predicate in NSPredicate that calls that method with it; this library doesn''t model it'
+  - {predicate: '1 foo:bar:(''a'')', code: expected-comparison-operator, pos: 2}
+  - {predicate: '(1)~1 == 1', code: expected-comparison-operator, pos: 3}
+  - {predicate: '1 CONTAINS:2', code: expected-comparison-operator, pos: 2}
+  - {predicate: '1 foo:()', code: expected-comparison-operator, pos: 2}
+  - {predicate: '1 foo:[d]''a''', code: expected-comparison-operator, pos: 2}
+  # Only a variable can be assigned, and only a value.
+  - {predicate: 'x := 1 == 1', code: expected-comparison-operator, pos: 2}
+  - {predicate: '$x.k := 1 == 1', code: expected-comparison-operator, pos: 5}
+  - {predicate: '($x) := 1 == 1', code: expected-comparison-operator, pos: 5}
+  - {predicate: '$x[0] := 1 == 1', code: expected-comparison-operator, pos: 6}
+  - {predicate: '$x : = 1 == 1', code: unexpected-character, pos: 3}
+  - {predicate: '$x := 1', code: expected-comparison-operator, pos: 7}
+  - {predicate: '$x := TRUEPREDICATE', code: keyword-not-value, pos: 6}
+  - {predicate: '1 foo:(''a'', ''b'')', code: expected-comparison-operator, pos: 2}
+  - predicate: '1 sum:({1})'
+    code: expected-comparison-operator
+    pos: 2
+    nspredicate: parses
+    reason: 'a value followed by name: and one expression is a predicate in NSPredicate that calls that method with it, even when the name is a function''s; this library doesn''t model it'
+  - {predicate: '1 1e3c:1', code: expected-comparison-operator, pos: 2}
+  - {predicate: 'S#contains 1', code: expected-comparison-operator, pos: 1}
+  # ANYKEY is for Spotlight queries: NSPredicate parses it on the left and raises when it is evaluated in memory
+  - {predicate: '1 == ANYKEY', code: keyword-not-value, pos: 5}
+  - {predicate: '(ANYKEY) == 1', code: keyword-not-value, pos: 1}
+  - {predicate: 'ANYKEY + 1 == 2', code: keyword-not-value, pos: 0}
+  - {predicate: 'ANYKEY BETWEEN {1, 2}', code: keyword-not-value, pos: 0}
+  - {predicate: 'ANYKEY ==[c] 1', code: keyword-not-value, pos: 0}
+  - {predicate: '{ANYKEY} == 1', code: keyword-not-value, pos: 1}
+  - {predicate: 'ANYKEY', code: keyword-not-value, pos: 0}
+  - {predicate: 'ANYKEY AND a == 1', code: keyword-not-value, pos: 0}
+  - {predicate: 'ANYKEY() == 1', code: unknown-function, pos: 0}
+  - {predicate: '1 ==[c:] 1', code: expected-value, pos: 4}
+  - {predicate: 'ln : : (1) == 0', code: unknown-function, pos: 0}
+  - {predicate: 'now :() == 0', code: unknown-function, pos: 0}
+  - {predicate: 'ln : 1 == 0', code: unexpected-character, pos: 3}
+  - {predicate: 'a : (1) == 0', code: unknown-function, pos: 0}
+  - {predicate: 'a UTI-EQUALS[c] b', code: operator-takes-no-options, pos: 12}
+  - {predicate: 'a UTI-EQUALS[] b', code: expected-value, pos: 12}
+  - {predicate: 'uti-equals == 1', code: expected-value, pos: 0}
+  - {predicate: 'a.uti-equals == 1', code: expected-key, pos: 2}
+  - {predicate: 'a UTI-CONFORMS-TO b', code: expected-comparison-operator, pos: 2}
+  - {predicate: '{}[F:RST] == 1', code: needs-arguments, pos: 3}
+  - {predicate: '#trunc:ating == 1', code: needs-arguments, pos: 0}
+  - {predicate: 'FUNCTION() == 1', code: function-call-arguments, pos: 0}
+  - {predicate: "'a\0b' == 1", code: unclosed-string, pos: 0}
+  - {predicate: "0=\0", code: expected-value, pos: 2}
+  - {predicate: '1 < FUNCTION(now(), 4)', code: function-call-arguments, pos: 4}
+  - {predicate: '1 BETWEEN[c] {0, 2}', code: expected-value, pos: 9}
+  # A backtick is a syntax error.
+  - {predicate: '`x` == 1', code: unexpected-character, pos: 0}
+  # Forms that only the recordings made by tools/legacy-recorder ask (TERNARY, ANYKEY, collection subscripts, functions and more, recorded on every release from Mac OS X 10.4.11), the ones this library can't parse; spec/foundation/nspredicate/eval.yml has the rest, and spec/foundation/nspredicate/apple-version-differences.yml has where releases differ. This library doesn't have objectFrom:withIndex: by its name.
+  - {predicate: 'TERNARY(1, 2, 3) == 1', code: expected-comparison-operator, pos: 9}
+  - {predicate: 'TERNARY(a == 1, 2) == 1', code: ternary-form, pos: 0}
+  - {predicate: 'TERNARY(a == 1, 2, 3, 4) == 1', code: ternary-form, pos: 0}
+  - {predicate: 'TERNARY(a == 1) == 1', code: ternary-form, pos: 0}
+  - {predicate: 'TERNARY() == 1', code: expected-value, pos: 8}
+  - {predicate: 'TERNARY == 1', code: keyword-not-value, pos: 0}
+  - {predicate: 'union == 1', code: keyword-not-value, pos: 0}
+  - {predicate: 'a == Minus', code: keyword-not-value, pos: 5}
+  # What a dot doesn't take after it.
+  - {predicate: 'a.5 == 1', code: expected-key, pos: 2}
+  - {predicate: 'a .5 == 1', code: expected-key, pos: 3}
+  - {predicate: 'a.0x10 == 1', code: expected-key, pos: 2}
+  - {predicate: '1.5.5 == 1', code: number-trailing-dot, pos: 0}
+  - {predicate: '5..5.5 == 1', code: number-trailing-dot, pos: 2}
+  - {predicate: '1..x == 1', code: number-trailing-dot, pos: 0}
+  - {predicate: 'a.+1 == 1', code: expected-key, pos: 2}
+  - {predicate: 'a.ANYKEY == 1', code: expected-key, pos: 2}
+  - {predicate: 'a.like(1) == 1', code: expected-key, pos: 2}
+  - {predicate: 'a.foo(1) == 1', code: unknown-function, pos: 2}
+  - {predicate: 'a.CAST == 1', code: expected-key, pos: 2}
+  - {predicate: 'a.[0] == 1', code: expected-key, pos: 2}

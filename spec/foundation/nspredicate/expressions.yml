@@ -1,0 +1,132 @@
+# Expressions on their own, as expressionWithFormat: makes them, and their values. The ones without a release were compared with macOS 27.3 by tools/compare-apple. README.md has the fields.
+cases:
+  - {id: key, format: a, object: {dictionary: {a: 1}}, value: 1}
+  - {id: grouped, format: (1), value: 1}
+  - {id: nothing-after-the-text-is-needed, format: ' a ', object: {dictionary: {a: 1}}, value: 1}
+  - {id: missing-key, format: missing, object: {dictionary: {a: 1}}, value: null}
+  - {id: missing-key-of-a-missing-key, format: missing.x, object: {dictionary: {a: 1}}, value: null}
+  - {id: object, format: SELF, object: [1, 'a'], value: [1, 'a']}
+  - {id: nil, format: nil, value: null}
+  - {id: boolean, format: 'YES', value: true}
+  - {id: hexadecimal, format: '0x10', value: 16}
+  - {id: exponent, format: '1e3', value: {real: '1000'}}
+  - {id: whole-division, format: 10 / 4, value: 2}
+  - {id: real-division, format: 10 / 4.0, value: {real: '2.5'}}
+  - {id: minus, format: 5 -- a, object: {dictionary: {a: 1}}, value: 6}
+  - {id: function, format: "uppercase:('a')", value: A}
+  - {id: date, format: "CAST(1, 'NSDate')", value: {date: '2001-01-01T00:00:01Z'}}
+  - {id: date-in-9999, format: "CAST(252423993599, 'NSDate')", value: {date: '9999-12-31T23:59:59Z'}}
+  - {id: date-in-10000, format: "CAST(252423993600, 'NSDate')", error: date-out-of-range, apple: 10000-01-01, reason: only the years 0000 to 9999 have a text.}
+  - {id: date-before-0000, format: d - 100000000000, object: {dictionary: {d: {date: '2020-01-01T00:00:00Z'}}}, error: date-out-of-range, apple: -1149-02-15, reason: only the years 0000 to 9999 have a text.}
+  - {id: date-out-of-range-in-a-list, format: "{1, d + 1e15}", object: {dictionary: {d: {date: '2020-01-01T00:00:00Z'}}}, error: date-out-of-range, apple: a list with a date, reason: only the years 0000 to 9999 have a text.}
+  - {id: date-out-of-range-on-the-way, format: "(d + 1e15) - 1e15", object: {dictionary: {d: {date: '2020-01-01T00:00:00Z'}}}, value: {date: '2020-01-01T00:00:00Z'}}
+  - {id: now, format: now(), value: {date: '2026-12-20T00:00:00Z'}, apple: another time, reason: tools/compare-apple can't set the clock of this Mac.}
+  - {id: since-now, format: d.timeIntervalSinceNow, object: {dictionary: {d: {date: '2026-12-19T23:59:59.5Z'}}}, value: {real: '-0.5'}, apple: another time, reason: tools/compare-apple can't set the clock of this Mac.}
+  - {id: value-after-a-dot, format: a.(1 + 1), object: {dictionary: {}}, value: null}
+  - {id: path-components, format: p.pathComponents, object: {dictionary: {p: /a//b/}}, value: [/, a, b, /]}
+  - {id: subscript-by-its-name, format: "objectFrom:withIndex:(a.b, 1)", object: {dictionary: {a: {dictionary: {b: [1, 2]}}}}, value: 2}
+  - {id: arguments, format: '%K + %@', arguments: [{keypath: a.b}, {value: 2}], object: {dictionary: {a: {dictionary: {b: 1}}}}, value: 3}
+
+  # Lists, and what is read from them
+  - {id: aggregate-of-key-paths, format: '{a, b.c, nil}', object: {dictionary: {a: 1, b: {dictionary: {c: x}}}}, value: [1, x, null]}
+  - {id: count, format: l.@count, object: {dictionary: {l: [1, 2, 3]}}, value: 3}
+  - {id: first, format: 'l[FIRST]', object: {dictionary: {l: [1, 2, 3]}}, value: 1}
+  - {id: past-the-end, format: 'l[9]', object: {dictionary: {l: [1, 2, 3]}}, error: index-out-of-range}
+  - {id: subquery, format: 'SUBQUERY(people, $x, $x.age > 5)', object: {dictionary: {people: [{dictionary: {age: 3}}, {dictionary: {age: 30}}]}}, value: [{dictionary: {age: 30}}]}
+  - {id: key-of-a-subquery, format: 'SUBQUERY(people, $x, $x.age > 5).age', object: {dictionary: {people: [{dictionary: {age: 3}}, {dictionary: {age: 30}}]}}, value: [30]}
+
+  # Variables, which the context has
+  - {id: variable, format: $v, variables: {v: 5}, value: 5}
+  - {id: variable-in-a-list, format: '{1, $v}', variables: {v: 5}, value: [1, 5]}
+  - {id: variable-without-a-value, format: $w, variables: {v: 5}, error: variable-not-bound}
+  - {id: arithmetic-on-a-boolean, format: 1 + YES, error: arithmetic-boolean}
+
+  # What isn't an expression. The places are those of the text, and what comes after it is its end.
+  - {id: empty, format: '', error: expected-value, position: 0}
+  - {id: blank, format: ' ', error: expected-value, position: 1}
+  - {id: comparison, format: a == 1, error: not-an-expression}
+  - {id: comparison-and-more, format: a == 1 AND b, error: not-an-expression}
+  - {id: comparison-in-a-list, format: a IN b, error: not-an-expression}
+  - {id: not, format: NOT a, error: not-an-expression}
+  - {id: none, format: NONE a, error: not-an-expression}
+  - {id: true-predicate, format: TRUEPREDICATE, error: not-an-expression}
+  - {id: two-comparisons, format: a == 1 == 1, error: expected-end, position: 7}
+  - {id: half-an-operator, format: a +, error: expected-value, position: 3}
+  - {id: half-a-comparison, format: a ==, error: expected-value, position: 4}
+  - {id: half-a-group, format: (a, error: unclosed-parenthesis, position: 2}
+  - {id: half-a-comparison-in-a-group, format: (a == 1, error: unclosed-parenthesis, position: 7}
+  - {id: half-a-subquery, format: 'SUBQUERY(a, $x, $x', error: unclosed-subquery, position: 18}
+  - {id: half-a-string, format: "'a", error: unclosed-string, position: 0}
+  - {id: half-a-specifier, format: 7 %, error: format-specifier-unsupported, position: 2}
+  - {id: closed-twice, format: a), error: expected-comparison-operator, position: 1}
+  - {id: two-groups, format: (a) == (1, error: unclosed-parenthesis, position: 9}
+  # ANY goes away with the comparison, and NSPredicate reads nothing after a character that isn't ASCII
+  - {id: any, format: ANY l, object: {dictionary: {l: [1, 2]}}, value: [1, 2]}
+  - {id: comparison-before-a-letter, format: a == 2 é, object: {dictionary: {a: 1}}, value: 1}
+  - {id: letter, format: a é, error: expected-comparison-operator, position: 2}
+
+  # expressionWithFormat: came with 10.6
+  - {id: on-10.4, format: a.b, release: '10.4.11', object: {dictionary: {a: {dictionary: {b: 1}}}}, value: 1, warnings: [extension-on-release]}
+  - {id: on-10.5, format: 1 + 1, release: '10.5', value: 2, warnings: [extension-on-release]}
+
+  # nsnull: the value is NSNull, and not nil
+  - {id: nsnull-of-a-key, format: 'nul', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: key-of-nsnull, format: 'nul.a', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: nsnull-in-a-list, format: 'l[0]', object: {"dictionary": {"l": [null]}}, value: null, nsnull: true}
+  - {id: nil-in-a-list, format: '{nil}[0]', value: null, nsnull: true}
+  - {id: nsnull-through-noindex, format: 'noindex:(nul)', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: nsnull-through-cast, format: 'CAST(nul, nil)', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: count-of-nsnull, format: 'nul.@count', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: median-of-nsnull, format: 'median:({nul})', object: {"dictionary": {"nul": null}}, value: null, nsnull: true}
+  - {id: nil-of-a-missing-item, format: 'd[''b'']', object: {"dictionary": {"d": {"dictionary": {"a": 1}}}}, value: null}
+  - {id: nil-through-noindex, format: 'noindex:(missing)', value: null}
+  - {id: nil-of-a-variable, format: '$v', variables: {"v": null}, value: null}
+  - {id: largest-of-no-values, format: '@max.a', object: [], value: null}
+  - {id: largest-of-nsnull-and-a-missing-key, format: '@max.a', object: [{"dictionary": {"a": null}}, {"dictionary": {}}], value: null, nsnull: true}
+  - {id: smallest-of-a-missing-key-and-nsnull, format: '@min.a', object: [{"dictionary": {}}, {"dictionary": {"a": null}}], value: null, nsnull: true}
+  - {id: largest-in-a-list-of-nsnull, format: 'l.@max.a', object: {"dictionary": {"l": [null]}}, value: null, nsnull: true}
+  - {id: object-only-the-caller-can-read, format: 'x', object: {"dictionary": {"x": {"opaque": {"name": "Thing", "id": 1}}}}, value: {"opaque": {"name": "Thing", "id": 1}}}
+  - {id: the-equal-one-that-was-given, format: 'l[1]', object: {"dictionary": {"l": [{"opaque": {"name": "Thing", "id": 1}}, {"opaque": {"name": "Thing", "id": 1, "instance": 2}}]}}, value: {"opaque": {"name": "Thing", "id": 1, "instance": 2}}}
+  - {id: those-that-arent-equal, format: 'SUBQUERY(l, $q, $q != $v)', object: {"dictionary": {"l": [{"opaque": {"name": "Thing", "id": 1}}, {"opaque": {"name": "Thing", "id": 3}}, {"opaque": {"name": "Thing", "id": 1, "instance": 2}}]}}, variables: {"v": {"opaque": {"name": "Thing", "id": 1}}}, value: [{"opaque": {"name": "Thing", "id": 3}}]}
+  - {id: in-a-list-and-a-dictionary, format: '{$v, d, 1}', object: {"dictionary": {"d": {"dictionary": {"k": {"opaque": {"name": "Thing", "id": 1, "instance": 2}}}}}}, variables: {"v": {"opaque": {"name": "Thing", "id": 1}}}, value: [{"opaque": {"name": "Thing", "id": 1}}, {"dictionary": {"k": {"opaque": {"name": "Thing", "id": 1, "instance": 2}}}}, 1]}
+  - {id: without-what-the-caller-said-of-it, format: 'u', object: {"dictionary": {"u": {"opaque": {"name": "URL", "id": 4, "keys": {"dictionary": {"absoluteString": "https://a.b/c", "port": null}}}}}}, value: {"opaque": {"name": "URL", "id": 4}}}
+  - {id: key-the-caller-doesnt-give, format: 'u.name', object: {"dictionary": {"u": {"opaque": {"name": "URL", "id": 4, "keys": {"dictionary": {"absoluteString": "https://a.b/c", "port": null}}}}}}, error: value-not-readable}
+
+  - {id: on-10.6, format: 1 + 1, release: '10.6', value: 2}
+  - {id: function-on-10.4, format: "uppercase:('a')", release: '10.4.11', error: release-doesnt-parse}
+  - {id: variable-without-a-value-on-10.4, format: '$w', release: '10.4.11', error: release-raises, warnings: [extension-on-release]}
+  - {id: release-that-isnt, format: a, release: '27.x', error: release-invalid}
+  - {id: symbol, format: 'Size', object: {dictionary: {Size: 1}}, error: value-is-symbol, warnings: [bare-word]}
+  - {id: symbol-in-a-list, format: '{1, first}', error: value-is-symbol, warnings: [bare-word]}
+  - {id: symbol-from-a-function, format: 'median:({last})', error: value-is-symbol, warnings: [bare-word]}
+  # A set is a value like the others. Its items are in the order of their values here, where NSSet has the order of a hash table, and compare-apple compares sets as sets.
+  - {id: set, format: s, object: {dictionary: {s: {set: [b, 3, a, 1, null, {real: '2.5'}]}}}, value: {set: [null, 1, {real: '2.5'}, 3, a, b]}}
+  - {id: set-as-an-argument, format: '%@', arguments: [{value: {set: [2, 1]}}], value: {set: [1, 2]}}
+  - {id: set-as-a-variable, format: $s, variables: {s: {set: [[2, 1], {set: [2, 1]}]}}, value: {set: [[2, 1], {set: [1, 2]}]}}
+  - {id: set-with-an-item-twice, format: s, object: {dictionary: {s: {set: [2, 1, 2, {real: '1'}, true]}}}, value: {set: [1, 2]}}
+  - {id: set-with-an-item-twice-on-10-6, format: s, object: {dictionary: {s: {set: [2, 1, 2, {real: '1'}, true]}}}, release: '10.6.8', value: {set: [1, true, 2]}}
+  - {id: set-of-a-key, format: s.k, object: {dictionary: {s: {set: [{dictionary: {k: 2}}, {dictionary: {k: 1}}, {dictionary: {j: 1}}, {dictionary: {j: 2, k: 1}}]}}}, value: {set: [1, 2]}}
+  - {id: subquery-of-a-set, format: 'SUBQUERY(s, $x, $x == 2)', object: {dictionary: {s: {set: [1, 2]}}}, value: [2]}
+  - {id: set-in-a-list, format: '{s, 1}', object: {dictionary: {s: {set: [2, 1]}}}, value: [{set: [1, 2]}, 1]}
+  # What a method gives. A list is asked itself, and nil is asked nothing
+  - {id: function-of-text, format: 'FUNCTION("a/b.txt", "pathComponents")', value: [a, b.txt]}
+  - {id: function-of-nil, format: 'FUNCTION(missing, "uppercaseString")', value: null}
+  - {id: function-of-a-list, format: 'FUNCTION({1, "a"}, "lastObject")', value: a}
+  - {id: function-that-a-list-does-not-have, format: 'FUNCTION({"a"}, "uppercaseString")', error: function-no-method}
+  - {id: function-that-is-not-known, format: 'FUNCTION(1, "negate")', error: function-not-run}
+  # These are sorted here, where NSPredicate has them in the order of a hash table, so there is one item in each
+  - {id: all-keys, format: 'd.@allKeys', object: {dictionary: {d: {dictionary: {k: 1}}}}, value: [k]}
+  - {id: all-values, format: 'd.@allValues', object: {dictionary: {d: {dictionary: {k: 1}}}}, value: [1]}
+  - {id: all-objects, format: 's.@allObjects', object: {dictionary: {s: {set: [1]}}}, value: [1]}
+  - {id: last-of-a-dictionary, format: 'd[LAST]', object: {dictionary: {d: {dictionary: {k: 1}}}}, value: 1}
+  - {id: key-of-all-values, format: 'd.@allValues.a', object: {dictionary: {d: {dictionary: {k: 1}}}}, error: collection-method-not-last}
+  # The text of a value
+  - {id: text-of-a-list, format: 'CAST({1, {"a b", nil}}, "NSString")', value: "(\n    1,\n        (\n        \"a b\",\n        \"<null>\"\n    )\n)"}
+  - {id: text-of-a-dictionary, format: 'CAST(d, "NSString")', object: {dictionary: {n: 5, d: {dictionary: {b: 1, a: [x, null]}}, s: {set: [2, 1]}, b: {data: 'AQI='}}}, value: "{\n    a =     (\n        x,\n        \"<null>\"\n    );\n    b = 1;\n}"}
+  - {id: text-of-data, format: 'CAST(b, "NSString")', object: {dictionary: {n: 5, d: {dictionary: {b: 1, a: [x, null]}}, s: {set: [2, 1]}, b: {data: 'AQI='}}}, value: '{length = 2, bytes = 0x0102}'}
+  - {id: text-of-data-on-10-14, format: 'CAST(b, "NSString")', object: {dictionary: {n: 5, d: {dictionary: {b: 1, a: [x, null]}}, s: {set: [2, 1]}, b: {data: 'AQI='}}}, release: '10.14.6', value: '<0102>'}
+  - {id: year, format: 'CAST(CAST(0, "NSDate"), "NSDecimalNumber")', value: {real: '2001'}}
+  - {id: char-value, format: n.charValue, object: {dictionary: {n: 5, d: {dictionary: {b: 1, a: [x, null]}}, s: {set: [2, 1]}, b: {data: 'AQI='}}}, value: 5}
+  - {id: sum-with-a-char-value, format: n.charValue + 1, object: {dictionary: {n: 5, d: {dictionary: {b: 1, a: [x, null]}}, s: {set: [2, 1]}, b: {data: 'AQI='}}}, error: arithmetic-boolean}
+  - {id: canonical, format: 'canonical:("Été ﬁn")', value: 'ete fin'}
+  - {id: random-below-1, format: 'randomn:(1)', value: 0}

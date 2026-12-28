@@ -1,0 +1,620 @@
+# Where this library, behaving as a release, answers a question of apple-recordings/ differently than that release did, and why. rust/core/tests/recorded.rs fails on a difference that isn't here, and on one here that isn't a difference anymore. README.md in this directory describes the members.
+differences:
+  - about: '10.10 raises for the order of a number and a text that isn''t a constant or a value of the object, such as what uppercaseString gives; this library orders it as 10.10 does the others'
+    from: '10.10.5'
+    to: '10.10.5'
+    here: 'false'
+    questions: ['built:101:614', 'built:101:178']
+  - about: '10.10 raises for the order of a number and a text that isn''t a constant or a value of the object, such as what uppercaseString gives; this library orders it as 10.10 does the others'
+    from: '10.10.5'
+    to: '10.10.5'
+    here: 'true'
+    questions: ['built:101:386']
+  - about: '10.4 and 10.5 search a text within its characters, by rules of which this library has the main ones: not how ß and ﬁ are spelled out with [c] and [d], half-width kana, spacing vowel signs, nor a letter with several marks'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['probe:whole:BEGINSWITH-d:23', 'probe:whole:BEGINSWITH-cd:23', 'probe:whole:ENDSWITH-d:23', 'probe:whole:ENDSWITH-cd:23', 'probe:whole:CONTAINS-d:23', 'probe:whole:CONTAINS-cd:23', 'probe:whole:BEGINSWITH-d:26', 'probe:whole:BEGINSWITH-cd:26', 'probe:whole:ENDSWITH-c:63', 'probe:whole:CONTAINS-c:63', 'probe:whole:BEGINSWITH-c:64', 'probe:whole:ENDSWITH-c:64', 'probe:whole:CONTAINS-c:64', 'probe:whole:BEGINSWITH-c:65', 'probe:whole:ENDSWITH-c:65', 'probe:whole:CONTAINS-c:65', 'probe:whole:ENDSWITH-d:126', 'probe:whole:ENDSWITH-cd:126', 'probe:whole:ENDSWITH-c:146', 'probe:whole:ENDSWITH-d:146', 'probe:whole:ENDSWITH-cd:146', 'probe:whole:CONTAINS-c:146', 'probe:whole:ENDSWITH-c:165', 'probe:whole:ENDSWITH-d:165', 'probe:whole:ENDSWITH-cd:165', 'probe:whole:CONTAINS-c:165', 'probe:whole:BEGINSWITH-d:181', 'probe:whole:BEGINSWITH-cd:181', 'probe:whole:BEGINSWITH-d:191', 'probe:whole:BEGINSWITH-cd:191', 'probe:whole:BEGINSWITH-d:194', 'probe:whole:BEGINSWITH-cd:194']
+  - about: '10.4 and 10.5 search a text within its characters, by rules of which this library has the main ones: not how ß and ﬁ are spelled out with [c] and [d], half-width kana, spacing vowel signs, nor a letter with several marks'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['probe:part:BEGINSWITH-c:15', 'probe:part:BEGINSWITH-d:15', 'probe:part:CONTAINS-c:15', 'probe:part:CONTAINS-d:15', 'probe:whole:BEGINSWITH-c:9', 'probe:whole:BEGINSWITH-d:9', 'probe:whole:BEGINSWITH-cd:9', 'probe:whole:CONTAINS-c:9', 'probe:whole:CONTAINS-d:9', 'probe:whole:CONTAINS-cd:9', 'probe:whole:ENDSWITH-c:15', 'probe:whole:ENDSWITH-d:15', 'probe:whole:ENDSWITH-cd:15', 'probe:whole:BEGINSWITH-c:16', 'probe:whole:BEGINSWITH-d:16', 'probe:whole:BEGINSWITH-cd:16', 'probe:whole:CONTAINS-c:16', 'probe:whole:CONTAINS-d:16', 'probe:whole:CONTAINS-cd:16', 'probe:whole:CONTAINS-c:17', 'probe:whole:CONTAINS-c:18', 'probe:whole:CONTAINS-c:19', 'probe:whole:ENDSWITH-d:30', 'probe:whole:ENDSWITH-cd:30', 'probe:whole:ENDSWITH:45', 'probe:whole:ENDSWITH-c:45', 'probe:whole:ENDSWITH-d:45', 'probe:whole:ENDSWITH-cd:45', 'probe:whole:ENDSWITH-n:45', 'probe:whole:ENDSWITH:46', 'probe:whole:ENDSWITH-c:46', 'probe:whole:ENDSWITH-d:46', 'probe:whole:ENDSWITH-cd:46', 'probe:whole:ENDSWITH-n:46', 'probe:whole:ENDSWITH-d:63', 'probe:whole:ENDSWITH-cd:63', 'probe:whole:ENDSWITH-d:65', 'probe:whole:ENDSWITH-cd:65', 'probe:whole:BEGINSWITH:80', 'probe:whole:BEGINSWITH-n:80', 'probe:whole:ENDSWITH:80', 'probe:whole:ENDSWITH-n:80', 'probe:whole:CONTAINS:80', 'probe:whole:CONTAINS-n:80', 'probe:whole:BEGINSWITH-c:122', 'probe:whole:ENDSWITH-c:122', 'probe:whole:CONTAINS-c:122', 'probe:whole:BEGINSWITH-c:123', 'probe:whole:BEGINSWITH-d:123', 'probe:whole:BEGINSWITH-cd:123', 'probe:whole:ENDSWITH-c:123', 'probe:whole:ENDSWITH-d:123', 'probe:whole:ENDSWITH-cd:123', 'probe:whole:CONTAINS-c:123', 'probe:whole:CONTAINS-d:123', 'probe:whole:CONTAINS-cd:123', 'probe:whole:BEGINSWITH-c:125', 'probe:whole:BEGINSWITH-d:125', 'probe:whole:BEGINSWITH-cd:125', 'probe:whole:CONTAINS-c:125', 'probe:whole:CONTAINS-d:125', 'probe:whole:CONTAINS-cd:125', 'probe:whole:CONTAINS-c:126', 'probe:whole:CONTAINS-c:127', 'probe:whole:CONTAINS-d:127', 'probe:whole:CONTAINS-cd:127', 'probe:whole:BEGINSWITH-c:128', 'probe:whole:BEGINSWITH-d:128', 'probe:whole:BEGINSWITH-cd:128', 'probe:whole:CONTAINS-c:128', 'probe:whole:CONTAINS-d:128', 'probe:whole:CONTAINS-cd:128', 'probe:whole:BEGINSWITH-c:140', 'probe:whole:CONTAINS-c:140', 'probe:whole:BEGINSWITH-d:156', 'probe:whole:BEGINSWITH-cd:156', 'probe:whole:CONTAINS-d:156', 'probe:whole:CONTAINS-cd:156', 'probe:whole:BEGINSWITH-d:165', 'probe:whole:BEGINSWITH-cd:165', 'probe:whole:BEGINSWITH-d:168', 'probe:whole:BEGINSWITH-cd:168', 'probe:whole:CONTAINS-d:168', 'probe:whole:CONTAINS-cd:168', 'probe:whole:BEGINSWITH:169', 'probe:whole:BEGINSWITH-c:169', 'probe:whole:BEGINSWITH-d:169', 'probe:whole:BEGINSWITH-cd:169', 'probe:whole:BEGINSWITH-n:169', 'probe:whole:ENDSWITH:169', 'probe:whole:ENDSWITH-c:169', 'probe:whole:ENDSWITH-d:169', 'probe:whole:ENDSWITH-cd:169', 'probe:whole:ENDSWITH-n:169', 'probe:whole:CONTAINS:169', 'probe:whole:CONTAINS-c:169', 'probe:whole:CONTAINS-d:169', 'probe:whole:CONTAINS-cd:169', 'probe:whole:CONTAINS-n:169', 'probe:whole:ENDSWITH-c:181', 'probe:whole:CONTAINS-c:181', 'probe:whole:ENDSWITH-c:182', 'probe:whole:CONTAINS-d:182', 'probe:whole:ENDSWITH-d:191', 'probe:whole:ENDSWITH-cd:191', 'probe:whole:ENDSWITH-d:192', 'probe:whole:ENDSWITH-cd:192', 'probe:whole:ENDSWITH-d:194', 'probe:whole:ENDSWITH-cd:194']
+  - about: '10.4 orders characters outside the basic plane and composed letters differently for a few pairs'
+    to: '10.4.11'
+    here: 'false'
+    questions: ['probe:ordered:gt:17']
+  - about: '10.4 orders characters outside the basic plane and composed letters differently for a few pairs'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['probe:ordered:lt:8', 'probe:ordered:gt:9', 'probe:ordered:lt:17', 'built:101:954']
+  - about: '10.4 raises for a SUBQUERY whose collection is a variable only where it is in a predicate; here it raises in an expression too'
+    to: '10.4.11'
+    here: raises
+    questions: ['set:expression:163']
+  - about: '10.4 raises for a key path that is empty, begins or ends with a dot; this library reads it as newer releases do'
+    to: '10.4.11'
+    here: 'false'
+    questions: ['text:key:7', 'text:key-argument:7', 'text:key:5', 'text:key-argument:5', 'text:key:8', 'text:key-argument:8']
+  - about: '10.4 raises for a key path that is empty, begins or ends with a dot; this library reads it as newer releases do'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['built.yml:key-that-is-empty', 'built.yml:key-with-a-dot-at-the-end', 'built:101:244']
+  - about: '10.4 takes ^ and $ inside a pattern as the start and the end of the text, and doesn''t match next to a line break'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['eval:489', 'probe:pattern:start-line', 'probe:pattern:end-of-line']
+  - about: '10.5 never answers a search with [c] for a mark alone in a text that has a composed letter; this library answers'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['probe:whole:BEGINSWITH-c:0', 'probe:whole:ENDSWITH-c:0', 'probe:whole:CONTAINS-c:0', 'probe:whole:BEGINSWITH-c:30', 'probe:whole:ENDSWITH-c:30', 'probe:whole:CONTAINS-c:30', 'probe:whole:ENDSWITH-c:50', 'probe:whole:BEGINSWITH-c:77', 'probe:whole:ENDSWITH-c:77', 'probe:whole:CONTAINS-c:77', 'probe:whole:BEGINSWITH-c:173', 'probe:whole:ENDSWITH-c:173', 'probe:whole:CONTAINS-c:173']
+  - about: '10.5 never answers a search with [c] for a mark alone in a text that has a composed letter; this library answers'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['probe:whole:BEGINSWITH-c:50', 'probe:whole:CONTAINS-c:50']
+  - about: '10.6 orders a Hangul syllable after a joiner by its parts'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: 'true'
+    questions: ['patterns:101:2159']
+  - about: '300 nested parentheses: NSPredicate parses them, and this library stops at its nesting limit of 256 on purpose (nesting-too-deep), so that the deepest predicate it accepts fits a 1 MB stack'
+    here: unsupported
+    questions: ['rec:10.10.5-14F2511:635']
+  - about: 'BETWEEN with bounds that can''t be ordered is false from 10.10 to 12 where an operand is nil; it raises here'
+    from: '10.10.5'
+    to: '12.7.6'
+    here: raises
+    questions: ['built:101:745', 'random:101:2960', 'built:101:847']
+  - about: 'CAST of a collection or a dictionary to NSString is its description in NSPredicate; this library raises an error'
+    to: '10.4.11'
+    here: raises
+    questions: ['set:expression:108', 'set:expression:109']
+  - about: 'CAST of a string to NSDate reads a date in NSPredicate, and is nil when it can''t; this library raises an error'
+    here: raises
+    questions: ['eval:265']
+  - about: 'CAST of a string to NSDate reads a date in NSPredicate, and is nil when it can''t; this library raises an error'
+    from: '10.6.8'
+    here: raises
+    questions: ['ternary:taken:18:1', 'ternary:second:18:2']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    to: '10.4.11'
+    here: raises
+    questions: ['probe:cast:NSURL:nothing']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['eval:739']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    to: '11.7.11'
+    here: raises
+    questions: ['probe:cast:Class:constant:nothing']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    here: raises
+    questions: ['probe:cast:NSURL:constant:nothing']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    here: unsupported
+    questions: ['shape:149', 'probe:cast:Class:text', 'probe:cast:Class:digits', 'probe:cast:Class:whole', 'probe:cast:Class:real', 'probe:cast:Class:truth', 'probe:cast:Class:when', 'probe:cast:Class:bytes', 'probe:cast:Class:list', 'probe:cast:Class:texts', 'probe:cast:Class:constant:text', 'probe:cast:Class:constant:digits', 'probe:cast:Class:constant:whole', 'probe:cast:Class:constant:real', 'probe:cast:Class:constant:truth', 'probe:cast:Class:constant:when', 'probe:cast:Class:constant:list', 'probe:cast:NSURL:text', 'probe:cast:NSURL:digits', 'probe:cast:NSURL:whole', 'probe:cast:NSURL:real', 'probe:cast:NSURL:truth', 'probe:cast:NSURL:when', 'probe:cast:NSURL:bytes', 'probe:cast:NSURL:list', 'probe:cast:NSURL:texts', 'probe:cast:NSURL:constant:text', 'probe:cast:NSURL:constant:digits', 'probe:cast:NSURL:constant:whole', 'probe:cast:NSURL:constant:real', 'probe:cast:NSURL:constant:truth', 'probe:cast:NSURL:constant:when', 'probe:cast:NSURL:constant:list', 'text:meaning:131']
+  - about: 'CAST to NSURL and Class gives objects this library doesn''t have (cast-not-evaluated); the releases differ in which casts raise or end the process'
+    from: '10.5.8'
+    to: '11.7.11'
+    here: raises
+    questions: ['probe:cast:Class:nothing']
+  - about: 'Foundation''s normalization doesn''t know characters that newer versions of Unicode compose; this library has the data of a newer version'
+    here: 'true'
+    questions: ['eval:700']
+  - about: 'LIKE[n] and MATCHES[n] with an empty pattern are false on 10.6, where LIKE without [n] raises'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: raises
+    questions: ['probe:like-n:9', 'probe:like-n:11', 'built:101:143']
+  - about: 'NSPredicate orders é with a mark of another script after it as é and that mark; this library orders by canonical decomposition, where that mark comes before the accent'
+    from: '10.5.8'
+    here: 'false'
+    questions: ['eval:699']
+  - about: 'NSPredicate reads every method without arguments that Foundation gives a string, such as hash and fastestEncoding; this library reads the properties that describe a value (docs/predicates.md)'
+    here: raises
+    questions: ['eval:656']
+  - about: 'NSPredicate reads every method without arguments that Foundation gives a value, such as hash and class; this library reads the properties that describe a value (docs/predicates.md)'
+    here: raises
+    questions: ['set:expression:60']
+  - about: 'NSPredicate reads every method without arguments that Foundation gives a value, such as hash and class; this library reads the properties that describe a value (docs/predicates.md)'
+    from: '10.5.8'
+    here: raises
+    questions: ['set:expression:61']
+  - about: 'UTI-CONFORMS-TO is an operator from 10.10, which this library doesn''t have'
+    from: '10.10.5'
+    here: parse
+    questions: ['examples:apple-guide-evaluating-attachments-of-an-app-extension-item', 'examples:apple-guide-the-clause-equivalent-to-uttypeconformsto-a-b']
+  - about: 'UTI-CONFORMS-TO is an operator in NSPredicate; this library doesn''t model it'
+    from: '10.10.5'
+    here: parse
+    questions: ['rec:13.7.4-22H420:88']
+  - about: '\N{...} names a character in NSPredicate; this library has no table of names'
+    here: raises
+    questions: ['eval:506', 'probe:pattern:name']
+  - about: '\p{InGreek} is lower-cased with the pattern for [c] and is not a block''s name then; up to 10.14 NSPredicate took it'
+    from: '10.6.8'
+    to: '10.14.6'
+    here: raises
+    questions: ['probe:pattern-c:prop-block-greek']
+  - about: 'a date''s description is in the time zone of the machine up to 10.6; it is in UTC here'
+    to: '10.6.8'
+    here: another value
+    questions: ['expressions:101:1380', 'text:value:68', 'text:value:69', 'expressions:101:1134', 'expressions:101:223', 'expressions:101:400', 'expressions:101:696', 'probe:date-as:NSString:1', 'probe:date-as:NSString:3', 'probe:date-as:NSString:5', 'probe:date-as:NSString:7', 'probe:date-as:NSString:9', 'probe:date-as:NSString:11', 'probe:date-as:NSString:13', 'probe:date-as:NSString:15', 'probe:date-as:text-first:1', 'probe:described:date', 'probe:described:dictionary-date', 'probe:date-as:NSDecimalNumber:4', 'probe:described:property:date', 'probe:described:expression:12', 'probe:described:nested-date', 'probe:date-as:NSString:0', 'probe:date-as:NSString:2', 'probe:date-as:NSString:4', 'probe:date-as:NSString:6', 'probe:date-as:NSString:8', 'probe:date-as:NSString:10', 'probe:date-as:NSString:12', 'probe:date-as:NSString:14', 'probe:date-as:NSString:16', 'probe:described:property:nested-date', 'probe:date-as:text-first:4', 'probe:date-as:NSDecimalNumber:1', 'probe:date-as:expression:0', 'probe:over-lines:date']
+  - about: 'a date''s description is in the time zone of the machine up to 10.6; it is in UTC here'
+    from: '10.5.8'
+    to: '10.6.8'
+    here: another value
+    questions: ['probe:method:description:date', 'probe:set-in-set:one:date', 'probe:set-in-set:one-in-list:date']
+  - about: 'a group that matches nothing and repeats without a limit ends in a stack overflow or never ends up to 10.5; here it is the error newer releases raise'
+    to: '10.5.8'
+    here: raises
+    questions: ['patterns:101:382', 'patterns:101:657', 'probe:pattern:empty-loop', 'probe:pattern:empty-group-loop']
+  - about: 'a half-width letter and its sound mark are two characters in a pattern on 10.4 and 10.5'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['eval:684']
+  - about: 'a hexadecimal number past 64 bits is a little less than its value up to 10.12'
+    to: '10.12.6'
+    here: 'true'
+    questions: ['probe:literal:1']
+  - about: 'a nil that a function or arithmetic gets on 10.4 and 10.5 ends the process or raises by where it comes from ({nil}[FIRST] is NSNull, a missing key is nil); this library follows it for the operands of + - * and /, but not here'
+    to: '10.4.11'
+    here: raises
+    questions: ['probe:nil:62', 'expressions:101:1327']
+  - about: 'a nil that a function or arithmetic gets on 10.4 and 10.5 ends the process or raises by where it comes from ({nil}[FIRST] is NSNull, a missing key is nil); this library follows it for the operands of + - * and /, but not here'
+    to: '10.5.8'
+    here: crash
+    questions: ['probe:nil:60']
+  - about: 'a nil that a function or arithmetic gets on 10.4 and 10.5 ends the process or raises by where it comes from ({nil}[FIRST] is NSNull, a missing key is nil); this library follows it for the operands of + - * and /, but not here'
+    to: '10.5.8'
+    here: raises
+    questions: ['probe:nil:67', 'probe:nil:68', 'text:equal:argument:nil:nil', 'built:101:191']
+  - about: 'a nil that a function or arithmetic gets on 10.4 and 10.5 ends the process or raises by where it comes from ({nil}[FIRST] is NSNull, a missing key is nil); this library follows it for the operands of + - * and /, but not here'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: raises
+    questions: ['equal:48', 'probe:function:median:nothing', 'probe:function:modulus:by:nothing', 'probe:function:abs:nothing', 'probe:nil:69', 'built:101:1032', 'built:101:298', 'text:null:6']
+  - about: 'a pattern that takes exponential time gives no answer within the 30 seconds the recorder waits, up to macOS 14, where this library, as newer releases, stops at a limit'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['probe:pattern-n:slow']
+  - about: 'a pattern that takes exponential time gives no answer within the 30 seconds the recorder waits, up to macOS 14, where this library, as newer releases, stops at a limit'
+    to: 'iOS 17.5'
+    here: 'false'
+    questions: ['eval:627', 'probe:pattern:slow', 'probe:pattern-c:slow']
+  - about: 'a pattern that takes exponential time gives no answer within the 30 seconds the recorder waits, up to macOS 14, where this library, as newer releases, stops at a limit'
+    from: '10.7.5'
+    to: 'iOS 17.5'
+    here: 'false'
+    questions: ['probe:pattern-n:slow']
+  - about: 'a pattern that takes exponential time gives no answer within the 30 seconds the recorder waits, up to macOS 14, where this library, as newer releases, stops at a limit'
+    from: '10.11.6'
+    to: 'iOS 17.5'
+    here: 'false'
+    questions: ['patterns:101:1713']
+  - about: 'a quoted key that is empty raises on 10.4, and is a missing key here'
+    to: '10.4.11'
+    here: 'false'
+    questions: ['probe:byte-order-mark:itself:key:alone:single', 'probe:byte-order-mark:itself:key:alone:double', 'probe:byte-order-mark:escape:key:one:single', 'probe:byte-order-mark:escape:key:two:single', 'probe:byte-order-mark:escape:key:alone:single', 'probe:byte-order-mark:escape:key:one:double', 'probe:byte-order-mark:escape:key:two:double', 'probe:byte-order-mark:escape:key:alone:double', 'probe:byte-order-mark:bytes:key:alone:single', 'probe:byte-order-mark:bytes:key:alone:double']
+  - about: 'a real past the range of an integer type is converted as the processor does, which differs between Intel and Apple silicon; this library answers as Apple silicon'
+    to: '12.7.6'
+    here: 'true'
+    questions: ['eval:822']
+  - about: 'a real past the range of an integer type is converted as the processor does, which differs between Intel and Apple silicon; this library answers as Apple silicon'
+    to: '12.7.6'
+    here: value
+    questions: ['index:11:10', 'index:0:10', 'index:9:10']
+  - about: 'a real past the range of an integer type is converted as the processor does, which differs between Intel and Apple silicon; this library answers as Apple silicon'
+    from: '10.6.8'
+    to: '12.7.6'
+    here: another value
+    questions: ['infix:value:and:12:3', 'infix:value:or:12:2', 'infix:value:xor:12:1', 'infix:value:xor:13:2', 'infix:value:left:12:0', 'infix:value:right:13:0', 'infix:value:and:12:4', 'infix:value:or:13:4', 'infix:value:xor:12:2', 'infix:value:xor:13:3', 'infix:value:left:12:1', 'infix:value:left:13:2', 'infix:value:right:12:0', 'infix:value:right:13:1', 'infix:value:or:12:4', 'infix:value:xor:12:3', 'infix:value:xor:13:4', 'infix:value:left:12:2', 'infix:value:right:12:1', 'infix:value:right:13:2', 'infix:value:not:12', 'infix:value:xor:12:4', 'infix:value:left:12:3', 'infix:value:right:12:2', 'infix:value:right:13:3', 'infix:value:not:13', 'infix:value:left:12:4', 'infix:value:right:12:3', 'infix:value:right:13:4', 'infix:value:and:12:0', 'infix:value:or:13:0', 'infix:value:right:12:4', 'infix:value:and:12:1', 'infix:value:or:12:0', 'infix:value:or:13:1', 'infix:value:xor:13:0', 'infix:value:and:12:2', 'infix:value:and:13:3', 'infix:value:or:12:1', 'infix:value:or:13:2', 'infix:value:xor:12:0', 'infix:value:xor:13:1']
+  - about: 'a real past the range of an integer type is converted as the processor does, which differs between Intel and Apple silicon; this library answers as Apple silicon'
+    from: '10.5.8'
+    to: '12.7.6'
+    here: another value
+    questions: ['probe:unsigned:longValue:1e20', 'probe:unsigned:unsignedCharValue:1e20', 'probe:unsigned:intValue:1e20', 'probe:unsigned:shortValue:1e20', 'probe:unsigned:integerValue:1e20', 'probe:unsigned:unsignedIntValue:1e20', 'probe:unsigned:charValue:1e20', 'probe:unsigned:longLongValue:1e20', 'probe:unsigned:unsignedShortValue:1e20']
+  - about: 'a real past the range of an integer type is converted as the processor does, which differs between Intel and Apple silicon; this library answers as Apple silicon'
+    from: '10.5.8'
+    to: '12.7.6'
+    here: 'true'
+    questions: ['eval:648']
+  - about: 'a search for Hindi, Bengali or Gujarati takes a nasal and a virama before a consonant of its own kind for an anusvara, so हिन्दी is found in हिंदी; this library takes them as different letters'
+    from: 'iOS 26.5'
+    here: 'false'
+    questions: ['eval:728']
+  - about: 'a search with [c] or [d] in NSPredicate finds a digit or a letter without case before some marks, and a vowel sign after a Latin letter, where one without them doesn''t; this library has one rule for all'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['probe:whole:CONTAINS-c:182', 'probe:whole:CONTAINS-cd:182']
+  - about: 'a search with [c] or [d] in NSPredicate finds a digit or a letter without case before some marks, and a vowel sign after a Latin letter, where one without them doesn''t; this library has one rule for all'
+    from: '10.6.8'
+    here: 'false'
+    questions: ['probe:whole:ENDSWITH-d:84', 'probe:whole:ENDSWITH-cd:84', 'probe:whole:BEGINSWITH-c:156', 'probe:whole:ENDSWITH-c:156', 'probe:whole:ENDSWITH-cd:156', 'probe:whole:CONTAINS-c:156']
+  - about: 'a search with [c] or [d] in NSPredicate finds a digit or a letter without case before some marks, and a vowel sign after a Latin letter, where one without them doesn''t; this library has one rule for all'
+    from: '10.14.6'
+    to: '11.7.11'
+    here: 'true'
+    questions: ['probe:whole:CONTAINS-c:182', 'probe:whole:CONTAINS-cd:182']
+  - about: 'a set keeps one of several equal values, here the first by the order of the items they are of, and in NSPredicate the first by its hash table: 1, 1.0 or true'
+    to: '10.6.8'
+    here: another value
+    questions: ['set:expression:40']
+  - about: 'a set keeps one of several equal values, here the first by the order of the items they are of, and in NSPredicate the first by its hash table: 1, 1.0 or true'
+    from: '10.8.5'
+    here: value
+    questions: ['set:expression:95']
+  - about: 'a set keeps one of several equal values, here the first by the order of the items they are of, and in NSPredicate the first by its hash table: 1, 1.0 or true'
+    from: '10.8.5'
+    here: another value
+    questions: ['set:expression:40']
+  - about: 'a value followed by name: and any expression is a predicate in NSPredicate that calls that method with it; this library doesn''t model it'
+    here: parse
+    questions: ['parse:64']
+  - about: 'a value followed by name: and one expression is a predicate in NSPredicate that calls that method with it, even when the name is a function''s; this library doesn''t model it'
+    here: parse
+    questions: ['parse:73']
+  - about: 'a value followed by name:(argument) is a predicate in NSPredicate that calls that method with the argument; this library doesn''t model it'
+    here: parse
+    questions: ['parse:62']
+  - about: 'a whole number past the int64 range is an unsigned 64-bit NSNumber in NSPredicate, and arithmetic with it wraps as unsigned; this library reads it as a real'
+    from: '10.5.8'
+    here: another value
+    questions: ['expressions:101:1204', 'probe:unsigned:unsignedLongValue:-1:7', 'probe:unsigned:unsignedLongLongValue:-1:5', 'probe:unsigned:unsignedLongLongValue:-300:2', 'probe:unsigned:unsignedIntegerValue:-1:3', 'probe:unsigned:unsignedLongValue:-1:0', 'probe:unsigned:unsignedLongValue:-1:8', 'probe:unsigned:unsignedLongValue:-300:5', 'probe:unsigned:unsignedLongLongValue:-1:6', 'probe:unsigned:unsignedLongLongValue:-300:3', 'probe:unsigned:unsignedIntegerValue:-300:9', 'probe:unsigned:unsignedLongValue:-1:9', 'probe:unsigned:unsignedLongValue:-300:6', 'probe:unsigned:unsignedLongLongValue:-1:7', 'probe:unsigned:unsignedIntegerValue:-1:5', 'probe:unsigned:unsignedIntegerValue:-300:2', 'probe:unsigned:unsignedLongValue:-1:2', 'probe:unsigned:unsignedLongValue:-300:7', 'probe:unsigned:unsignedLongLongValue:-1:0', 'probe:unsigned:unsignedLongLongValue:-1:8', 'probe:unsigned:unsignedLongLongValue:-300:5', 'probe:unsigned:unsignedIntegerValue:-1:6', 'probe:unsigned:unsignedIntegerValue:-300:3', 'probe:unsigned:unsignedLongValue:-1:3', 'probe:unsigned:unsignedLongLongValue:-1:9', 'probe:unsigned:unsignedLongLongValue:-300:6', 'probe:unsigned:unsignedIntegerValue:-1:7', 'probe:unsigned:unsignedLongValue:-300:9', 'probe:unsigned:unsignedLongLongValue:-1:2', 'probe:unsigned:unsignedLongLongValue:-300:7', 'probe:unsigned:unsignedIntegerValue:-1:0', 'probe:unsigned:unsignedIntegerValue:-1:8', 'probe:unsigned:unsignedIntegerValue:-300:5', 'probe:unsigned:unsignedLongValue:-1:5', 'probe:unsigned:unsignedLongValue:-300:2', 'probe:unsigned:unsignedLongLongValue:-1:3', 'probe:unsigned:unsignedIntegerValue:-1:9', 'probe:unsigned:unsignedIntegerValue:-300:6', 'probe:unsigned:unsignedLongValue:-1:6', 'probe:unsigned:unsignedLongValue:-300:3', 'probe:unsigned:unsignedLongLongValue:-300:9', 'probe:unsigned:unsignedIntegerValue:-1:2', 'probe:unsigned:unsignedIntegerValue:-300:7']
+  - about: 'a whole number past the int64 range is an unsigned 64-bit NSNumber in NSPredicate, and arithmetic with it wraps as unsigned; this library reads it as a real'
+    from: '10.13.6'
+    here: 'false'
+    questions: ['eval:278']
+  - about: 'before 10.6 an expression was recorded inside a comparison, as those releases have no expressionWithFormat:, and 10.4 doesn''t parse this one there'
+    to: '10.4.11'
+    here: value
+    questions: ['expressions.yml:any', 'expressions.yml:comparison-before-a-letter']
+  - about: 'case folding in patterns with (?i) on 10.4 has the data of an older ICU than its Unicode, for a few letters'
+    to: '10.4.11'
+    here: 'false'
+    questions: ['probe:pattern:case-dotted', 'probe:pattern-n:case-dotted', 'probe:case:flag:5', 'probe:case-back:flag:5']
+  - about: 'case folding in patterns with (?i) on 10.4 has the data of an older ICU than its Unicode, for a few letters'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['probe:case:flag:24', 'probe:case-back:flag:24', 'probe:case:flag:29', 'probe:case-back:flag:29']
+  - about: 'case folding in patterns with (?i) on 10.4 has the data of an older ICU than its Unicode, for a few letters'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['probe:case:CONTAINS-c:2', 'probe:case-back:CONTAINS-c:2', 'probe:case:CONTAINS-d:2', 'probe:case:BEGINSWITH-c:2', 'probe:case-back:BEGINSWITH-c:2', 'probe:case:ENDSWITH-c:2', 'probe:case-back:ENDSWITH-c:2', 'probe:case-back:CONTAINS-c:8', 'probe:case-back:BEGINSWITH-c:8', 'probe:case-back:ENDSWITH-c:8', 'probe:case:CONTAINS-c:22', 'probe:case:CONTAINS-d:22', 'probe:case:BEGINSWITH-c:22', 'probe:case:ENDSWITH-c:22', 'probe:case:CONTAINS-c:23', 'probe:case:CONTAINS-d:23', 'probe:case:BEGINSWITH-c:23', 'probe:case:ENDSWITH-c:23', 'probe:case:CONTAINS-c:31', 'probe:case:CONTAINS-d:31', 'probe:case:BEGINSWITH-c:31', 'probe:case:ENDSWITH-c:31']
+  - about: 'distanceToLocation:fromLocation: needs CLLocation objects, which this library doesn''t have (function-not-evaluated)'
+    from: '10.9.5'
+    here: unsupported
+    questions: ['shape:141', 'text:made:228', 'text:made:229', 'text:format:122', 'text:expression:122', 'text:meaning:326', 'text:meaning:388']
+  - about: 'known limit: a date is a whole number of nanoseconds here, so one that is closer to 2001 is 2001'
+    here: another value
+    questions: ['probe:cast-of-number:NSDate:argument:value:1e-300', 'probe:cast-of-number:NSDate:argument:back:1e-300', 'probe:cast-of-number:NSDate:key:value:1e-300', 'probe:cast-of-number:NSDate:key:back:1e-300', 'probe:cast-of-number:NSDate:argument:value:1e-128', 'probe:cast-of-number:NSDate:argument:back:1e-128', 'probe:cast-of-number:NSDate:key:value:1e-128', 'probe:cast-of-number:NSDate:key:back:1e-128', 'probe:cast-of-number:NSDate:argument:value:1e-129', 'probe:cast-of-number:NSDate:argument:back:1e-129', 'probe:cast-of-number:NSDate:key:value:1e-129', 'probe:cast-of-number:NSDate:key:back:1e-129']
+  - about: 'known limit: a date is a whole number of nanoseconds here, so one that is closer to 2001 is 2001'
+    here: 'true'
+    questions: ['probe:cast-of-number:NSDate:argument:is-0:1e-300', 'probe:cast-of-number:NSDate:key:is-0:1e-300', 'probe:cast-of-number:NSDate:argument:is-0:1e-128', 'probe:cast-of-number:NSDate:key:is-0:1e-128', 'probe:cast-of-number:NSDate:argument:is-0:1e-129', 'probe:cast-of-number:NSDate:key:is-0:1e-129']
+  - about: 'l orders strings with the locale''s collation in NSPredicate (a before B, ß as ss); this library ignores l'
+    from: '10.6.8'
+    here: 'false'
+    questions: ['text:operator:3:8', 'text:operator:3:15', 'text:operator:2:8', 'text:operator:2:15']
+  - about: 'l orders strings with the locale''s collation in NSPredicate (a before B, ß as ss); this library ignores l'
+    from: '10.6.8'
+    here: 'true'
+    questions: ['eval:274', 'text:operator:0:8', 'text:operator:0:15', 'text:operator:1:8', 'text:operator:1:15']
+  - about: 'log:(1000) and log:(0.01) aren''t whole numbers on 10.4, as its log10 is less exact'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['eval:239', 'probe:literal:20']
+  - about: 'noindex:() without an argument reads what lies after the arguments up to 10.12'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: 'false'
+    questions: ['probe:function:noindex:none']
+  - about: 'noindex:() without an argument reads what lies after the arguments up to 10.12'
+    from: '10.8.5'
+    to: '10.8.5'
+    here: 'false'
+    questions: ['probe:function:noindex:none']
+  - about: 'noindex:() without an argument reads what lies after the arguments up to 10.12'
+    from: '10.10.5'
+    to: '10.12.6'
+    here: 'false'
+    questions: ['probe:function:noindex:none']
+  - about: 'now() was the time of the recording, and is the request''s now here'
+    here: 'true'
+    questions: ['eval:now-equal']
+  - about: 'on 10.4 an expression was recorded as the left side of a comparison, evaluated with the variables as they are; this library answers as for a predicate, where 10.4 fills in the variables first and raises'
+    to: '10.4.11'
+    here: raises
+    questions: ['expressions:101:129', 'expressions:101:873', 'expressions:101:490', 'expressions:101:1314', 'expressions:101:524', 'expressions:101:814', 'expressions:101:1351']
+  - about: 'on 10.5.8 %K with a key that isn''t in Mac Roman gave no answer in 30 seconds, which is recorded as a crash; this library reads the key'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: raises
+    questions: ['text:word-second-argument:folded:0', 'text:word-second-argument:folded:3', 'text:word-second-argument:folded:4', 'text:word-second-argument:folded:6']
+  - about: 'on 10.6 [d] alone ignores case between ASCII strings, but not with [l]; this library ignores l'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: 'true'
+    questions: ['text:operator:4:10']
+  - about: 'on 10.6 whether true is 1 in a list or a dictionary, and 2^53 + 1 the real 2^53, depends on how the two were made; here they are equal'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: 'true'
+    questions: ['probe:equal-number:compared:17', 'probe:equal-number:compared:5', 'probe:equal-number:compared:18', 'probe:equal-number:compared:19', 'probe:equal-number:compared:3', 'probe:equal-number:compared:4']
+  - about: 'on purpose: 10.4 to 10.8 have ANYKEY and not expressionForAnyKey, and a view doesn''t say which of the two made it, so it is taken here'
+    to: '10.8.5'
+    here: raises
+    questions: ['anykey:made:12', 'anykey:made:20', 'index:made:7', 'anykey:made:5', 'anykey:made:13', 'anykey:made:21', 'anykey:made:6', 'anykey:made:14', 'anykey:made:7', 'anykey:made:15', 'anykey:made:0', 'anykey:made:8', 'anykey:read-back', 'text:made:481', 'anykey:made:1', 'anykey:made:9', 'anykey:made:17', 'anykey:made:2', 'anykey:made:10', 'anykey:made:3', 'anykey:made:11']
+  - about: 'on purpose: 10.4 to 10.8 have ANYKEY and not expressionForAnyKey, and a view doesn''t say which of the two made it, so it is taken here'
+    to: '10.8.5'
+    here: 'false'
+    questions: ['anykey:made:18']
+  - about: 'on purpose: 10.4 to 10.8 have ANYKEY and not expressionForAnyKey, and a view doesn''t say which of the two made it, so it is taken here'
+    to: '10.8.5'
+    here: 'true'
+    questions: ['anykey:made:19']
+  - about: 'on purpose: 10.4 to 10.8 have ANYKEY and not expressionForAnyKey, and a view doesn''t say which of the two made it, so it is taken here'
+    from: '10.5.8'
+    to: '10.8.5'
+    here: raises
+    questions: ['sides:made-in:union:14', 'anykey:made:4', 'sides:made:minus:13', 'sides:made:intersect:13', 'sides:made-in:minus:13', 'anykey:made:16', 'sides:made:union:13', 'sides:made-in:intersect:13', 'sides:made:minus:14', 'sides:made-in:union:13', 'sides:made:intersect:14', 'sides:made-in:minus:14', 'sides:made:union:14', 'sides:made-in:intersect:14']
+  - about: 'on purpose: 10.5 has a & b, a | b and a ^ b as predicates of their own, with the operators 110 to 112, and no other release does; they are refused here'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: parse
+    questions: ['infix:format:0', 'infix:format:1', 'infix:format:2', 'infix:alone:0', 'infix:alone:1', 'infix:alone:2', 'infix:alone:3', 'infix:alone:4', 'infix:alone:5', 'infix:alone:6', 'infix:alone:7', 'infix:alone:8', 'infix:alone:12', 'infix:alone:13', 'infix:alone:14', 'infix:alone:15', 'infix:alone:16', 'infix:alone:17', 'infix:alone:18', 'infix:alone:19', 'infix:alone:20', 'infix:alone:21', 'infix:alone:22', 'infix:alone:23', 'infix:alone:24', 'infix:alone:25', 'infix:alone:26', 'infix:alone:27', 'infix:alone:28', 'infix:alone:29', 'infix:alone:30', 'infix:alone:33', 'infix:alone:34', 'infix:alone:35', 'infix:alone:36', 'infix:alone:38', 'infix:alone:39', 'infix:alone:40', 'infix:alone:41', 'infix:alone:42', 'infix:alone:45', 'infix:alone:46', 'infix:alone:48', 'infix:alone:49', 'infix:alone:50', 'infix:alone:51', 'infix:alone:55', 'infix:alone:56', 'infix:alone:57', 'infix:alone:58', 'infix:alone:59', 'infix:alone:52', 'infix:alone:31']
+  - about: 'on purpose: 10.6 to 10.10 have TERNARY and not expressionForConditional:trueExpression:falseExpression:, and a view doesn''t say which of the two made it, so it is taken here'
+    from: '10.6.8'
+    to: '10.10.5'
+    here: 'false'
+    questions: ['ternary:made:6', 'text:made:486', 'ternary:made:8', 'text:made:487', 'ternary:made:1', 'ternary:made:3', 'ternary:made:4', 'ternary:read-back']
+  - about: 'on purpose: 10.6 to 10.10 have TERNARY and not expressionForConditional:trueExpression:falseExpression:, and a view doesn''t say which of the two made it, so it is taken here'
+    from: '10.6.8'
+    to: '10.10.5'
+    here: 'true'
+    questions: ['ternary:made-of:3', 'ternary:made:7', 'ternary:made-of:4', 'ternary:made:0', 'ternary:made-of:5', 'ternary:made:9', 'ternary:made-of:6', 'ternary:made:2', 'ternary:made:10', 'ternary:made-of:7', 'ternary:made-of:8', 'ternary:made:5', 'ternary:made-of:2', 'ternary:made-of:0']
+  - about: 'on purpose: 10.6 to 10.10 have TERNARY and not expressionForConditional:trueExpression:falseExpression:, and a view doesn''t say which of the two made it, so it is taken here'
+    from: '10.6.8'
+    to: '10.10.5'
+    here: raises
+    questions: ['ternary:made-of:1']
+  - about: 'on purpose: 1000 is the operator TOKENMATCHES from 10.9, which isn''t in Apple''s headers; it is refused here (operator-type-unknown)'
+    from: '10.9.5'
+    here: refused
+    questions: ['text:operator:1000:0', 'text:modifier:1000:1:0', 'text:operator:1000:1', 'text:modifier:1000:1:5', 'text:operator:1000:2', 'text:modifier:1000:2:0', 'text:operator:1000:3', 'text:modifier:1000:2:5', 'text:operator:1000:4', 'text:modifier:1000:3:0', 'text:operator:1000:7', 'text:modifier:1000:3:5', 'text:operator:1000:8', 'text:operator:1000:15']
+  - about: 'on purpose: FUNCTION can call every method in NSPredicate; here it has the ones that a key path reads and that give an object (function-not-run)'
+    from: '10.5.8'
+    here: parse
+    questions: ['examples:couchbase-translates-to-the-json-query-where-regexp-like-e', 'examples:couchbase-issue-1668-function-with-regexp-like-expects-mar']
+  - about: 'on purpose: FUNCTION can call every method in NSPredicate; here it has the ones that a key path reads and that give an object (function-not-run)'
+    from: '10.5.8'
+    here: unsupported
+    questions: ['examples:thirdparty-entity-framework-translation-test-against-a-test-6', 'examples:thirdparty-entity-framework-translation-test-against-a-test-7', 'shape:150', 'text:made:270', 'text:made:308', 'text:made:346', 'text:made:384', 'text:made:251', 'text:made:289', 'text:made:365', 'text:made:403', 'text:format:66', 'text:expression:66', 'text:meaning:593', 'text:meaning:594', 'text:meaning:602', 'probe:method:precomposedStringWithCompatibilityMapping:number', 'probe:method:precomposedStringWithCompatibilityMapping:data', 'probe:method:nope:list', 'probe:method:format:10', 'probe:method:decomposedStringWithCanonicalMapping:null', 'probe:method:precomposedStringWithCompatibilityMapping:real', 'probe:method:precomposedStringWithCompatibilityMapping:date', 'probe:method:nope:one', 'probe:method:format:11', 'probe:method:decomposedStringWithCanonicalMapping:list', 'probe:method:precomposedStringWithCompatibilityMapping:truth', 'probe:method:nope:text', 'probe:method:nope:members', 'probe:method:decomposedStringWithCanonicalMapping:one', 'probe:method:nope:number', 'probe:method:nope:data', 'probe:method:decomposedStringWithCanonicalMapping:text', 'probe:method:decomposedStringWithCanonicalMapping:members', 'probe:method:precomposedStringWithCompatibilityMapping:null', 'probe:method:nope:real', 'probe:method:nope:date', 'probe:method:decomposedStringWithCanonicalMapping:number', 'probe:method:decomposedStringWithCanonicalMapping:data', 'probe:method:precomposedStringWithCompatibilityMapping:list', 'probe:method:nope:truth', 'probe:method:decomposedStringWithCanonicalMapping:real', 'probe:method:decomposedStringWithCanonicalMapping:date', 'probe:method:precomposedStringWithCompatibilityMapping:one', 'probe:method:format:16', 'probe:method:decomposedStringWithCanonicalMapping:truth', 'probe:method:precomposedStringWithCompatibilityMapping:text', 'probe:method:precomposedStringWithCompatibilityMapping:members', 'probe:method:nope:null']
+  - about: 'on purpose: FUNCTION can call every method in NSPredicate; here it has the ones that a key path reads and that give an object (function-not-run)'
+    from: '10.6.8'
+    here: unsupported
+    questions: ['text:made:327']
+  - about: 'on purpose: NSPredicate makes a comparison with a modifier that isn''t one of Apple''s, and raises when it evaluates it; it is refused here (modifier-unknown)'
+    here: refused
+    questions: ['text:modifier:3:3:0', 'text:modifier:4:3:0', 'text:modifier:9:3:0', 'text:modifier:3:3:5', 'text:modifier:4:3:5', 'text:modifier:9:3:5', 'text:modifier:2:3:0', 'text:modifier:7:3:0', 'text:modifier:8:3:0', 'text:modifier:2:3:5', 'text:modifier:7:3:5', 'text:modifier:8:3:5', 'text:modifier:1:3:0', 'text:modifier:6:3:0', 'text:modifier:1:3:5', 'text:modifier:6:3:5', 'built.yml:modifier-3', 'text:modifier:0:3:0', 'text:modifier:5:3:0', 'text:modifier:10:3:0', 'text:modifier:0:3:5', 'text:modifier:5:3:5', 'text:modifier:10:3:5']
+  - about: 'on purpose: NSPredicate makes a comparison with a modifier that isn''t one of Apple''s, and raises when it evaluates it; it is refused here (modifier-unknown)'
+    from: '10.5.8'
+    here: refused
+    questions: ['text:modifier:99:3:0', 'text:modifier:100:3:0', 'text:modifier:99:3:5', 'text:modifier:100:3:5']
+  - about: 'on purpose: a character by its name (\N{...}, \p{name=...}) would need the names of every character of Unicode; the pattern is an error here'
+    to: '10.5.8'
+    here: raises
+    questions: ['probe:pattern-n:name', 'probe:pattern-n:prop-name']
+  - about: 'on purpose: a character by its name (\N{...}, \p{name=...}) would need the names of every character of Unicode; the pattern is an error here'
+    here: raises
+    questions: ['probe:pattern:prop-name', 'probe:pattern-c:prop-name', 'probe:set:103:61', 'probe:set:103:62', 'probe:set:103:63', 'probe:set:103:77', 'probe:set:103:31', 'probe:set:103:2d', 'probe:set:103:26', 'probe:set:103:5e', 'probe:set:103:24', 'probe:set:103:7b', 'probe:set:103:20', 'probe:set:103:5c', 'probe:set:103:5d', 'probe:set:103:41', 'probe:set:103:a', 'probe:set:103:1']
+  - about: 'on purpose: a character by its name (\N{...}, \p{name=...}) would need the names of every character of Unicode; the pattern is an error here'
+    from: '10.7.5'
+    here: raises
+    questions: ['probe:pattern-n:name', 'probe:pattern-n:prop-name']
+  - about: 'on purpose: a compound predicate of a type that isn''t one of Apple''s is always false in NSPredicate; it is refused here (view-invalid)'
+    here: refused
+    questions: ['built.yml:compound-type-3', 'text:compound:249', 'text:compound:250', 'text:compound:252']
+  - about: 'on purpose: a compound predicate of a type that isn''t one of Apple''s is always false in NSPredicate; it is refused here (view-invalid)'
+    from: '10.5.8'
+    here: refused
+    questions: ['text:compound:251']
+  - about: 'on purpose: a date outside of the years 0000 to 9999 has no form in this library''s values, and raises here (date-out-of-range)'
+    from: 'iOS 17.5'
+    here: raises
+    questions: ['expressions.yml:date-before-0000', 'expressions.yml:date-out-of-range-in-a-list']
+  - about: 'on purpose: a date outside of the years 0000 to 9999, or that isn''t a number, has no form in this library''s values, and raises here (date-out-of-range)'
+    here: raises
+    questions: ['expressions.yml:date-in-10000', 'probe:cast-of-number:NSDate:argument:value:NaN', 'probe:cast-of-number:NSDate:key:value:NaN', 'probe:cast-of-number:NSDate:argument:value:Inf', 'probe:cast-of-number:NSDate:key:value:Inf', 'probe:cast-of-number:NSDate:argument:value:-Inf', 'probe:cast-of-number:NSDate:key:value:-Inf', 'probe:cast-of-number:NSDate:argument:value:1e300', 'probe:cast-of-number:NSDate:key:value:1e300', 'probe:cast-of-number:NSDate:argument:value:-1e300', 'probe:cast-of-number:NSDate:key:value:-1e300', 'probe:cast-of-number:NSDate:argument:value:1e127', 'probe:cast-of-number:NSDate:key:value:1e127', 'probe:cast-of-number:NSDate:argument:value:1e128', 'probe:cast-of-number:NSDate:key:value:1e128', 'probe:cast-of-number:NSDate:argument:value:1e17', 'probe:cast-of-number:NSDate:key:value:1e17', 'probe:cast-of-number:NSDate:argument:value:1e18', 'probe:cast-of-number:NSDate:key:value:1e18', 'probe:cast-of-number:NSDate:argument:value:1e19', 'probe:cast-of-number:NSDate:key:value:1e19', 'probe:cast-of-number:NSDate:argument:value:-1e19', 'probe:cast-of-number:NSDate:key:value:-1e19', 'probe:cast-of-number:NSDate:argument:value:1e20', 'probe:cast-of-number:NSDate:key:value:1e20']
+  - about: 'on purpose: a function with too few or too many arguments is an error here (when the predicate is read, or for none at all when it is evaluated), and the releases differ in what they do with one'
+    to: '10.4.11'
+    here: raises
+    questions: ['eval:114', 'eval:115', 'probe:function:median:none', 'probe:function:multiply:by:none', 'probe:function:divide:by:none', 'probe:function:modulus:by:none', 'probe:function:sqrt:none', 'probe:function:log:none', 'probe:function:ln:none', 'probe:function:raise:toPower:none', 'probe:function:exp:none', 'probe:function:floor:none', 'probe:function:ceiling:none', 'probe:function:abs:none', 'probe:function:trunc:none']
+  - about: 'on purpose: a function with too few or too many arguments is an error here (when the predicate is read, or for none at all when it is evaluated), and the releases differ in what they do with one'
+    here: parse
+    questions: ['parse:65']
+  - about: 'on purpose: a function with too few or too many arguments is an error here (when the predicate is read, or for none at all when it is evaluated), and the releases differ in what they do with one'
+    from: '10.5.8'
+    to: '10.6.8'
+    here: crash
+    questions: ['probe:function:raise:toPower:none']
+  - about: 'on purpose: a function with too few or too many arguments is an error here (when the predicate is read, or for none at all when it is evaluated), and the releases differ in what they do with one'
+    from: '10.7.5'
+    to: '10.7.5'
+    here: raises
+    questions: ['eval:114', 'probe:function:sqrt:none', 'probe:function:log:none', 'probe:function:ln:none', 'probe:function:raise:toPower:none', 'probe:function:exp:none', 'probe:function:floor:none', 'probe:function:ceiling:none', 'probe:function:trunc:none']
+  - about: 'on purpose: a function with too few or too many arguments is an error here (when the predicate is read, or for none at all when it is evaluated), and the releases differ in what they do with one'
+    from: '10.9.5'
+    to: '10.9.5'
+    here: raises
+    questions: ['eval:114', 'probe:function:sqrt:none', 'probe:function:log:none', 'probe:function:ln:none', 'probe:function:raise:toPower:none', 'probe:function:exp:none', 'probe:function:floor:none', 'probe:function:ceiling:none', 'probe:function:trunc:none']
+  - about: 'on purpose: a text is cast to a date by reading it as natural language, in the time zone and language of the machine; it raises here (cast-date-text)'
+    here: raises
+    questions: ['probe:cast:NSDate:text', 'probe:cast:NSDate:digits', 'probe:cast:NSDate:constant:text', 'probe:cast:NSDate:constant:digits', 'probe:cast-value:18', 'text:made:244']
+  - about: 'on purpose: a variable whose name isn''t a word can''t be written in a format, and is refused here (view-not-modelled)'
+    here: unsupported
+    questions: ['text:variable:2', 'text:variable:10', 'text:variable:3', 'text:variable:4', 'text:variable:12', 'text:variable:5', 'built.yml:variable-that-isnt-a-word', 'text:variable:7', 'text:variable:8']
+  - about: 'on purpose: a variable whose name isn''t a word can''t be written in a format, and is refused here (view-not-modelled)'
+    from: '10.5.8'
+    here: unsupported
+    questions: ['text:made:470', 'text:made:478', 'text:made:471', 'text:made:472', 'text:made:480', 'text:made:473', 'text:made:475', 'text:made:476']
+  - about: 'on purpose: an option that isn''t one of Apple''s changes nothing in NSPredicate; it is refused here (options-not-modelled)'
+    here: unsupported
+    questions: ['text:operator:4:16', 'text:operator:99:16', 'text:operator:100:16', 'text:operator:4:4096', 'text:operator:99:4096', 'text:operator:100:4096', 'text:operator:8:16', 'text:operator:8:4096', 'built.yml:options-4096']
+  - about: 'on purpose: the description of a set with more than one item is in the order of a hash table, and on 10.4 the one of any set begins with where it is in memory; casting it to NSString is an error here (cast-description)'
+    to: '10.4.11'
+    here: raises
+    questions: ['probe:described:set-text', 'probe:described:with-empty-set', 'probe:described:set-list:end', 'probe:described:set-list', 'probe:described:with-nested-set', 'probe:described:set-one:end', 'probe:described:set-one', 'probe:described:set-none:end', 'probe:described:set-none', 'probe:described:with-set', 'probe:described:dictionary-set', 'probe:described:set-text:end', 'probe:inside-lines:long-set:list', 'probe:set-in-set:three', 'probe:set-in-set:null', 'probe:set-in-set:dictionary', 'probe:set-in-set:in-list', 'probe:set-in-set:in-dictionary-in-list', 'probe:set-in-set:one-in-dictionary-in-list', 'probe:set-in-set:one:digits', 'probe:set-in-set:one:data', 'probe:set-in-set:one:accent', 'probe:inside-lines:long-set:dictionary', 'probe:set-in-set:one-in-list:digits', 'probe:set-in-set:one-in-list:data', 'probe:set-in-set:one-in-list:accent', 'probe:one-line:set', 'probe:inside-lines:long-set:in-list', 'probe:set-in-set:four', 'probe:set-in-set:list-inside', 'probe:set-in-set:dictionary-with-set', 'probe:set-in-set:in-list-of-two', 'probe:set-in-set:three-in-list', 'probe:set-in-set:one-in-dictionary-in-dictionary', 'probe:set-in-set:one:negative', 'probe:set-in-set:one:date', 'probe:one-line:set:number', 'probe:inside-lines:long-set:in-lists', 'probe:set-in-set:one-in-list:negative', 'probe:set-in-set:one-in-list:date', 'probe:inside-lines:long-set:in-dictionary', 'probe:set-in-set:set', 'probe:set-in-set:text', 'probe:set-in-set:empty-list-inside', 'probe:set-in-set:list-between', 'probe:set-in-set:in-lists', 'probe:set-in-set:one-in-lists', 'probe:set-in-set:long', 'probe:set-in-set:one:truth', 'probe:set-in-set:one:empty', 'probe:inside-lines:long-set:list-in-list', 'probe:set-in-set:one-in-list:truth', 'probe:set-in-set:one-in-list:empty', 'probe:inside-lines:list-in-set:which', 'probe:inside-lines:long-set:list-in-set', 'probe:set-in-set:empty', 'probe:set-in-set:real', 'probe:set-in-set:dictionary-inside', 'probe:set-in-set:lists-between', 'probe:set-in-set:in-dictionary', 'probe:set-in-set:one-in-list-in-dictionary', 'probe:set-in-set:one:real', 'probe:set-in-set:one:null', 'probe:set-in-set:one:word', 'probe:inside-lines:list-in-set:number', 'probe:set-in-set:one-in-list:real', 'probe:set-in-set:one-in-list:null', 'probe:set-in-set:one-in-list:word']
+  - about: 'on purpose: the description of a set with more than one item is in the order of a hash table, and on 10.4 the one of any set begins with where it is in memory; casting it to NSString is an error here (cast-description)'
+    from: '10.5.8'
+    here: raises
+    questions: ['probe:described:expression:9']
+  - about: 'on purpose: this library stops at 256 levels of nesting (nesting-too-deep), so that the deepest predicate it accepts fits a small stack'
+    here: unsupported
+    questions: ['parse:deep-parens', 'parse:too-deep-tree-0', 'parse:too-deep-tree-1', 'parse:too-deep-tree-2', 'parse:too-deep-tree-3', 'parse:too-deep-tree-4', 'parse:too-deep-tree-5', 'parse:too-deep-tree-6', 'text:large:right']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    to: '10.4.11'
+    here: another value
+    questions: ['set:expression:147', 'probe:items:7:set-texts', 'probe:items:0:set-texts', 'probe:items:5:set-texts', 'probe:items:6:set-texts']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    to: '10.5.8'
+    here: another value
+    questions: ['set:equal-items:distinct:7', 'set:equal-items:distinct:2']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    here: another value
+    questions: ['join:1:19:3', 'join:1:8:0', 'join:expression:29', 'set:equal-items:distinct:12', 'join:1:18:3']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: another value
+    questions: ['join:1:8:1', 'join:1:8:3']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    from: '10.5.8'
+    to: '10.6.8'
+    here: another value
+    questions: ['set:equal-items:distinct:19', 'join:5:0:1']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    from: '10.5.8'
+    here: another value
+    questions: ['set:expression:153', 'join:1:17:3', 'join:3:0:1', 'join:expression:6', 'join:2:0:2', 'join:3:0:2', 'join:4:0:2', 'join:5:0:2', 'join:expression:32', 'probe:items:distinctUnionOfObjects:number', 'probe:items:unionOfArrays:sets-of-three', 'probe:items:distinctUnionOfArrays:sets-of-three', 'probe:items:unionOfSets:sets-of-three', 'probe:items:distinctUnionOfSets:sets-of-three', 'probe:items:0:set-three']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    from: '10.5.8'
+    here: 'true'
+    questions: ['key:65', 'probe:items:format:4']
+  - about: 'the items of a set are in the order of a hash table in NSPredicate, which [FIRST], [LAST], the list of a SUBQUERY and what a distinct union operator makes of a list follow; here they are in an order by value (docs/differences.md)'
+    from: '10.6.8'
+    here: another value
+    questions: ['set:expression:124', 'set:expression:125', 'join:1:0:2', 'join:3:19:3', 'sides:expression:67', 'join:expression:20', 'join:1:0:1', 'probe:items:5:set-three', 'probe:items:6:set-three', 'probe:items:7:set-three']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    to: '10.4.11'
+    here: another value
+    questions: ['probe:items:1:dictionary-two', 'probe:items:2:dictionary-two', 'probe:items:6:dictionary-with-first', 'probe:items:7:dictionary-with-first', 'probe:items:6:dictionary-two', 'probe:items:7:dictionary-two', 'probe:items:1:dictionary-with-first', 'probe:items:1:dictionary-same', 'probe:items:2:dictionary-with-first']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['key:93']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    here: another value
+    questions: ['text:meaning:370', 'index:expression:94', 'probe:items:distinctUnionOfObjects:one-key-each']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: another value
+    questions: ['index:expression:112', 'probe:items:6:dictionary-three', 'probe:items:7:dictionary-three', 'probe:items:1:dictionary-three', 'probe:items:2:dictionary-three']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    from: '10.5.8'
+    to: '10.6.8'
+    here: another value
+    questions: ['probe:items:distinctUnionOfSets:one-key-each']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: another value
+    questions: ['probe:items:distinctUnionOfSets:with-set', 'probe:items:distinctUnionOfSets:with-list']
+  - about: 'the keys and the values of a dictionary are in the order of a hash table in NSPredicate, which @allKeys, @allValues, [FIRST], [LAST] and the union operators follow; here they are in the order of the keys (docs/differences.md)'
+    from: '10.8.5'
+    here: another value
+    questions: ['probe:items:distinctUnionOfArrays:one-key-each', 'probe:items:distinctUnionOfArrays:with-set', 'probe:items:distinctUnionOfArrays:with-list']
+  - about: 'the recorder put this in parentheses on 10.4, which has no expressionWithFormat:, and ANYKEY can''t be in any'
+    to: '10.4.11'
+    here: raises
+    questions: ['text:expression:124', 'anykey:expression:0', 'anykey:expression-without-an-object:0', 'anykey:expression:2', 'anykey:expression-without-an-object:2']
+  - about: 'the self of a collection operator (@sum.self, @max.self) isn''t a key: it is read from what comes before the operator, which raises for an empty collection or NSNull; this library answers as with a key'
+    to: '10.4.11'
+    here: 'true'
+    questions: ['probe:nil:4']
+  - about: 'the value is one of the symbols FIRST, LAST and SIZE, or has one in it, which no value here is (value-is-symbol)'
+    here: unsupported
+    questions: ['text:meaning:183', 'text:meaning:185', 'text:meaning:186', 'text:meaning:187', 'text:meaning:202', 'text:meaning:308', 'text:meaning:355', 'text:meaning:356', 'text:meaning:403', 'text:meaning:482', 'expressions.yml:symbol', 'expressions.yml:symbol-in-a-list', 'expressions.yml:symbol-from-a-function']
+  - about: 'the value is one of the symbols FIRST, LAST and SIZE, or has one in it, which no value here is (value-is-symbol)'
+    from: '10.6.8'
+    here: unsupported
+    questions: ['text:meaning:399']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    to: '10.4.11'
+    here: 'false'
+    questions: ['patterns:101:115', 'patterns:101:487', 'patterns:101:850', 'patterns:101:2266']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['patterns:101:637', 'patterns:101:994', 'patterns:101:1069', 'patterns:101:2202']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['eval:550', 'probe:pattern:octal', 'probe:pattern-n:octal', 'probe:pattern:octal-short', 'probe:pattern-c:octal-short', 'probe:pattern-n:octal-short']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['patterns:101:324', 'patterns:101:730', 'patterns:101:1486', 'patterns:101:1672']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: raises
+    questions: ['patterns:101:600']
+  - about: 'up to 10.5, an octal escape in a pattern (\0101) reads what follows it wrongly, and can end the process; this library reads it as newer releases do'
+    from: '10.6.8'
+    to: '10.6.8'
+    here: 'false'
+    questions: ['patterns:101:1843']
+  - about: 'which characters a joiner or a sign of an Indic script keeps together in a search changed with the versions of Foundation; this library has the main rules'
+    from: '10.14.6'
+    to: '11.7.11'
+    here: 'false'
+    questions: ['probe:whole:CONTAINS:83', 'probe:whole:CONTAINS-c:83']
+  - about: 'which marks [d] removes for LIKE and MATCHES up to 10.5 is not the rule of BEGINSWITH, CONTAINS and ENDSWITH: a short list, of which only part was recorded; this library removes the marks newer releases do. The same releases match [c] with a non-ASCII text differently at its end'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['eval:618', 'eval:670', 'patterns:101:1129', 'patterns:101:1818', 'probe:mark-first:300', 'probe:mark-first:301', 'probe:mark-first:323', 'probe:mark-first:327', 'probe:mark-first:345', 'probe:mark-first:483', 'probe:mark-first:591', 'probe:mark-first:5b0', 'probe:mark-first:64b', 'probe:mark-first:651', 'probe:mark-first:93c', 'probe:mark-first:e48', 'probe:mark-first:302a', 'probe:mark-first:fe20']
+  - about: 'which marks [d] removes for LIKE and MATCHES up to 10.5 is not the rule of BEGINSWITH, CONTAINS and ENDSWITH: a short list, of which only part was recorded; this library removes the marks newer releases do. The same releases match [c] with a non-ASCII text differently at its end'
+    to: '10.5.8'
+    here: raises
+    questions: ['patterns:101:1114']
+  - about: 'which marks [d] removes for LIKE and MATCHES up to 10.5 is not the rule of BEGINSWITH, CONTAINS and ENDSWITH: a short list, of which only part was recorded; this library removes the marks newer releases do. The same releases match [c] with a non-ASCII text differently at its end'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['eval:614', 'eval:619', 'eval:668', 'eval:671', 'patterns:101:1139', 'probe:mark:MATCHES-d:338', 'probe:mark:LIKE-cd:338', 'probe:mark-in-pattern:338', 'probe:mark:LIKE-cd:345', 'probe:mark:MATCHES-d:34f', 'probe:mark:LIKE-cd:34f', 'probe:mark-in-pattern:34f', 'probe:mark:MATCHES-d:489', 'probe:mark:LIKE-cd:489', 'probe:mark-in-pattern:489', 'probe:mark:MATCHES-d:670', 'probe:mark:LIKE-cd:670', 'probe:mark-in-pattern:670', 'probe:mark:MATCHES-d:6d6', 'probe:mark:LIKE-cd:6d6', 'probe:mark-in-pattern:6d6', 'probe:mark:MATCHES-d:94d', 'probe:mark:LIKE-cd:94d', 'probe:mark-in-pattern:94d', 'probe:mark:MATCHES-d:e31', 'probe:mark:LIKE-cd:e31', 'probe:mark-in-pattern:e31', 'probe:mark:MATCHES-d:f71', 'probe:mark:LIKE-cd:f71', 'probe:mark-in-pattern:f71', 'probe:mark:MATCHES-d:1dc0', 'probe:mark:LIKE-cd:1dc0', 'probe:mark-in-pattern:1dc0', 'probe:mark:MATCHES-d:20d0', 'probe:mark:LIKE-cd:20d0', 'probe:mark-in-pattern:20d0', 'probe:mark:MATCHES-d:20dd', 'probe:mark:LIKE-cd:20dd', 'probe:mark-in-pattern:20dd', 'probe:mark:MATCHES-d:20e3', 'probe:mark:LIKE-cd:20e3', 'probe:mark-in-pattern:20e3', 'probe:mark:MATCHES-d:3099', 'probe:mark:LIKE-cd:3099', 'probe:mark-in-pattern:3099', 'probe:mark:MATCHES-d:1d165', 'probe:mark:LIKE-cd:1d165', 'probe:mark-in-pattern:1d165', 'probe:mark:MATCHES-d:180b', 'probe:mark:LIKE-cd:180b', 'probe:mark-in-pattern:180b', 'probe:mark:MATCHES-d:200c', 'probe:mark:LIKE-cd:200c', 'probe:mark-in-pattern:200c', 'probe:mark:MATCHES-d:200d', 'probe:mark:LIKE-cd:200d', 'probe:mark-in-pattern:200d', 'probe:mark:MATCHES-d:fe00', 'probe:mark:LIKE-cd:fe00', 'probe:mark-in-pattern:fe00', 'probe:mark:MATCHES-d:fe0f', 'probe:mark:LIKE-cd:fe0f', 'probe:mark-in-pattern:fe0f', 'probe:mark:MATCHES-d:e0100', 'probe:mark:LIKE-cd:e0100', 'probe:mark-in-pattern:e0100']
+  - about: 'which marks [d] removes for LIKE and MATCHES up to 10.5 is not the rule of BEGINSWITH, CONTAINS and ENDSWITH: a short list, of which only part was recorded; this library removes the marks newer releases do. The same releases match [c] with a non-ASCII text differently at its end'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['patterns:101:1209']
+  - about: 'which marks [d] removes for LIKE and MATCHES up to 10.5 is not the rule of BEGINSWITH, CONTAINS and ENDSWITH: a short list, of which only part was recorded; this library removes the marks newer releases do. The same releases match [c] with a non-ASCII text differently at its end'
+    from: '10.5.8'
+    to: '10.5.8'
+    here: 'true'
+    questions: ['eval:662', 'patterns:101:1202']
+  - about: 'with [d], 10.4 and 10.5 find क〮 at the end of क〮क, as if the Hangul tone mark weren''t in the pattern'
+    to: '10.5.8'
+    here: 'false'
+    questions: ['probe:sign:end-marks:302e', 'probe:sign:end-marks:302f']
+  - about: 'with (?w), \b ends a word at a colon in Apple''s rules from ICU 57, which those of macOS 26.4 and iOS 26.5 left out; the sources of macOS 26.5 have it again, so it is so here for all of macOS 26'
+    from: 'iOS 26.5'
+    to: 'iOS 26.5'
+    here: another value
+    questions: ['probe:word-boundary:three:2', 'probe:word-boundary:three:3', 'probe:word-boundary:three:4']
+  - about: 'known limit: with (?w), \b ends a word in Thai, Chinese and Japanese where ICU finds it in a dictionary, which isn''t here'
+    here: another value
+    questions: ['probe:word-boundary:two:1', 'probe:word-boundary:two:2']
+  - about: '==[d] ignores the mark of ｶﾞ next to ｶ but not next to カ; this library compares both with the mark, as it does for カ'
+    from: '10.7.5'
+    here: another value
+    questions: ['probe:width:equal-d:18', 'probe:width:equal-cd:18']

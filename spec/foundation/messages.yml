@@ -1,0 +1,619 @@
+# Every message about a predicate, by stable code. See README.md in this directory for the kinds and the placeholder rules.
+#
+# level: what the library makes of the code, error or warning. Every code but a fragment has one, and `spec-tool codes` refuses one without.
+#
+# kind: syntax (the predicate doesn't parse), evaluation (an error while evaluating a comparison), fragment (a piece of another message), release (choosing the macOS release to behave as), request (a request to the JSON entry point, or a compiled predicate's encoding, that can't be read), foundation (why a regular expression or a comparison of strings has no answer), internal (a bug in this library: an operator it doesn't know, or a panic caught at the JSON entry point).
+messages:
+  # Syntax errors: lexer
+  - code: unclosed-string
+    kind: syntax
+    level: error
+    text: 'string literal is not closed'
+  - code: reserved-word
+    kind: syntax
+    level: error
+    text: '{word} uses a reserved word of NSPredicate, which can''t follow $ or @ (write the key path with # before it, such as #first)'
+  - code: string-line-break
+    kind: syntax
+    level: error
+    text: 'a string literal can''t hold a line break in NSPredicate; write \n'
+  - code: string-octal-escape
+    kind: syntax
+    level: error
+    text: 'a backslash and a digit in a string needs three octal digits, such as \101 for A (\0 alone is a syntax error in NSPredicate)'
+  - code: number-trailing-dot
+    kind: syntax
+    level: error
+    text: 'a number can''t end with a dot; NSPredicate doesn''t parse it'
+  - code: variable-without-name
+    kind: syntax
+    level: error
+    text: 'a $ must be followed by a variable name'
+  - code: at-without-name
+    kind: syntax
+    level: error
+    text: 'an @ must be followed by a name'
+  - code: non-ascii-character
+    kind: syntax
+    level: error
+    text: 'unexpected character {char:qr}; NSPredicate doesn''t parse it here'
+  - code: format-specifier
+    kind: syntax
+    level: error
+    text: 'a % format specifier with no argument left to fill it; NSPredicate fills each one from the arguments of the format string, in order'
+  - code: format-argument-kind
+    kind: syntax
+    level: error
+    text: '{spec} needs a {want} argument'
+  - code: format-specifier-unsupported
+    kind: syntax
+    level: error
+    text: '{spec} isn''t a format specifier NSPredicate takes; it takes %K for a key path, %@ or a plain printf letter such as %d, %ld or %f for a value, and %% for a %'
+  - code: unexpected-character
+    kind: syntax
+    level: error
+    text: 'unexpected character {char:qr}'
+
+  # Syntax errors: parser
+  - code: expected-end
+    kind: syntax
+    level: error
+    text: 'expected the end of the predicate, found {found}'
+  - code: unclosed-parenthesis
+    kind: syntax
+    level: error
+    text: 'expected ) to close the ( at character {open}, found {found}'
+  - code: expected-comparison-operator
+    kind: syntax
+    level: error
+    text: 'expected a comparison operator (==, !=, <, >, BEGINSWITH, ENDSWITH, CONTAINS, LIKE, MATCHES, IN, BETWEEN, UTI-EQUALS), found {found}'
+  - code: operator-takes-no-options
+    kind: syntax
+    level: error
+    text: '{op} takes no options in brackets; NSPredicate raises an exception for them'
+  - code: expected-key
+    kind: syntax
+    level: error
+    text: 'expected a key after the dot, found {found}'
+  - code: unclosed-subscript
+    kind: syntax
+    level: error
+    text: 'expected ], found {found}'
+  - code: not-a-number
+    kind: syntax
+    level: error
+    text: '{text:q} is not a number'
+  - code: needs-arguments
+    kind: syntax
+    level: error
+    text: '{name} needs its arguments in parentheses'
+  - code: keyword-not-value
+    kind: syntax
+    level: error
+    text: 'expected a value, found the keyword {found} (write # before it for the key with that name)'
+  - code: expected-value
+    kind: syntax
+    level: error
+    text: 'expected a value, found {found}'
+  - code: unclosed-list
+    kind: syntax
+    level: error
+    text: 'expected } to close the list, found {found}'
+  - code: unclosed-call
+    kind: syntax
+    level: error
+    text: 'expected ) to close {name}(, found {found}'
+  - code: ternary-form
+    kind: syntax
+    level: error
+    text: 'TERNARY takes a predicate and two expressions, as in TERNARY(a == 1, 2, 3)'
+  - code: cast-arguments
+    kind: syntax
+    level: error
+    text: 'CAST needs two arguments, a value and a class name such as ''NSNumber''; NSPredicate doesn''t parse it otherwise'
+  - code: cast-constant
+    kind: syntax
+    level: error
+    text: '{reason}. NSPredicate casts a constant while it parses, so it doesn''t parse this'
+  - code: function-call-arguments
+    kind: syntax
+    level: error
+    text: 'FUNCTION needs a target and a selector string, such as FUNCTION(x, ''uppercaseString''); NSPredicate doesn''t parse it otherwise'
+  - code: unknown-function
+    kind: syntax
+    level: error
+    text: '{name} is not an NSExpression function; NSPredicate doesn''t parse it'
+  - code: function-argument-count
+    kind: syntax
+    level: error
+    text: '{name} takes {count} argument(s), not {got}'
+  - code: function-call-argument-count
+    kind: syntax
+    level: error
+    text: 'FUNCTION passes {got} argument(s) to {selector:q}, which takes {count}'
+  - code: function-call-method-refused
+    kind: syntax
+    level: error
+    text: 'FUNCTION can''t call {selector:q}, which returns or takes something that isn''t an object, or manages memory'
+  - code: cast-extra-arguments
+    kind: syntax
+    level: error
+    text: 'CAST takes a value and a class name, not {got} arguments'
+  - code: subquery-expected-parenthesis
+    kind: syntax
+    level: error
+    text: 'expected ( after SUBQUERY, found {found}'
+  - code: subquery-expected-comma
+    kind: syntax
+    level: error
+    text: 'expected , after the SUBQUERY collection, found {found}'
+  - code: subquery-expected-variable
+    kind: syntax
+    level: error
+    text: 'expected a $variable as the second SUBQUERY argument, found {found}'
+  - code: subquery-expected-comma-after-variable
+    kind: syntax
+    level: error
+    text: 'expected , after the SUBQUERY variable, found {found}'
+  - code: unclosed-subquery
+    kind: syntax
+    level: error
+    text: 'expected ) to close SUBQUERY, found {found}'
+  - code: nesting-too-deep
+    kind: syntax
+    level: error
+    text: 'the predicate is nested too deeply: its tree is more than {max} levels high, counting one level for each parenthesized predicate, NOT, operator, key or subscript, two for a parenthesized expression, a list or a minus sign, three for a function call and four for a SUBQUERY'
+
+  # How a syntax error names the token it found ({found} above)
+  - code: token-end
+    kind: fragment
+    text: 'end of predicate'
+  - code: token-string
+    kind: fragment
+    text: 'string {text:q}'
+  - code: token
+    kind: fragment
+    text: '{text:q}'
+
+  # A fragment used in other messages
+  - code: did-you-mean
+    kind: fragment
+    text: '; did you mean {name:q}?'
+
+  # Evaluation errors (a comparison that errors is false, and NSPredicate raises an exception)
+  - code: variable-not-bound
+    kind: evaluation
+    level: error
+    text: '${name} has no value: it isn''t among the variables passed in, and no SUBQUERY binds it'
+  - code: now-not-supplied
+    kind: evaluation
+    level: error
+    text: 'now() and timeIntervalSinceNow need the current time passed in, because there is no system clock here'
+  - code: random-not-supplied
+    kind: evaluation
+    level: error
+    text: 'random() and randomn: need a seed for their numbers passed in as random, because the system has none here'
+  - code: aggregate-without-key
+    kind: evaluation
+    level: error
+    text: '{op} needs a key after it, such as {op}.uid'
+  - code: collection-operator-unknown
+    kind: evaluation
+    level: error
+    text: 'unknown collection operator {op}'
+  - code: union-operator-needs-list
+    kind: evaluation
+    level: error
+    text: '{op} needs a list and not a set, which only the distinct ones take'
+  - code: collection-method-not-last
+    kind: evaluation
+    level: error
+    text: '{op} has to be the last key of a key path. Put the path up to it in parentheses to read more of what it gives'
+  - code: union-operator-value
+    kind: evaluation
+    level: error
+    text: '{op} can''t join a value of the type {type}'
+  - code: subquery-needs-collection
+    kind: evaluation
+    level: error
+    text: 'SUBQUERY needs a collection, got {type}'
+  - code: key-of-value
+    kind: evaluation
+    level: error
+    text: 'can''t read key {key:q} from a {type}'
+  - code: value-not-readable
+    kind: evaluation
+    level: error
+    text: 'can''t use {using} with {value}, which has a value of type {type} that this library can''t read'
+  - code: count-needs-collection
+    kind: evaluation
+    level: error
+    text: '@count needs a collection, got {type}'
+  - code: aggregate-needs-collection
+    kind: evaluation
+    level: error
+    text: '{op} needs a collection, got {type}'
+  - code: set-operator-needs-collection
+    kind: evaluation
+    level: error
+    text: '{op} needs a collection on the {side}, got {type}'
+  - code: aggregate-needs-numbers
+    kind: evaluation
+    level: error
+    text: '{op} needs numbers, got {type}'
+  - code: position-needs-collection
+    kind: evaluation
+    level: error
+    text: '[{position}] needs a collection, got {type}'
+  - code: subscript-by-key-path
+    kind: evaluation
+    level: error
+    text: '[{name}] is an item by the value of {name}, which isn''t a number here, so there is no such item of a {type} (a modifier goes right after the operator)'
+  - code: key-path-not-text
+    kind: evaluation
+    level: error
+    text: 'the value of {name} is read as a key path here, so it has to be text, and it is a {type}'
+  - code: date-out-of-range
+    kind: evaluation
+    level: error
+    text: 'the value has a date outside of the years 0000 to 9999, and this library can only give you those'
+  - code: word-not-a-key
+    kind: evaluation
+    level: error
+    text: '{name} isn''t a key in NSPredicate, which reads the word as a symbol or a constant and raises an exception here; write # before it for the key with that name'
+  - code: value-is-symbol
+    kind: evaluation
+    level: error
+    text: '{name} is a symbol in NSPredicate and not a key, and this library has no value for it; write # before it for the key with that name'
+  - code: subscript-of-nil
+    kind: evaluation
+    level: error
+    text: '[{key}] of nil raises an exception in NSPredicate'
+  - code: subscript-symbolic
+    kind: evaluation
+    level: error
+    text: '[{key:q}] on a collection is a position NSPredicate doesn''t know (it raises an exception); a collection takes a number, FIRST, LAST or SIZE'
+  - code: index-needs-collection
+    kind: evaluation
+    level: error
+    text: 'an index needs a collection, got {type}'
+  - code: assigned-nil
+    kind: evaluation
+    level: error
+    text: '${name} := has a nil to its right, for which NSPredicate raises'
+  - code: value-too-large
+    kind: evaluation
+    level: error
+    text: 'the value of ${name} is too large or nests too deep: what := gives and the items that a predicate makes for a SUBQUERY can take up to 32 MiB in this library, with the copies that a comparison makes of them, and nest 128 levels'
+  - code: any-key
+    kind: evaluation
+    level: error
+    text: 'ANYKEY is for searches with Spotlight, and NSPredicate raises where one is evaluated in memory'
+  - code: index-out-of-range
+    kind: evaluation
+    level: error
+    text: 'index {index} is out of range ({count} items)'
+  - code: qualifier-needs-collection
+    kind: evaluation
+    level: error
+    text: '{qual} needs a collection on the left, got {type}'
+  - code: between-needs-pair
+    kind: evaluation
+    level: error
+    text: 'BETWEEN needs a list of two values on the right, such as {1, 5}'
+  - code: string-operator-types
+    kind: evaluation
+    level: error
+    text: '{op} compares strings, got {left} and {right}'
+  - code: matches-pattern-invalid
+    kind: evaluation
+    level: error
+    text: 'MATCHES pattern doesn''t compile: {error}'
+  - code: matches-stack-overflow
+    kind: evaluation
+    level: error
+    text: 'MATCHES needs more memory for this string than it may use, as in NSPredicate, which raises an exception: {error}'
+  - code: contains-needs-string
+    kind: evaluation
+    level: error
+    text: 'CONTAINS on a string needs a string on the right, got {type}'
+  - code: contains-needs-collection
+    kind: evaluation
+    level: error
+    text: 'CONTAINS needs a string or a collection on the left, got {type}'
+  - code: in-needs-string
+    kind: evaluation
+    level: error
+    text: 'IN with a string on the right needs a string on the left, got {type}'
+  - code: in-needs-collection
+    kind: evaluation
+    level: error
+    text: 'IN needs a collection or a string on the right, got {type}'
+  - code: order-number
+    kind: evaluation
+    level: error
+    text: 'can''t order a number against a {type}'
+  - code: order-string
+    kind: evaluation
+    level: error
+    text: 'can''t order a string against a {type}'
+  - code: order-date
+    kind: evaluation
+    level: error
+    text: 'can''t order a date against a {type}'
+  - code: order-unordered
+    kind: evaluation
+    level: error
+    text: 'can''t order a {type}'
+  - code: arithmetic-with-nil
+    kind: evaluation
+    level: error
+    text: 'arithmetic with nil raises an exception in NSPredicate'
+  - code: arithmetic-types
+    kind: evaluation
+    level: error
+    text: 'arithmetic needs numbers, got {left} and {right} (NSPredicate raises an exception)'
+  - code: function-arguments
+    kind: evaluation
+    level: error
+    text: '{name} takes {count} argument(s), got {got}'
+  - code: function-no-method
+    kind: evaluation
+    level: error
+    text: 'FUNCTION calls the method {selector:q}, which a {type} doesn''t have'
+  - code: function-not-run
+    kind: evaluation
+    level: error
+    text: 'FUNCTION calls the method {selector:q} on its target; this library doesn''t run it'
+  - code: distinct-in-memory
+    kind: evaluation
+    level: error
+    text: 'distinct: only works in a Core Data store, and raises an exception in NSPredicate here'
+  - code: function-needs-collection
+    kind: evaluation
+    level: error
+    text: '{name} needs a collection, got {type}'
+  - code: function-empty-collection
+    kind: evaluation
+    level: error
+    text: '{name} of an empty collection raises an exception in NSPredicate'
+  - code: arithmetic-boolean
+    kind: evaluation
+    level: error
+    text: '{name} with a boolean raises an exception in NSPredicate (its decimal arithmetic doesn''t take booleans)'
+  - code: null-element
+    kind: evaluation
+    level: error
+    text: 'a nil item in a collection is NSNull, and {op} with it raises an exception in NSPredicate'
+  - code: average-not-a-number
+    kind: evaluation
+    level: error
+    text: '{op} of values whose sum isn''t a number, or is too large or too small for NSDecimalNumber, raises an exception in NSPredicate'
+  - code: like-trailing-backslash
+    kind: evaluation
+    level: error
+    text: 'a LIKE pattern can''t end in a backslash, which escapes the character after it (NSPredicate raises an exception)'
+  - code: function-needs-numbers
+    kind: evaluation
+    level: error
+    text: '{name} needs numbers, got {type}'
+  - code: modulus-arguments
+    kind: evaluation
+    level: error
+    text: 'modulus:by: needs two numbers'
+  - code: function-needs-number
+    kind: evaluation
+    level: error
+    text: '{name} needs a number, got {type}'
+  - code: function-needs-string
+    kind: evaluation
+    level: error
+    text: '{name} needs a string, got {type}'
+  - code: function-not-evaluated
+    kind: evaluation
+    level: error
+    text: 'this library doesn''t evaluate the function {name}'
+  - code: cast-nil
+    kind: evaluation
+    level: error
+    text: 'NSPredicate can''t cast nil into {target}'
+  - code: cast-unknown-target
+    kind: evaluation
+    level: error
+    text: 'NSPredicate can''t cast to {target:q}'
+  - code: cast-date-text
+    kind: evaluation
+    level: error
+    text: 'only text such as 2001-01-02 03:04:05 +0000 is cast to a date, not {value}. NSPredicate reads it as a date written in English'
+  - code: cast-not-evaluated
+    kind: evaluation
+    level: error
+    text: 'casting to {target} isn''t supported'
+  - code: cast-description
+    kind: evaluation
+    level: error
+    text: 'casting a set with more than one item to NSString isn''t supported, nor a collection with one in it. NSPredicate gives a description, which has the items in the order of a hash table. On 10.4 it has the address of the set too, so there no set works'
+  - code: description-too-large
+    kind: evaluation
+    level: error
+    text: 'this text is too large: what a comparison makes of lists, sets and dictionaries with CAST to NSString and description can take up to 32 MiB in this library, together with what := gives and the items that a predicate makes for a SUBQUERY'
+
+  - code: cast-impossible
+    kind: evaluation
+    level: error
+    text: 'NSPredicate doesn''t know how to cast {value} into {target}'
+  - code: internal-error
+    kind: internal
+    level: error
+    text: '{detail}'
+  # Behaving as a macOS release (release: choosing it; the evaluation errors are what that release does)
+  - code: release-invalid
+    kind: release
+    level: error
+    text: '{requested:q} isn''t a macOS release: give a version (27.2.1, or 27 for the newest stable 27.x), a build (26B131) or both (27.2.1-26B131)'
+  - code: release-before-nspredicate
+    kind: release
+    level: error
+    text: 'macOS {requested} is older than NSPredicate, which arrived in Mac OS X 10.4'
+  - code: release-not-recorded
+    kind: release
+    level: warning
+    text: 'macOS {requested} isn''t recorded, so this behaves as {used}, the newest recorded release before it'
+  - code: release-older-than-recordings
+    kind: release
+    level: warning
+    text: 'macOS {requested} isn''t recorded and is older than every recording, so this behaves as {used}, the oldest recorded release'
+  - code: release-rule-unconfirmed
+    kind: release
+    level: warning
+    text: 'NSPredicate answers differently on this release for some predicates of this shape ({difference} in apple-version-differences.yml), and only the recorded ones are reproduced, so this answer may not be the release''s'
+  - code: release-doesnt-parse
+    kind: evaluation
+    level: error
+    text: 'NSPredicate on {release} doesn''t parse this predicate'
+  - code: release-raises
+    kind: evaluation
+    level: error
+    text: 'NSPredicate on {release} raises an exception here'
+  - code: release-crashes
+    kind: evaluation
+    level: error
+    text: 'NSPredicate crashes the process on {release} for this predicate'
+
+  # The JSON entry point (request: a request that can't be read, with what is wrong with it)
+  - code: request-invalid
+    kind: request
+    level: error
+    text: '{detail}'
+
+  # What a format says that somebody may not have meant
+  - code: bare-word
+    kind: request
+    level: warning
+    text: '{word} isn''t a key here in NSPredicate, which reads it as a {kind}; write # before it, or use %K, for the key with that name'
+  # What a predicate from parts has that somebody may not have meant
+  - code: not-ignores-predicates
+    kind: request
+    level: warning
+    text: 'a NOT looks only at its first predicate, as on a Mac, and this one has {count}. Put them in an AND or OR if all of them should count'
+
+  # What filling in a null does on 10.4
+  - code: substitution-unconfirmed
+    kind: request
+    level: warning
+    text: 'a null was filled in for a variable of this predicate. Mac OS X 10.4 has an NSNull there, which it tells from nil and this library doesn''t, so isEqual: can answer otherwise'
+
+  - code: assigned-variable-has-value
+    kind: request
+    level: error
+    text: '${name} is given a value with := here, so it can''t be filled in: NSPredicate would raise when it evaluates the result'
+  - code: substitution-changes-answer
+    kind: request
+    level: error
+    text: 'filling in the null of ${name} here would change what the predicate answers on Mac OS X 10.4, which tells an NSNull from nil, so pass it when evaluating instead'
+
+  # A compiled predicate read back from its encoding (spec/foundation/wire.md)
+  - code: compiled-invalid
+    kind: request
+    level: error
+    text: 'this isn''t a compiled predicate of this library: {detail}'
+  - code: compiled-too-new
+    kind: request
+    level: error
+    text: 'this compiled predicate was made by a newer version of this library: {detail}'
+  - code: compiled-source-mismatch
+    kind: request
+    level: error
+    text: 'this compiled predicate isn''t what its format and arguments compile to, so one of them was changed or another version of this library made it'
+  - code: compiled-too-large
+    kind: request
+    level: error
+    text: 'this compiled predicate is {got} bytes long, and this library reads at most {max}'
+  - code: compiled-not-cached
+    kind: request
+    level: error
+    text: 'there is no compiled predicate here with the id {id}, so send its encoding'
+
+  # Regular expressions and the comparison of strings
+  - code: regex-invalid
+    kind: foundation
+    level: error
+    text: 'this isn''t a regular expression that NSRegularExpression takes: {error}'
+  - code: regex-too-slow
+    kind: foundation
+    level: error
+    text: 'searching for this regular expression takes too long. A Mac has no limit for that'
+  - code: regex-stack-overflow
+    kind: foundation
+    level: error
+    text: 'searching for this regular expression takes more memory than ICU allows. On a Mac the search ends there as if there were no more matches'
+  - code: regex-answer-too-large
+    kind: foundation
+    level: error
+    text: 'the matches or the text that the template puts in are too large for this library'
+  - code: string-half-pair
+    kind: foundation
+    level: error
+    text: 'the answer has half of a surrogate pair, which a string here can''t have, because the range begins or ends within one'
+  - code: range-outside-string
+    kind: foundation
+    level: error
+    text: 'the range at {location} with the length {count} isn''t in the string, which has {length} UTF-16 units'
+  - code: options-unknown
+    kind: foundation
+    level: error
+    text: '{name} has bits that this library doesn''t know: {bits}'
+
+  # A view, which a predicate is made from (spec/foundation/wire.md)
+  - code: view-invalid
+    kind: request
+    level: error
+    text: 'this isn''t the view of a predicate: {detail}'
+  - code: view-not-modelled
+    kind: request
+    level: error
+    text: '{what}: {why}'
+  - code: operator-type-unknown
+    kind: request
+    level: error
+    text: 'this library has no comparison for the NSPredicateOperatorType {type}'
+  - code: modifier-unknown
+    kind: request
+    level: error
+    text: 'there is no NSComparisonPredicateModifier {modifier}'
+  - code: options-not-modelled
+    kind: request
+    level: error
+    text: 'this library doesn''t know every option in the NSComparisonPredicateOptions {options}'
+  - code: not-an-expression
+    kind: syntax
+    level: error
+    text: 'this is a predicate and not an expression; an expression is a value on its own, such as a.b or 1 + 2'
+  - code: not-without-predicate
+    kind: request
+    level: error
+    text: 'a NOT needs a predicate, and this one has none'
+  - code: constructor-unavailable
+    kind: request
+    level: error
+    text: '{constructor} works from Mac OS X {since} on in this library, so a predicate for {release} can''t be made with it'
+  - code: extension-on-release
+    kind: request
+    level: warning
+    text: '{name} came with macOS {since}, so this works here but not on macOS {release} itself'
+  - code: text-too-long
+    kind: request
+    level: error
+    text: 'the text of this predicate is longer than {max} bytes, which is the most that a call gives'
+  - code: text-differs
+    kind: request
+    level: warning
+    text: 'predicateFormat is different on macOS {release}, where NSPredicate has {what}'
+  - code: text-unconfirmed
+    kind: request
+    level: warning
+    text: 'predicateFormat may be different on macOS {release} in {what}'
+  - code: canonical-approximate
+    kind: request
+    level: warning
+    text: 'a format can''t have an AND or OR with fewer than two predicates or a NOT with more than one, so this has the only one in it, TRUEPREDICATE for an empty AND, FALSEPREDICATE for an empty OR or the first one in a NOT, which gives the same answer'
