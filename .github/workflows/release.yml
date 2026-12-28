@@ -155,7 +155,13 @@ jobs:
           status="$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@keeleysam%2fmoof/${GITHUB_REF_NAME#v}")"
           case "$status" in
             200) echo "the version is there already" ;;
-            404) npm publish ./dist/*.tgz ;;
+            404)
+              # npm only takes the first version of a package from an account, not from this workflow
+              if [ "$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' https://registry.npmjs.org/@keeleysam%2fmoof)" = 404 ]; then
+                echo "::warning::@keeleysam/moof isn't on npm, so its first version has to be uploaded by hand"
+              else
+                npm publish ./dist/*.tgz
+              fi ;;
             *) echo "npm answers $status" >&2; exit 1 ;;
           esac
 
