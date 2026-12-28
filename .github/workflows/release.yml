@@ -107,7 +107,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: rubygems
+      # spelled as it is in the settings of RubyGems
+      name: rubyhems
       url: https://rubygems.org/gems/moof
     permissions:
       id-token: write
