@@ -13,7 +13,7 @@ It doesn't use any of Apple's code, and is tested against answers that were reco
 gem install moof
 ```
 
-It needs Ruby 2.6 or newer, so the one that comes with macOS works. There are gems for macOS, Linux (with glibc 2.28 or newer) and Windows (Ruby 3.1 or newer).
+It needs Ruby 3.0 or newer, or 2.6 or 2.7 with [one more step](https://github.com/keeleysam/moof/blob/main/docs/installing.md#ruby), so the one that comes with macOS works too. There are gems for macOS, Linux (with glibc 2.28 or newer) and Windows (Ruby 3.1 or newer).
 
 ## Predicates
 

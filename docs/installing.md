@@ -66,11 +66,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Ruby
 
-Ruby 2.6 or newer, so the one that comes with macOS works too.
+Ruby 3.0 or newer:
 
 ```sh
 gem install moof
 ```
+
+Ruby 2.6 and 2.7 work too, but they come with a RubyGems older than 3.2, which says that it could not find a valid gem. For the Ruby 2.6 that comes with macOS, download the gem and install the file:
+
+```sh
+curl -LO https://github.com/keeleysam/moof/releases/download/v0.1.0/moof-0.1.0-universal-darwin.gem
+gem install --user-install ./moof-0.1.0-universal-darwin.gem
+```
+
+For Ruby 2.7, update RubyGems first, with `gem update --system 3.4.22`.
+
+With Bundler you need a C compiler, because it installs the newest `fiddle`, which is what moof uses to call its library.
 
 There are gems for macOS, for Linux with glibc 2.28 or newer, and for Windows with Ruby 3.1 or newer. There is none for Alpine.
 

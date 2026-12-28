@@ -37,7 +37,7 @@ Rust:
 cargo add moof
 ```
 
-Ruby 2.6 or newer, so also the one that comes with macOS:
+Ruby 3.0 or newer, and [with one more step](docs/installing.md#ruby) also the Ruby 2.6 that comes with macOS:
 
 ```sh
 gem install moof
