@@ -1,7 +1,9 @@
 name: CI
 
 on:
+  # every branch, but not the tags, which are for commits that were checked already
   push:
+    branches: ["**"]
   workflow_dispatch:
 
 permissions:
