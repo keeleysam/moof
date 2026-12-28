@@ -1,0 +1,108 @@
+# The kinds of node a predicate's view has: Apple's NSPredicate, NSComparisonPredicate, NSCompoundPredicate and NSExpression, with Apple's names for what they hold. `spec-tool types` writes each language's types and readers from this file. spec/README.md has the format and spec/foundation/wire.md how a view is written in JSON.
+# A hash begins with the number of the kind (spec/foundation/wire.md, "Equality and hashes of nodes"), which is the raw of an expression that has one. It can't change, and a new kind needs one of its own.
+predicates:
+  - name: comparison
+    number: 128
+    class: NSComparisonPredicate
+    constructor: 'predicateWithLeftExpression:rightExpression:modifier:type:options:'
+    since: '10.4'
+    fields: {leftExpression: expression, rightExpression: expression, comparisonPredicateModifier: NSComparisonPredicateModifier, predicateOperatorType: NSPredicateOperatorType, options: NSComparisonPredicateOptions}
+  - name: compound
+    number: 129
+    class: NSCompoundPredicate
+    constructor: 'initWithType:subpredicates:'
+    since: '10.4'
+    fields: {compoundPredicateType: NSCompoundPredicateType, subpredicates: predicates}
+  - name: constant
+    number: 130
+    class: NSPredicate
+    constructor: 'predicateWithValue:'
+    since: '10.4'
+    fields: {value: bool}
+
+# raw is the NSExpressionType. An unnamed node is one of a class that isn't in Apple's headers and that nothing but a format makes, and has the number of its class.
+expressions:
+  - name: constantValue
+    constructor: 'expressionForConstantValue:'
+    since: '10.4'
+    raw: 0
+    fields: {constantValue: value}
+  - name: evaluatedObject
+    constructor: 'expressionForEvaluatedObject'
+    since: '10.4'
+    raw: 1
+    fields: {}
+  - name: variable
+    constructor: 'expressionForVariable:'
+    since: '10.4'
+    raw: 2
+    fields: {variable: text}
+  - name: keyPath
+    constructor: 'expressionForKeyPath:'
+    since: '10.4'
+    raw: 3
+    fields: {keyPath: text}
+  # With an operand it is made by expressionForFunction:selectorName:arguments:, since 10.5, or it is a valueForKeyPath: that a format has as a key path. The className of one that is made with that selector is NSFunctionExpression. The other one has none here, and is an NSKeyPathExpression.
+  - name: function
+    constructor: 'expressionForFunction:arguments:'
+    since: '10.4'
+    raw: 4
+    fields: {function: text, operand: expression?, arguments: expressions, className: text?}
+  - name: unionSet
+    constructor: 'expressionForUnionSet:with:'
+    since: '10.5'
+    raw: 5
+    fields: {leftExpression: expression, rightExpression: expression}
+  - name: intersectSet
+    constructor: 'expressionForIntersectSet:with:'
+    since: '10.5'
+    raw: 6
+    fields: {leftExpression: expression, rightExpression: expression}
+  - name: minusSet
+    constructor: 'expressionForMinusSet:with:'
+    since: '10.5'
+    raw: 7
+    fields: {leftExpression: expression, rightExpression: expression}
+  - name: subquery
+    constructor: 'expressionForSubquery:usingIteratorVariable:predicate:'
+    since: '10.5'
+    raw: 13
+    fields: {collection: expression, variable: text, predicate: predicate}
+  - name: aggregate
+    constructor: 'expressionForAggregate:'
+    since: '10.5'
+    raw: 14
+    fields: {collection: expressions}
+  - name: anyKey
+    constructor: 'expressionForAnyKey'
+    since: '10.9'
+    raw: 15
+    fields: {}
+  - name: conditional
+    constructor: 'expressionForConditional:trueExpression:falseExpression:'
+    since: '10.11'
+    raw: 20
+    fields: {predicate: predicate, trueExpression: expression, falseExpression: expression}
+  - name: unnamed
+    number: 131
+    classes: {NSKeyPathSpecifierExpression: 10, NSSymbolicExpression: 11, NSVariableAssignmentExpression: 12}
+    fields: {className: text, expressionType: NSExpressionType, text: text}
+
+# Each is a number, and a node can hold one that isn't here. `affix` is what the constants of one have in common.
+enums:
+  - name: NSPredicateOperatorType
+    affix: PredicateOperatorType
+    values: {LessThan: 0, LessThanOrEqualTo: 1, GreaterThan: 2, GreaterThanOrEqualTo: 3, EqualTo: 4, NotEqualTo: 5, Matches: 6, Like: 7, BeginsWith: 8, EndsWith: 9, In: 10, CustomSelector: 11, Contains: 99, Between: 100}
+  - name: NSComparisonPredicateModifier
+    affix: PredicateModifier
+    values: {Direct: 0, All: 1, Any: 2}
+  - name: NSComparisonPredicateOptions
+    affix: PredicateOption
+    flags: true
+    values: {CaseInsensitive: 1, DiacriticInsensitive: 2, Normalized: 4}
+  - name: NSCompoundPredicateType
+    affix: PredicateType
+    values: {Not: 0, And: 1, Or: 2}
+  - name: NSExpressionType
+    affix: ExpressionType
+    values: {ConstantValue: 0, EvaluatedObject: 1, Variable: 2, KeyPath: 3, Function: 4, UnionSet: 5, IntersectSet: 6, MinusSet: 7, Subquery: 13, Aggregate: 14, AnyKey: 15, Block: 19, Conditional: 20}

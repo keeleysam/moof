@@ -1,0 +1,68 @@
+# Where the view of a predicate that this library makes, behaving as a release, isn't the tree that NSPredicate gave there for a question of apple-recordings/, and why. from and to are the first and the last release where it is so (the first and the last with a tree, if left out). here is what this library has instead: another shape, or not read, for a format that it doesn't parse. rust/core/tests/view.rs fails for a difference that isn't listed, and for one that is listed and gone.
+# The same for what predicateWithSubstitutionVariables: gives.
+trees:
+  - about: 'not here yet: UTI-CONFORMS-TO'
+    here: not read
+    questions: ['examples:apple-guide-evaluating-attachments-of-an-app-extension-item', 'examples:apple-guide-the-clause-equivalent-to-uttypeconformsto-a-b', 'rec:13.7.4-22H420:88']
+  - about: 'on purpose: a call with more or fewer arguments than its function takes isn''t read here'
+    here: not read
+    questions: ['examples:couchbase-issue-1668-function-with-regexp-like-expects-mar', 'examples:couchbase-translates-to-the-json-query-where-regexp-like-e', 'parse:65']
+  - about: 'on purpose: a CAST to a date outside of the years 0000 to 9999, or that isn''t a number, is a constant there, and stays a CAST here, as this library''s values have no such date'
+    here: another shape
+    questions: ['eval:276', 'probe:cast-of-number:NSDate:argument:value:NaN', 'probe:cast-of-number:NSDate:argument:is-0:NaN', 'expressions.yml:date-in-10000', 'probe:cast-of-number:NSDate:argument:value:Inf', 'probe:cast-of-number:NSDate:argument:is-0:Inf', 'probe:cast-of-number:NSDate:argument:value:-Inf', 'probe:cast-of-number:NSDate:argument:is-0:-Inf', 'probe:cast-of-number:NSDate:argument:value:1e300', 'probe:cast-of-number:NSDate:argument:is-0:1e300', 'probe:cast-of-number:NSDate:argument:value:-1e300', 'probe:cast-of-number:NSDate:argument:is-0:-1e300', 'probe:cast-of-number:NSDate:argument:value:1e127', 'probe:cast-of-number:NSDate:argument:is-0:1e127', 'probe:cast-of-number:NSDate:argument:value:1e128', 'probe:cast-of-number:NSDate:argument:is-0:1e128', 'probe:cast-of-number:NSDate:argument:value:1e17', 'probe:cast-of-number:NSDate:argument:is-0:1e17', 'probe:cast-of-number:NSDate:argument:value:1e18', 'probe:cast-of-number:NSDate:argument:is-0:1e18', 'probe:cast-of-number:NSDate:argument:value:1e19', 'probe:cast-of-number:NSDate:argument:is-0:1e19', 'probe:cast-of-number:NSDate:argument:value:-1e19', 'probe:cast-of-number:NSDate:argument:is-0:-1e19', 'probe:cast-of-number:NSDate:argument:value:1e20', 'probe:cast-of-number:NSDate:argument:is-0:1e20']
+  - about: 'a whole number past 64 bits is the nearest that fits up to 10.12.6, and a hexadecimal one is 0.0 from 10.13.6 on, where the compiled predicate here has a real and the integer 0'
+    to: '10.12.6'
+    here: another shape
+    questions: ['eval:144', 'eval:278', 'rec:10.10.5-14F2511:571', 'shape:44', 'shape:45', 'shape:46']
+  - about: 'a whole number past 64 bits is the nearest that fits up to 10.12.6, and a hexadecimal one is 0.0 from 10.13.6 on, where the compiled predicate here has a real and the integer 0'
+    here: another shape
+    questions: ['eval:145', 'eval:deepest-10', 'parse:deepest-10', 'probe:literal:0', 'probe:literal:1', 'probe:literal:2', 'probe:literal:3', 'probe:literal:4', 'probe:literal:5', 'probe:literal:6', 'probe:literal:7', 'probe:literal:8']
+  - about: 'up to 10.6.8 a date is described, and has its year, in the time zone of the Mac, eight hours behind UTC, and in UTC here'
+    to: '10.6.8'
+    here: another shape
+    questions: ['probe:date-as:expression:0', 'eval:738', 'eval:247', 'probe:cast:NSString:constant:when']
+  - about: 'up to 10.8.5 a date that is very far away has a description too, where it is empty here, and up to 10.6.8 dates are described in the time zone of the Mac'
+    to: '10.8.5'
+    here: another shape
+    questions: ['eval:466']
+  - about: 'texts that NSPredicate reads by leaving something out, or by joining what is apart, which aren''t read here'
+    here: not read
+    questions: ['parse:62', 'parse:64', 'parse:73']
+  - about: 'on purpose: the nesting here is limited, so that no predicate can take more than its share of the stack'
+    here: not read
+    questions: ['parse:too-deep-tree-0', 'parse:too-deep-tree-1', 'parse:too-deep-tree-2', 'parse:too-deep-tree-3', 'parse:too-deep-tree-4', 'parse:too-deep-tree-5', 'parse:too-deep-tree-6', 'rec:10.10.5-14F2511:635', 'text:large:right']
+  - about: 'a CAST of a constant that this library doesn''t do, of words to a date, is left as it is written, where NSPredicate casts it while it parses'
+    here: another shape
+    questions: ['probe:cast-value:18', 'probe:cast:NSDate:constant:digits', 'probe:cast:NSDate:constant:text']
+  - about: 'on purpose: a variable whose name isn''t a word, which no format can have, is refused here'
+    here: not read
+    questions: ['text:variable:2', 'text:variable:4', 'text:made:470', 'text:made:471', 'text:made:472', 'text:made:473', 'text:variable:3', 'text:variable:8', 'built.yml:variable-that-isnt-a-word', 'text:made:476', 'text:made:478', 'text:made:480', 'text:variable:5', 'text:variable:7', 'text:variable:10', 'text:variable:12', 'text:made:475']
+  - about: 'on purpose: an operator, a modifier, options or a type of compound that aren''t among Apple''s are refused here'
+    here: not read
+    questions: ['text:compound:250', 'text:modifier:6:3:5', 'text:modifier:8:3:5', 'text:operator:99:4096', 'text:operator:100:4096', 'built.yml:options-4096', 'text:modifier:2:3:0', 'text:modifier:2:3:5', 'text:modifier:3:3:0', 'text:modifier:3:3:5', 'text:modifier:6:3:0', 'text:modifier:8:3:0', 'text:modifier:10:3:0', 'text:modifier:100:3:0', 'text:modifier:100:3:5', 'text:operator:1000:1', 'text:operator:1000:8', 'text:modifier:1000:2:5', 'text:modifier:0:3:0', 'text:operator:8:4096', 'text:modifier:10:3:5', 'text:modifier:99:3:0', 'text:modifier:99:3:5', 'built.yml:compound-type-3', 'text:modifier:0:3:5', 'text:modifier:1:3:0', 'text:operator:4:16', 'text:modifier:4:3:0', 'text:modifier:4:3:5', 'text:modifier:5:3:5', 'text:modifier:9:3:0', 'text:modifier:9:3:5', 'text:operator:99:16', 'text:operator:100:16', 'text:operator:1000:3', 'text:operator:1000:7', 'text:modifier:1000:1:0', 'text:modifier:1000:2:0', 'text:modifier:1000:3:5', 'text:compound:249', 'text:modifier:7:3:0', 'text:modifier:7:3:5', 'text:operator:8:16', 'text:operator:1000:0', 'text:operator:1000:2', 'text:operator:1000:4', 'text:operator:1000:15', 'text:modifier:1000:1:5', 'text:modifier:1000:3:0', 'text:compound:251', 'text:compound:252', 'text:modifier:1:3:5', 'text:operator:4:4096', 'text:modifier:5:3:0', 'built.yml:modifier-3']
+  - about: 'the keys that a key path ends with after an expression are a text with # before a reserved word there, and here they are the keys as they are'
+    here: another shape
+    questions: ['text:meaning:454', 'set:equal-items:distinct:0', 'set:equal-items:self:0', 'set:equal-items:distinct:1', 'set:equal-items:self:1', 'set:equal-items:distinct:2', 'set:equal-items:self:2', 'set:equal-items:distinct:6', 'set:equal-items:self:6', 'set:equal-items:distinct:7', 'set:equal-items:self:7', 'set:equal-items:distinct:8', 'set:equal-items:self:8', 'set:equal-items:distinct:9', 'set:equal-items:self:9', 'set:equal-items:distinct:10', 'set:equal-items:self:10', 'set:equal-items:distinct:11', 'set:equal-items:self:11', 'set:equal-items:distinct:12', 'set:equal-items:self:12', 'set:equal-items:distinct:13', 'set:equal-items:self:13', 'set:equal-items:distinct:14', 'set:equal-items:self:14', 'set:equal-items:distinct:15', 'set:equal-items:self:15', 'set:equal-items:distinct:16', 'set:equal-items:self:16', 'set:equal-items:distinct:17', 'set:equal-items:self:17', 'set:equal-items:distinct:18', 'set:equal-items:self:18', 'set:equal-items:distinct:19', 'set:equal-items:self:19', 'join:0:21:3', 'join:1:21:3', 'join:2:21:3', 'join:3:21:3', 'join:4:21:3', 'join:5:21:3', 'join:expression:28', 'join:expression:29', 'join:expression:30', 'join:expression:31']
+  - about: 'the keys that a key path ends with after an expression are a text with # before a reserved word there, and here they are the keys as they are'
+    from: '10.5.8'
+    here: another shape
+    questions: ['text:meaning:212']
+  - about: 'a null given for %@ is NSNull, and CAST to NSString makes the text <null> of it while the format is read; a null here is nil'
+    here: another shape
+    questions: ['eval:873', 'text:null-argument:7']
+  - about: 'known limit: a date is a whole number of nanoseconds here, so one that is closer to 2001 is 2001'
+    here: another shape
+    questions: ['probe:cast-of-number:NSDate:argument:value:1e-300', 'probe:cast-of-number:NSDate:argument:back:1e-300', 'probe:cast-of-number:NSDate:argument:is-0:1e-300', 'probe:cast-of-number:NSDate:argument:value:1e-128', 'probe:cast-of-number:NSDate:argument:back:1e-128', 'probe:cast-of-number:NSDate:argument:is-0:1e-128', 'probe:cast-of-number:NSDate:argument:value:1e-129', 'probe:cast-of-number:NSDate:argument:back:1e-129', 'probe:cast-of-number:NSDate:argument:is-0:1e-129']
+  - about: 'on purpose: 10.5 has a & b, a | b and a ^ b as predicates of their own, with the operators 110 to 112, and no other release does; they are refused here'
+    here: not read
+    questions: ['infix:format:0', 'infix:format:1', 'infix:format:2', 'infix:alone:0', 'infix:alone:1', 'infix:alone:2', 'infix:alone:3', 'infix:alone:4', 'infix:alone:5', 'infix:alone:6', 'infix:alone:7', 'infix:alone:8', 'infix:alone:12', 'infix:alone:13', 'infix:alone:14', 'infix:alone:15', 'infix:alone:16', 'infix:alone:17', 'infix:alone:18', 'infix:alone:19', 'infix:alone:20', 'infix:alone:21', 'infix:alone:22', 'infix:alone:23', 'infix:alone:24', 'infix:alone:25', 'infix:alone:26', 'infix:alone:27', 'infix:alone:28', 'infix:alone:29', 'infix:alone:30', 'infix:alone:31', 'infix:alone:33', 'infix:alone:34', 'infix:alone:35', 'infix:alone:36', 'infix:alone:38', 'infix:alone:39', 'infix:alone:40', 'infix:alone:41', 'infix:alone:42', 'infix:alone:45', 'infix:alone:46', 'infix:alone:48', 'infix:alone:49', 'infix:alone:50', 'infix:alone:51', 'infix:alone:52', 'infix:alone:55', 'infix:alone:56', 'infix:alone:57', 'infix:alone:58', 'infix:alone:59']
+# The same for what predicateWithSubstitutionVariables: gives.
+substitutions:
+  - about: 'on purpose: from 10.7.5 a value for the name that a SUBQUERY binds goes where the SUBQUERY names its variable too, SUBQUERY(l, 5, 5 == 1), and evaluating that raises. Here the variable stays the SUBQUERY''s own'
+    from: '10.7.5'
+    here: another shape
+    questions: ['bound:24', 'text:made:468', 'text:nested:0', 'text:nested:1', 'text:nested:3', 'text:nested:4', 'text:nested:5', 'text:nested:7', 'text:nested:8', 'text:nested:9', 'text:nested:11']
+  - about: 'on purpose: from 10.7.5 a value for the variable that := assigns goes on the left of the := too, 7 := 1, and evaluating that raises. Here filling it in is an error that says so'
+    from: '10.7.5'
+    here: another shape
+    questions: ['assign:format:19', 'assign:format:20', 'assign:format:21', 'text:format:126']
