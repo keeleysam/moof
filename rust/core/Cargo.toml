@@ -1,0 +1,28 @@
+[package]
+name = "moof"
+version = "0.1.0"
+edition = "2021"
+description = "NSPredicate, NSRegularExpression and other parts of Apple's Foundation, with the same answers that Apple's give"
+repository = "https://github.com/keeleysam/moof"
+license = "MIT AND Unicode-3.0 AND ICU"
+readme = "README.md"
+keywords = ["nspredicate", "foundation", "macos", "ios", "regex"]
+categories = ["parser-implementations", "text-processing"]
+# the tests read files of the repository
+include = ["src/**", "README.md", "LICENSE*"]
+publish = ["crates-io"]
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+# unbounded_depth: the encoding of a compiled predicate has its own depth limit (src/foundation/encoding.rs)
+serde_json = { version = "1", features = ["unbounded_depth"] }
+unicode-normalization = "0.1"
+
+# WebAssembly has a SHA-256 of its own (src/foundation/sha256.rs)
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+sha2 = { version = "0.11", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"
+serde_yaml = "0.9"
