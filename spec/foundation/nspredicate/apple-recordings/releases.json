@@ -1,0 +1,20 @@
+[
+  {"name": "10.4.11-8S2167", "foundation": "567.36", "arch": "i386", "recorder": "i386-104"},
+  {"name": "10.5.8-9L31a", "foundation": "677.26", "arch": "x86_64", "recorder": "x86_64"},
+  {"name": "10.6.8-10K549", "foundation": "751.62", "arch": "x86_64", "recorder": "x86_64-106"},
+  {"name": "10.7.5-11G63", "foundation": "833.25", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.8.5-12F45", "foundation": "945.18", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.9.5-13F34", "foundation": "1056.16", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.10.5-14F2511", "foundation": "1154.20", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.11.6-15G22010", "foundation": "1259.32", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.12.6-16G2136", "foundation": "1349.93", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.13.6-17G14042", "foundation": "1455.30", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.14.6-18G9323", "foundation": "1575.40", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "10.15.8-19H2036", "foundation": "1678.10", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "11.7.11-20G1443", "foundation": "1778.11", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "12.7.6-21H1320", "foundation": "1866.00", "arch": "x86_64", "recorder": "x86_64-clang14"},
+  {"name": "iOS 17.5-21F79", "as": "14.8.7-23J520", "foundation": "2503.10", "arch": "arm64", "recorder": "sim-arm64"},
+  {"name": "iOS 26.5-23F73", "as": "26.6.2-25G83", "foundation": "5026.50", "arch": "arm64", "recorder": "sim-arm64"},
+  {"name": "27.0.1-26A434", "foundation": "5027.00", "arch": "arm64", "recorder": "arm64"},
+  {"name": "27.3-26C60", "foundation": "5027.20", "arch": "arm64", "recorder": "arm64"}
+]
