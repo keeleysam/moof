@@ -2,6 +2,7 @@
 # Usage: tools/python-wheel.sh OUT_DIR
 # Builds a release wheel of the Python binding into OUT_DIR, installs it into a fresh virtual environment, and runs the Python tests against the installed copy from outside the source tree, so the source package can't be imported by mistake.
 # maturin comes from $MATURIN (default `uvx maturin@1.17.1`), and extra maturin arguments (such as `--compatibility manylinux_2_28`) from $MATURIN_ARGS. The fresh environment is made with uv when it is installed, and otherwise with $PYTHON (default python3) and pip, which is how the manylinux container runs it.
+# With TEST_WHEEL=no it only builds, for a wheel that this machine can't run.
 set -euo pipefail
 
 out="${1:?usage: tools/python-wheel.sh OUT_DIR}"
@@ -22,6 +23,7 @@ flags="$(caller_rustflags)$(remap_rustflags "$root")"
 (cd "$root/bindings/python" && CARGO_ENCODED_RUSTFLAGS="$flags" ${MATURIN:-uvx maturin@1.17.1} build --release ${MATURIN_ARGS:-} -o "$out")
 wheel="$(ls "$out"/*.whl | head -1)"
 echo "built $wheel"
+[ "${TEST_WHEEL:-yes}" = yes ] || exit 0
 
 venv="$(mktemp -d)"
 trap 'rm -rf "$venv"' EXIT

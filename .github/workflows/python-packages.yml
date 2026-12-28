@@ -12,7 +12,7 @@ env:
   MATURIN_VERSION: 1.17.1
 
 jobs:
-  # Builds a release wheel per platform, installs it into a fresh environment and runs the Python tests against the installed copy. Linux wheels are built in the pypa manylinux_2_28 images, pinned by digest, with the checkout mounted read-only.
+  # Builds a release wheel per platform, installs it into a fresh environment and runs the Python tests against the installed copy. Linux wheels are built in the pypa manylinux_2_28 images, pinned by digest, with the checkout mounted read-only. Both wheels for macOS are built on an Intel Mac, because GitHub often has no Apple Silicon one free, and CI tests the one for Apple Silicon in a job of its own.
   wheels:
     name: wheel (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
@@ -28,7 +28,8 @@ jobs:
             os: ubuntu-26.04-arm
             image: quay.io/pypa/manylinux_2_28_aarch64@sha256:1f465d74b21124b939ef162897c89b92d97d287e3e82480618edd5a9ae5126a6
           - name: macos-arm64
-            os: macos-latest
+            os: macos-26-intel
+            target: aarch64-apple-darwin
           - name: macos-x86_64
             os: macos-26-intel
           - name: windows-x86_64
@@ -60,15 +61,23 @@ jobs:
               chown -R "$HOST_UID:$HOST_GID" /out'
       - name: Install the pinned Rust toolchain
         if: matrix.image == ''
-        run: rustup toolchain install
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install
+          [ -z "$TARGET" ] || (cd rust && rustup target add "$TARGET")
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: matrix.image == ''
         with:
           workspaces: rust
+          key: ${{ matrix.name }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: matrix.image == ''
       - name: Build and test the wheel
         if: matrix.image == ''
+        env:
+          MATURIN_ARGS: ${{ matrix.target != '' && format('--target {0}', matrix.target) || '' }}
+          TEST_WHEEL: ${{ matrix.target != '' && 'no' || 'yes' }}
         run: MATURIN="uvx maturin@$MATURIN_VERSION" tools/python-wheel.sh "$RUNNER_TEMP/wheels"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
