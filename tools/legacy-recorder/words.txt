@@ -1,0 +1,603 @@
+first == 'a'
+first != 'a'
+first == nil
+first == first
+first == FIRST
+first == last
+first == 'FIRST'
+first ==[c] 'FIRST'
+first == #first
+#size == 10
+size > 5
+size < 5
+5 < size
+size >= size
+size < first
+size BETWEEN {1, 20}
+5 BETWEEN {size, 20}
+5 BETWEEN size
+size IN {10, 11}
+'a' IN first
+first IN 'abc'
+first CONTAINS 'a'
+'a' CONTAINS first
+s CONTAINS first
+l CONTAINS first
+l CONTAINS size
+{first} CONTAINS first
+first IN {first, 1}
+first BEGINSWITH 'a'
+s BEGINSWITH first
+first LIKE 'a'
+'FIRST' LIKE first
+first MATCHES 'a'
+s MATCHES first
+ANY first == 1
+ANY items.size > 5
+ANY items.size == 10
+ANY items.true == 10
+ANY items.nil == nil
+ANY l == first
+ANY {first} == first
+ALL l != first
+size + 1 == 11
+1 + size == 11
+-size == 1
+size == nil OR n == 5
+n == 5 OR size > 5
+n == 5 AND size > 5
+NOT size == 10
+zz.first[0] == nil
+zz.nil[0] == nil
+zz.true[0] == nil
+name.true[0] == nil
+name.first[0] == nil
+name.nil[0] == nil
+name.nil[nil] == nil
+name.true[1] == nil
+name.first[FIRST] == nil
+zz.name.first[0] == nil
+s.nil == nil
+name.nil == nil
+items.nil == nil
+items.nil == {nil,nil}
+size.'self' == size
+size.'description' == 'SIZE'
+SELF.first == nil
+SELF.nil == nil
+SELF.true == nil
+$v.first == nil
+$x.nil == nil
+size.size == nil
+size.true == nil
+size.nil == nil
+size.description == 'SIZE'
+size.length == 4
+size.description.length == 4
+{first}.size == 1
+{zz}.first == nil
+{}.first == nil
+z.nil == nil
+z.yes == nil
+z.nil.a == nil
+name.nil.first == nil
+name.nil.true == nil
+zz.nil.first == nil
+z.nil.first == nil
+FUNCTION(size, 'description') == 'SIZE'
+FUNCTION(size, 'valueForKeyPath:', 'a') == 'SIZE'
+FUNCTION(name, 'valueForKeyPath:', size) == 'SIZE'
+CAST(size, 'NSNumber') == 1
+max({size,1}) == 1
+max:({size,1}) == 1
+sum:({size,1}) == 1
+average:({size,1}) == 1
+count:({size}) == 1
+mode:({size,size,1}) == {size}
+stddev:({size,1}) == 1
+floor:(size) == 1
+distinct:({size,size}) == 1
+noindex:(size) == size
+objectFrom:withIndex:(l, size) == 2
+objectFrom:withIndex:(l, first) == 1
+objectFrom:withIndex:(size, 0) == 1
+objectFrom:withIndex:(name, 'size') == 2
+objectFrom:withIndex:(name, size) == 2
+objectFrom:withIndex:(l, #size) == 2
+first:(l) == 1
+size:(l) == 1
+size[size] == 1
+l[(size)] == 2
+l[size] == 2
+SUBQUERY(l, $i, $i == size).@count == 0
+SUBQUERY({size,first}, $i, $i == size) == {size}
+SUBQUERY({size,first}, $i, $i == size).@count == 1
+SUBQUERY({size,first}, $i, $i.length == 1) == {}
+@size == 1
+@first == 1
+size BETWEEN {1,2}
+1 BETWEEN {size,2}
+1 BETWEEN size
+{size} == {size}
+{size} == {#size}
+{size} == {SIZE}
+size == $x
+$x == size
+TERNARY(YES, size, 1) == size
+TERNARY(size, 1, 2) == 1
+CAST(size,'NSDate') == 1
+CAST(d,first) == 1
+bitwiseAnd:with:(size,1) == 1
+CAST('size','NSString') == size
+CAST(size, 'Class') == 1
+size =[c] 'SIZE'
+size ==[cd] first
+size IN size
+size IN {{size}}
+{size,1} CONTAINS size
+{{size}} CONTAINS {size}
+ANY size == 1
+ANY {size} > 1
+ANY {1,size} == 1
+ANY {1,size} > 0
+ANY {size,1} > 0
+ALL {size} != 1
+NONE {size} == size
+size LIKE 'SIZE'
+size BEGINSWITH 'S'
+size ENDSWITH 'S'
+'SIZE' LIKE size
+size MATCHES 'SIZE'
+zz == size
+zz < size
+size < zz
+size > nil
+zz BETWEEN {size,1}
+size BETWEEN {nil,1}
+{} CONTAINS size
+zz CONTAINS size
+size CONTAINS nil
+nil BEGINSWITH size
+size + nil == nil
+nil + size == nil
+size ** 2 == nil
+nil ** size == nil
+-(size) == 1
+size.@sum.a == 1
+{size}.length == {4}
+{size}.description == {'SIZE'}
+{size}.@max.self == 1
+{size}.@max.description == 'SIZE'
+{size}.@min.self == size
+lowercase:(size) == 'size'
+length:(size) == 4
+canonical:(size) == 1
+add:to:(size,1) == 1
+onesComplement:(size) == 1
+ln:(size) == 1
+CAST(size,'NSString') == 'SIZE'
+CAST(CAST(size,'NSString'),'NSString') == 'SIZE'
+CAST({size},'NSString') == 'SIZE'
+#size.size == nil
+#size[size] == nil
+castObject:toType:(first,'NSString') == 'FIRST'
+E size
+E size + 1
+E {size, 1}
+E {size}[0]
+E {size}[FIRST]
+E size[0]
+E size[FIRST]
+E size.a
+E size.description
+E size.self
+E size.length
+E size.first
+E size.@count
+E sum:({size})
+E sum:(size)
+E count:(size)
+E count:({size, 1})
+E max:({size, 1})
+E min:({size})
+E median:({size})
+E abs:(size)
+E uppercase:(size)
+E length:(size)
+E CAST(size, 'NSString')
+E CAST(size, 'NSNumber')
+E CAST(size, 'NSDate')
+E SUBQUERY(size, $i, $i == 1)
+E SUBQUERY(l, $i, $i == size)
+E SUBQUERY(items, $i, $i.size > 1)
+E SUBQUERY(items, $i, $i.#size > 1).@count
+E name.first
+E name.FIRST
+E name.First
+E name.last.a
+E name.size[0]
+E name.size + 1
+E zz.first
+E z.first
+E zz.true
+E z.true
+E z.nil
+E zz.nil
+E name.true
+E name.YES
+E name.no
+E name.nil
+E name.null
+E name.nil.a
+E name.true.a
+E s.nil
+E s.true
+E s.first
+E n.nil
+E l.nil
+E l.first
+E l.true
+E e.first
+E e.nil
+E d.nil
+E b.nil
+E items.nil
+E items.@count.nil
+E l.@count.nil
+E l.@sum.first
+E l.@sum.nil
+E items.@sum.size
+E items.@sum.true
+E items.@sum.nil
+E items.@max.size
+E name.@count.first
+E $v.first
+E $v.nil
+E $v.true
+E SELF.first
+E SELF.size
+E SELF.nil
+E SELF.true
+E self.no
+E SELF.first.a
+E true.a
+E nil.a
+E nil.first
+E true.first
+E true.nil
+E nil.nil
+E n[nil]
+E name[nil]
+E name[null]
+E l[nil]
+E s[nil]
+E zz[nil]
+E l[#self]
+E l[self]
+E l[#nil]
+E name[#self]
+E 'abc'.nil
+E 'abc'.length.nil
+E 'abc'.first
+E {1,2}.first
+E {1,2}.nil
+E (name).first
+E (name.first)
+E (first).a
+E name.'first'
+E name.#first
+E name['first']
+E #first.first
+E #name.first
+E a.b.first
+E name.first.b.c
+E name.zz.first
+E name.zz.first.b
+E s.length.first
+E first.first
+E NOT
+E 1.first
+E name.@first
+E name.first:
+E first:
+E l.last
+E l.size
+E l.SIZE
+E size.last
+E s.Size
+E name.sIzE
+E sIzE
+E True
+E CAST(name.first, 'NSString')
+E FUNCTION(size, 'description')
+E FUNCTION(name, 'valueForKeyPath:', 'first')
+E ~size
+E name.@count.nil == 1
+E nil.nil.a
+E name.self.first
+E name.nil[0]
+E name.nil.self
+E name.nil.@count
+E name.nil + 1
+E name.zz.true
+E name.TRUEPREDICATE
+E name.and
+E name.any
+E name.none
+E distanceToLocation:fromLocation:(first, 1)
+E first := 1
+E a.first := 1
+E {size}.description
+E items.null
+E {size}.self
+E {{size},1}.description
+E CAST({size},'NSString')
+E distinct:({size,size})
+E z.null
+E mode:({size,size,1})
+E {name}.nil
+E {name}.null.first
+E {name,z}.nil
+E {name,zz}.nil
+E {z}.nil
+E {{name}}.nil
+E e.nil.@count
+E e.true
+E {zz}.first
+E l.@max.self.nil
+E CAST(size,'NSString').length
+E {size}.@count
+E {size}.@sum.self
+E {size}.@avg.self
+E name.TRUE
+E name.Nil
+E zz.Yes
+E zz.FIRST
+E First
+E lAsT
+E l[Size]
+E l[lasT]
+E l[tRue]
+E l[no]
+E l[NO]
+E s[true]
+E name[true]
+E {name}[null]
+E {name}[false]
+E zz[true]
+E name.items[true]
+E name.items[nil]
+E SELF[nil]
+E SELF[first]
+E SELF[true]
+E name.SIZE[SIZE]
+E {l}.l
+E median:({size,first})
+E median:({size,1})
+E max:({size})
+E average:({size})
+E min:({size,size})
+E stddev:({size})
+E count:({size})
+E max:(first)
+E multiply:by:(size, 1)
+E trunc:(size)
+E #size
+E #first.last
+E length:({size})
+E modulus:by:(first,2)
+E distanceToLocation:fromLocation:(size,size)
+E CAST(size,'Foo')
+E CAST(size,'NSArray')
+E CAST(size,first)
+E CAST(1,first)
+E FUNCTION(size,first)
+E SUBQUERY(size, $i, 1 == 1)
+E SUBQUERY(l, $i, $i.first == 1)
+E SUBQUERY(e, $i, $i.first == 1)
+E SUBQUERY({zz}, $i, $i.nil == nil)
+E SUBQUERY({name}, $i, $i.nil == nil)
+E TERNARY(1==1, size, 2)
+E TERNARY(1==1, 2, size.a)
+E {}.nil
+E 'a'.first
+E (size)
+E size.SELF
+E name.first.@count
+E zz.first.@count
+E @count.first
+E @avg.size
+E l.@count.first
+E zz.@count.first
+E zz.@count.nil
+E zz.@sum.first
+E zz.@sum.nil
+E name.@count.nil
+E e.@sum.first
+E items.@sum.#size
+E items.size
+E items.first
+E items.#size
+E items.'size'
+E items.size.a
+E items.a.size
+E items.zz.nil
+E items.size.nil
+E {zz,zz}.first
+E {nil}.first
+E {nil}.nil
+E {nil,nil}.nil.nil
+E {nil}[0].first
+E {nil}[0].nil
+E name[nil].first
+E name['first'].first
+E name[zz].first
+E SELF.self.first
+E b.first
+E d.yes
+E n.no
+E name.'zz'.first
+E name.nil.'a'
+E name.'nil'.nil
+E name.nil.SELF
+E name.first.SELF
+E zz.first.SELF
+E name.nil.null
+E name.nil.nil
+E name.null.true
+E name.nil.size
+E name.nil.last
+E name.nil[SIZE]
+E l.nil[SIZE]
+E l.size[SIZE]
+E l[SIZE].size
+E items[0].size
+E items[0].#size
+E items[size].size
+E items[FIRST].first
+E items[FIRST].'first'
+E l[l.first]
+E l[SELF.size]
+E l[#first]
+E l[#false]
+E size.a.b
+E size.a.first
+E size.first.a
+E first.nil
+E first.null.a
+E first.true
+E first.a.nil
+E first.description.nil
+E first.description.first
+E (first).nil
+E (first)[0]
+E {first}.nil
+E {first}.first
+E {first}.a
+E {first,zz}.nil
+E {first,name}.nil
+E {first}[0].nil
+E {first}[0].a
+E {first}[0].description
+E {first}[first].description
+E {first}[first]
+E {first}[0][0]
+E {first}[0][first]
+E {first}[0]['a']
+E {first}[0][n]
+E {first}[0][zz]
+E {first}[0][#nil]
+E first[nil]
+E first['a']
+E first[n]
+E first[zz]
+E first[s]
+E first.a[0]
+E first.@count[0]
+E first.description[0]
+E n.first[0]
+E n.nil[0]
+E zz.first[first]
+E zz.s.first[first]
+E zz.l[0]
+E name.l[size]
+E name.size[size]
+E name.'size'[size]
+E name.#size[size]
+E name.#size[0]
+E name.#nil[0]
+E zz.#nil[0]
+E zz.#first[0]
+E zz.#first
+E name.#nil
+E name.#TRUE
+E #nil
+E #nil.nil
+E #TRUE
+E #Size
+E #SIZE
+E #First
+E #FIRST
+E nil
+E null
+E Null
+E YES
+E name.yes
+E name.#yes
+E zz.yes
+E name.no.no
+E zz.no.no
+E zz.no.yes.first.nil
+E z.nil.nil
+E z.no.nil
+E items.nil.nil
+E items.nil.a
+E items.nil.first
+E items.nil.@count
+E items.@count.nil.a
+E items.a.nil
+E items.items.nil
+E {l}.nil
+E {e}.nil
+E {items}.nil
+E {items}.nil.nil
+E {e}.first
+E {{}}.true
+E e.nil.first
+E e.nil.nil
+E e.nil.true
+E l.first.nil
+E l.nil.first
+E l.nil.nil
+E l.a.nil
+E l.a.first
+E name.self.nil
+E zz.self.nil
+E s.self.nil
+E SELF.name.nil
+E SELF.name.first
+E SELF.zz.first
+E $x.first
+E $v.first.a
+E $v.k.nil
+E $v.zz.nil
+E $v.zz.first
+E $v.zz.nil.nil
+E uppercase:(s).first
+E uppercase:(s).nil
+E uppercase:(zz).nil
+E uppercase:(zz).first
+E max:(e).first
+E max:(e).nil
+E max:(e).true.a
+E (zz).first
+E (zz.a).first
+E (z).first
+E (z).nil
+E (z).nil.a
+E (name).nil
+E (name.a).nil
+E (1+1).nil
+E (1+1).first
+E (zz+1).first
+E (zz+1).nil
+E (zz+1).a
+E CAST(zz,'NSString').first
+E CAST(zz,'NSString').nil
+E CAST(nil,'NSString').first
+E CAST(nil,'NSString').a
+E FUNCTION(name,'valueForKeyPath:','nil')
+E FUNCTION(name,'valueForKeyPath:','zz').first
+E FUNCTION(name,'valueForKeyPath:',nil)
+E FUNCTION(name,'valueForKeyPath:',zz)
+E FUNCTION(name,'valueForKey:',nil)
+E FUNCTION(name,'objectForKey:',nil)
+E FUNCTION(name,'objectForKey:',first)
+E FUNCTION(l,'valueForKeyPath:',nil)
+E FUNCTION(zz,'valueForKeyPath:',nil)
+E FUNCTION(zz,'valueForKeyPath:',first)
+E FUNCTION(name,'valueForKeyPath:',first)
+E FUNCTION(first,'valueForKeyPath:','description')
+E FUNCTION(first,'description')
+E FUNCTION(first,'lowercaseString')
+E FUNCTION(s,'stringByAppendingString:',first)
