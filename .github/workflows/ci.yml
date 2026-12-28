@@ -1,0 +1,261 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  JAVA_VERSION: "25"
+  WASM_BINDGEN_VERSION: 0.2.131
+  # The Linux images have a Swift, and this is the one for Windows, which has none.
+  SWIFT_VERSION: 6.4.4
+  # The oldest one that Package.swift takes.
+  SWIFT_OLDEST_VERSION: 6.2.0
+
+jobs:
+  # The sections of tools/check-all.sh on each platform, in groups that take about as long as each other, with --require-all so a missing toolchain fails instead of skipping. Swift is checked by a job of its own below, with the library that a release has.
+  check:
+    name: ${{ matrix.sections }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest]
+        sections: [rust, rust-release, js go python ruby, java, c core.wasm]
+        # On Windows cargo can't run tools/rustc-fixed-host.sh as a RUSTC_WRAPPER, so the check that the generated Go code is up to date runs on the other three platforms only. The C compiler of its shell isn't the one Rust's static library is for, so the C section is left out too.
+        exclude:
+          - {os: windows-latest, sections: c core.wasm}
+        include:
+          - {os: macos-latest, sections: uregex apple}
+          - {os: ubuntu-latest, sections: perl php}
+          - {os: ubuntu-26.04-arm, sections: perl php}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: rust
+          key: ${{ matrix.sections }}
+      - name: Install Perl's headers and PHP
+        if: contains(matrix.sections, 'perl')
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libperl-dev php-cli php-mbstring
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: contains(matrix.sections, 'js')
+        with:
+          # one platform has the oldest Node that the package takes
+          node-version: ${{ matrix.os == 'ubuntu-26.04-arm' && '22' || 'lts/*' }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        # core.wasm translates the module to Go
+        if: contains(matrix.sections, 'go') || contains(matrix.sections, 'core.wasm')
+        with:
+          go-version: stable
+          cache-dependency-path: tools/go.sum
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: startsWith(matrix.sections, 'java')
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+          cache-dependency-path: bindings/java/pom.xml
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: contains(matrix.sections, 'python')
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        if: contains(matrix.sections, 'ruby')
+        with:
+          ruby-version: ruby
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        if: contains(matrix.sections, 'js')
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      # check-all.sh type-checks foundation.d.mts with the tsc on PATH. It is installed outside the checkout, which keeps node_modules out of the tree.
+      - name: Install TypeScript
+        if: contains(matrix.sections, 'js')
+        run: |
+          npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts typescript@latest
+          echo "$RUNNER_TEMP/typescript/node_modules/.bin" >> "$GITHUB_PATH"
+      # tools/uregex-compare compares the regular expressions with it.
+      - name: Install ICU 78
+        if: contains(matrix.sections, 'uregex')
+        run: brew install --quiet icu4c@78
+      - name: Report the smallest stack the deepest predicates need
+        if: matrix.sections == 'rust-release'
+        run: tools/stack-probe.sh
+      - name: Check
+        env:
+          SECTIONS: ${{ matrix.sections }}
+        run: |
+          for section in $SECTIONS; do
+            tools/check-all.sh --require-all --only "$section"
+          done
+
+  # Timings on a shared runner vary, so this only puts the table in the log.
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: rust
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache-dependency-path: tools/go.sum
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+          cache-dependency-path: bindings/java/pom.xml
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Benchmark
+        run: tools/bench/run.sh --report
+
+  # Python's packages, the way that a release builds them.
+  python-packages:
+    name: python
+    uses: ./.github/workflows/python-packages.yml
+
+  # The Ruby gems, also the way that a release builds them.
+  ruby-packages:
+    name: ruby
+    uses: ./.github/workflows/ruby-packages.yml
+
+  # The package for npm, also the way that a release builds it.
+  js-package:
+    name: js
+    uses: ./.github/workflows/js-package.yml
+
+  # The static library under the Swift package, for each platform it supports.
+  swift-library:
+    name: swift library (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, targets: x86_64-unknown-linux-gnu}
+          - {os: ubuntu-26.04-arm, targets: aarch64-unknown-linux-gnu}
+          - {os: macos-latest, targets: aarch64-apple-darwin x86_64-apple-darwin}
+          - {os: windows-latest, targets: x86_64-pc-windows-msvc}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: |
+          rustup toolchain install
+          cd rust && rustup target add ${{ matrix.targets }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: rust
+      - name: Build
+        run: tools/build-swift-library.sh ${{ matrix.targets }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: swift-library-${{ matrix.os }}
+          path: bindings/swift/*.artifactbundle
+          if-no-files-found: error
+          retention-days: 1
+
+  # One bundle with the libraries of all platforms, and its checksum, which SwiftPM needs to use it as a download.
+  swift-bundle:
+    name: swift bundle
+    needs: swift-library
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: swift-library-*
+          path: bindings/swift
+          merge-multiple: true
+      - name: Zip
+        run: |
+          tools/build-swift-library.sh --index
+          cat bindings/swift/moof_c.artifactbundle/info.json
+          cd bindings/swift
+          zip -qr -9 "$RUNNER_TEMP/moof_c.artifactbundle.zip" moof_c.artifactbundle
+          ls -l "$RUNNER_TEMP"/*.zip
+          echo "checksum: $(swift package compute-checksum "$RUNNER_TEMP/moof_c.artifactbundle.zip")"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: swift-bundle
+          path: ${{ runner.temp }}/moof_c.artifactbundle.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  # The Swift tests on each platform with that bundle.
+  swift:
+    name: swift (${{ matrix.os }})
+    needs: swift-bundle
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: compnerd/gha-setup-swift@9ff1ee4c44888c5817fc14d1b257ac8cabb4935f # v0.5.1
+        if: runner.os == 'Windows'
+        with:
+          swift-version: swift-${{ env.SWIFT_VERSION }}-release
+          swift-build: ${{ env.SWIFT_VERSION }}-RELEASE
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: swift-bundle
+          path: bindings/swift
+      # not every version of Git for Windows has unzip
+      - name: Unzip
+        run: cd bindings/swift && cmake -E tar xf moof_c.artifactbundle.zip
+      - name: Test
+        env:
+          SWIFT_LIBRARY: present
+        run: tools/check-all.sh --require-all --only swift
+      - name: Test with the thread sanitizer
+        if: runner.os == 'macOS'
+        run: swift test --sanitize=thread --scratch-path .build/tsan --filter nodesOnManyThreads
+      - name: Test again on the oldest supported version
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          rm -rf .build
+          docker run --rm -v "$PWD:/work" -w /work -e SWIFT_LIBRARY=present "swift:$SWIFT_OLDEST_VERSION-bookworm" tools/check-all.sh --require-all --only swift
