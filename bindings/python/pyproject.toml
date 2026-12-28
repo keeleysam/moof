@@ -1,0 +1,41 @@
+[build-system]
+# maturin builds the uniffi-bindgen that it needs from rust/ffi-python. An older one, such as 1.9, doesn't turn on the feature for that.
+requires = ["maturin>=1.12,<2"]
+build-backend = "maturin"
+
+[project]
+name = "moof"
+version = "0.1.0"
+description = "NSPredicate, NSRegularExpression and other parts of Apple's Foundation, with the same answers that Apple's give"
+readme = "README.md"
+requires-python = ">=3.10"
+# The wheels have UniFFI in them, which is MPL-2.0.
+license = "MIT AND Unicode-3.0 AND ICU AND MPL-2.0"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.txt"]
+dependencies = []
+authors = [{ name = "Samuel Keeley" }]
+keywords = ["nspredicate", "nsregularexpression", "foundation", "macos", "munki"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Rust",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://github.com/keeleysam/moof/blob/main/docs/predicates.md"
+Changelog = "https://github.com/keeleysam/moof/blob/main/CHANGELOG.md"
+Source = "https://github.com/keeleysam/moof"
+
+[tool.maturin]
+bindings = "uniffi"
+manifest-path = "../../rust/ffi-python/Cargo.toml"
+python-source = "python"
+module-name = "moof._native"
+# `maturin develop` leaves the generated bindings and the library in the source tree. A wheel build writes its own copies, so these must not be picked up from the tree as well, and nor must the caches that running the package leaves there.
+exclude = [{ path = "python/*/_native/**", format = "wheel" }, { path = "**/__pycache__/**", format = "wheel" }]

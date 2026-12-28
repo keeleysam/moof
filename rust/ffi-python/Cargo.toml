@@ -1,0 +1,23 @@
+[package]
+name = "moof-ffi-python"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+moof = { path = "../core" }
+moof-ffi-c = { path = "../ffi-c" }
+uniffi = "0.32"
+
+[features]
+# The uniffi-bindgen binary that maturin runs is built from this crate, since 0.32 is not on PyPI. Build it with `--features cli`.
+cli = ["uniffi/cli"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["cli"]
