@@ -147,6 +147,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "moof-wasm-raw"
+version = "0.1.0"
+dependencies = [
+ "moof",
+]
+
+[[package]]
 name = "object"
 version = "0.39.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
