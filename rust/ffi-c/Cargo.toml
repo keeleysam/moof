@@ -1,0 +1,19 @@
+[package]
+name = "moof-ffi-c"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# The library has a name of its own, since the core crate's is moof. A program links the static library; the Python binding takes the crate into its own.
+[lib]
+name = "moof_c"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+moof = { path = "../core" }
+# a stack of its own for a call where the thread has little left
+stacker = "0.1"
+
+[dev-dependencies]
+serde_json = "1"
