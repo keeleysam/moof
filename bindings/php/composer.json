@@ -1,0 +1,16 @@
+{
+    "name": "keeleysam/moof",
+    "description": "Know what Apple will say: NSPredicate, NSRegularExpression and version comparison on macOS, Linux and Windows",
+    "type": "library",
+    "license": "MIT AND Unicode-3.0 AND ICU",
+    "homepage": "https://github.com/keeleysam/moof",
+    "require": {
+        "php": ">=8.2",
+        "ext-ffi": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": { "Moof\\": "src/" },
+        "files": ["src/functions.php"]
+    }
+}
