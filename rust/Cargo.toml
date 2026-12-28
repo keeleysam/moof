@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["uregex"]
+
+# The tests run several times faster than without optimization, and still check for overflow.
+[profile.dev]
+opt-level = 1
+# A build of every section takes 11 GB with full debug information and incremental compilation.
+debug = "line-tables-only"
+incremental = false
+
+# UniFFI needs unwinding, so the release profile keeps panic = "unwind". Wasm builds use `--profile wasm`.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+
+# opt-level "s" makes the module 9% larger than "z", and a short evaluation takes about two thirds of the time. 2 makes it a third larger again, and that evaluation another sixth faster under wazero.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+strip = true
+panic = "abort"
