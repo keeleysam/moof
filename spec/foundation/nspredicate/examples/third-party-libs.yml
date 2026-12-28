@@ -1,0 +1,1325 @@
+# Example predicates: third-party NSPredicate parsers and builders. See README.md.
+source:
+  name: 'NSPredicate parsers and builders: test suites'
+  url: 'https://github.com'
+  license: 'per entry'
+  revision: 'per entry'
+  retrieved: '2026-12-11'
+entries:
+- id: thirdparty-test-parses
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '1 = 2'
+  kind: test-suite
+  purpose: 'Test: parses'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+- id: thirdparty-testcomparisonoptions-parses
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '''Hello World'' =[cd] ''hello world'''
+  kind: test-suite
+  purpose: 'TestComparisonOptions: parses'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  notes: 'No evaluation asserted.'
+- id: thirdparty-testformatarguments-format-is-10-1
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%d = 1'
+  kind: test-suite
+  purpose: 'TestFormatArguments: Format is (10 == 1)'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  args: [{"type": "number", "value": 10}]
+- id: thirdparty-testkeypathformatarguments-true-for-a-hi
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%K =[c] ''Hi'''
+  kind: test-suite
+  purpose: 'TestKeyPathFormatArguments: true for A = "hi"'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  args: [{"type": "keypath", "value": "A"}]
+  object: {"A": "hi"}
+  expect: true
+  notes: 'npredicate is a C# reimplementation; its results are its own, not checked against Apple.'
+- id: thirdparty-testselfbeginswith-one-of-seven-names-nick
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'SELF BEGINSWITH ''N'''
+  kind: test-suite
+  purpose: 'TestSelfBeginsWith: one of seven names (Nick)'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: "Nick"
+  expect: true
+- id: thirdparty-testselfbeginswith-one-of-seven-names-nick-2
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'SELF BEGINSWITH ''N'''
+  kind: test-suite
+  purpose: 'TestSelfBeginsWith: one of seven names (Nick)'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: "James"
+  expect: false
+- id: thirdparty-testkeypath
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'A MATCHES ''.*World$'''
+  kind: test-suite
+  purpose: 'TestKeyPath'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"A": "Hello World"}
+  expect: true
+- id: thirdparty-testnestedkeypath
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'P.P.A MATCHES ''.*World$'''
+  kind: test-suite
+  purpose: 'TestNestedKeyPath'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"P": {"P": {"A": "Hello World"}}}
+  expect: true
+- id: thirdparty-testnull
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'SELF.A == nil'
+  kind: test-suite
+  purpose: 'TestNull'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {}
+  expect: true
+- id: thirdparty-constant-predicate-test
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Same predicate as: apple-guide-a-predicate-that-always-evaluates-to-true, darling-auth-fetch-matches-carol-bob-alice-alina-dave-mi, realm-testqueryondeletedarrayproperty-query-used-by-th.'
+- id: thirdparty-constant-predicate-test-2
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Same predicate as: apple-guide-a-predicate-that-always-evaluates-to-false, darling-auth-fetch-matches-nothing-2.'
+- id: thirdparty-constant-predicate-test-3
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE OR TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-constant-predicate-test-4
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE OR TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-constant-predicate-test-5
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE OR FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-constant-predicate-test-6
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE OR FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+- id: thirdparty-constant-predicate-test-7
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE AND TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-constant-predicate-test-8
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE AND TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+- id: thirdparty-constant-predicate-test-9
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'TRUEPREDICATE AND FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+- id: thirdparty-constant-predicate-test-10
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'FALSEPREDICATE AND FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+- id: thirdparty-constant-predicate-test-11
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'NOT FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-constant-predicate-test-12
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'NOT TRUEPREDICATE'
+  kind: test-suite
+  purpose: 'constant predicate test'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: false
+- id: thirdparty-testbetween-1-is-between
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%d BETWEEN { 0, 2 }'
+  kind: test-suite
+  purpose: 'TestBetween: 1 is between'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  args: [{"type": "number", "value": 1}]
+  object: null
+  expect: true
+- id: thirdparty-testbetween-3-is-not
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%d BETWEEN { 0, 2 }'
+  kind: test-suite
+  purpose: 'TestBetween: 3 is not'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  args: [{"type": "number", "value": 3}]
+  object: null
+  expect: false
+- id: thirdparty-testkeypathcollection
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'ANY B.Collection.S BEGINSWITH ''Hello'''
+  kind: test-suite
+  purpose: 'TestKeyPathCollection'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: true
+- id: thirdparty-testkeypathcollection-2
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'ALL B.Collection.S ENDSWITH ''World'''
+  kind: test-suite
+  purpose: 'TestKeyPathCollection'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: true
+- id: thirdparty-testkeypathcollection-3
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'ALL B.Collection.S BEGINSWITH ''Hello'''
+  kind: test-suite
+  purpose: 'TestKeyPathCollection'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: false
+- id: thirdparty-testkeypathcollection-4
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'NONE B.Collection.S BEGINSWITH ''Gday'''
+  kind: test-suite
+  purpose: 'TestKeyPathCollection'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: true
+- id: thirdparty-testkeypathcollection-5
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'NONE B.Collection.S BEGINSWITH ''Hello'''
+  kind: test-suite
+  purpose: 'TestKeyPathCollection'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: false
+- id: thirdparty-testcaseinsensitiveproperties-lowercase-key-path
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'ANY b.collection.s BEGINSWITH ''Hello'''
+  kind: test-suite
+  purpose: 'TestCaseInsensitiveProperties: lowercase key paths still resolve'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: {"B": {"Collection": [{"S": "Hello World"}, {"S": "Goodbye Cruel World"}]}}
+  expect: true
+  notes: 'npredicate resolves C# properties case-insensitively; Apple KVC is case sensitive, so on a dictionary Apple would not match.'
+- id: thirdparty-testvariablebindings-42-42
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '$varA == $varB'
+  kind: test-suite
+  purpose: 'TestVariableBindings: 42 == 42'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  variables: {"varA": 42, "varB": 42}
+  expect: true
+- id: thirdparty-testvariablebindings-42-43
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '$varA == $varB'
+  kind: test-suite
+  purpose: 'TestVariableBindings: 42 != 43'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  variables: {"varA": 42, "varB": 43}
+  expect: false
+- id: thirdparty-testcomparestringandguid-a-guid-equals-its-strin
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%@ == %@'
+  kind: test-suite
+  purpose: 'TestCompareStringAndGuid: a Guid equals its string form'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  notes: 'Arguments are a string and a System.Guid; npredicate-specific.'
+- id: thirdparty-testnumericupcast-42-42l
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%d == %ld'
+  kind: test-suite
+  purpose: 'TestNumericUpcast: 42 == 42L'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  args: [{"type": "number", "value": 42}, {"type": "number", "value": 42}]
+  object: null
+  expect: true
+- id: thirdparty-testfloatconversion
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '10 < 11.0'
+  kind: test-suite
+  purpose: 'TestFloatConversion'
+  where: 'nPredicate.Tests/ParseTest.cs'
+  valid: true
+  object: null
+  expect: true
+- id: thirdparty-test-cs-int16-4-int32-5
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: '%@ < %@'
+  kind: test-suite
+  purpose: 'Test.cs: Int16? 4 < Int32 5'
+  where: 'nPredicate.Tests/Test.cs'
+  valid: true
+  args: [{"type": "number", "value": 4}, {"type": "number", "value": 5}]
+  object: null
+  expect: true
+- id: thirdparty-entity-framework-translation-test-against-a-test
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'SUBQUERY(Watchers, $user, $user.Name BEGINSWITH ''James'').@count > 0'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-2
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'Content MATCHES ''.*World$'''
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-3
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'Author.Name == ''James Howard'''
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-4
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'CreationDate > ModificationDate'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-5
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'CreationDate < ModificationDate'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-6
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'CreationDate < FUNCTION(now(), ''dateByAddingDays:'', -4)'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+  notes: 'dateByAddingDays: is an npredicate extension function.'
+- id: thirdparty-entity-framework-translation-test-against-a-test-7
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'CreationDate < FUNCTION(now(), ''dateByAddingDays:'', -2)'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+  notes: 'dateByAddingDays: is an npredicate extension function.'
+- id: thirdparty-entity-framework-translation-test-against-a-test-8
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'MaybeDate < NOW()'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-entity-framework-translation-test-against-a-test-9
+  source:
+    name: 'realartists/npredicate (C# NSPredicate to LINQ)'
+    url: 'https://github.com/realartists/npredicate'
+    license: 'MIT'
+    revision: '5b151f27a8996f1b3a4efc51efcfca142c2226e5'
+    retrieved: '2026-12-11'
+  predicate: 'MaybeDate == nil'
+  kind: other
+  purpose: 'Entity Framework translation test against a test database'
+  where: 'nPredicate.Tests/EFTest.cs'
+  valid: true
+- id: thirdparty-testdescription-the-pure-swift-predicate-descrip
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'name == "Coleman"'
+  kind: test-suite
+  purpose: 'testDescription: the pure Swift predicate description equals NSPredicate(format:).description'
+  where: 'Tests/PredicateTests/NSPredicateTests.swift'
+  valid: true
+  notes: 'On Apple platforms the test asserts the description of NSPredicate(format:) of this string equals it.'
+- id: thirdparty-testdescription-the-pure-swift-predicate-descrip-2
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'name != nil'
+  kind: test-suite
+  purpose: 'testDescription: the pure Swift predicate description equals NSPredicate(format:).description'
+  where: 'Tests/PredicateTests/NSPredicateTests.swift'
+  valid: true
+  notes: 'On Apple platforms the test asserts the description of NSPredicate(format:) of this string equals it.'
+- id: thirdparty-testdescription-the-pure-swift-predicate-descrip-3
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'NOT name == nil'
+  kind: test-suite
+  purpose: 'testDescription: the pure Swift predicate description equals NSPredicate(format:).description'
+  where: 'Tests/PredicateTests/NSPredicateTests.swift'
+  valid: true
+  notes: 'On Apple platforms the test asserts the description of NSPredicate(format:) of this string equals it.'
+- id: thirdparty-expected-description-of-a-predicate-built-with-t
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'isValid == false'
+  kind: test-suite
+  purpose: 'expected description of a predicate built with the Swift DSL'
+  where: 'Tests/PredicateTests/PredicateTests.swift:31'
+  valid: true
+  notes: 'Description output of PureSwift Predicate, written in NSPredicate syntax; NSPredicateTests compares such descriptions with toFoundation() output on Apple.'
+- id: thirdparty-expected-description-of-a-predicate-built-with-t-2
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: '((id > 0 AND id != 99) AND name BEGINSWITH "C") AND name CONTAINS[cd] "COLE"'
+  kind: test-suite
+  purpose: 'expected description of a predicate built with the Swift DSL'
+  where: 'Tests/PredicateTests/PredicateTests.swift:65'
+  valid: true
+  notes: 'Description output of PureSwift Predicate, written in NSPredicate syntax; NSPredicateTests compares such descriptions with toFoundation() output on Apple.'
+- id: thirdparty-expected-description-of-a-predicate-built-with-t-3
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: '(ANY name IN {"coleman", "miller"} AND ANY id IN {1, 2, 3}) OR ALL id IN {}'
+  kind: test-suite
+  purpose: 'expected description of a predicate built with the Swift DSL'
+  where: 'Tests/PredicateTests/PredicateTests.swift:77'
+  valid: true
+  notes: 'Description output of PureSwift Predicate, written in NSPredicate syntax; NSPredicateTests compares such descriptions with toFoundation() output on Apple.'
+- id: thirdparty-expected-description-of-a-predicate-built-with-t-4
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'name IN {"coleman", "miller"} AND id IN {1, 2, 3}'
+  kind: test-suite
+  purpose: 'expected description of a predicate built with the Swift DSL'
+  where: 'Tests/PredicateTests/PredicateTests.swift:86'
+  valid: true
+  notes: 'Description output of PureSwift Predicate, written in NSPredicate syntax; NSPredicateTests compares such descriptions with toFoundation() output on Apple.'
+- id: thirdparty-expected-description-with-a-date-constant
+  source:
+    name: 'PureSwift/Predicate'
+    url: 'https://github.com/PureSwift/Predicate'
+    license: 'MIT'
+    revision: 'ba07f7523b15ddd0c54ea717b9429ac294d5955b'
+    retrieved: '2026-12-11'
+  predicate: 'name MATCHES[c] "event \d" AND start < 4001-01-01 00:00:00 +0000 AND speakers.@count > 0'
+  kind: test-suite
+  purpose: 'expected description with a date constant'
+  where: 'Tests/PredicateTests/PredicateTests.swift:241'
+  valid: unknown
+  notes: 'A date constant printed as its description; not parseable as written.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == ""'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-2
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title BEGINSWITH %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-3
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title CONTAINS %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-4
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title BEGINSWITH[c] %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-5
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title CONTAINS[d] %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-6
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title MATCHES[cd] %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-7
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'isAwesome == true'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-8
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'friends.@count == 0'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-9
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'SUBQUERY(friends, $CerberusItem, $CerberusItem.isHungry == true && $CerberusItem.isAwesome == true).@count == 0'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-10
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: '!(bestElfFriend == nil) && bestElfFriend == %@ && bestElfFriend.enemy.birthdate == %@ && bestElfFriend.title == %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-11
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ && birthdate < %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-12
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ && birthdate < %@ && isAwesome == %@ && age == 5'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these. The Swift source writes age == \(age) with let age = 5; recorded as the string NSPredicate receives.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-13
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ || birthdate < %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-14
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ || birthdate < %@ || isAwesome == %@ || age == 5'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these. The Swift source writes age == \(age) with let age = 5; recorded as the string NSPredicate receives.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-15
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ || title == %@ || title == %@ && birthdate == %@ || isAwesome == true && birthdate == %@ || isAwesome == true'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-16
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: '(title == %@ || title == %@ || title == %@) && (birthdate == %@ || isAwesome == true) && (birthdate == %@ || isAwesome == true)'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-17
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'title == %@ && birthdate == %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-that-the-builder-mus-18
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'isAwesome == true && isHungry == true'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) that the builder must equal'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these.'
+- id: thirdparty-nested-subquery-with-a-reused-variable-name
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'SUBQUERY(friends, $CerberusItem, $CerberusItem.title == "The Almighty Kraken" OR $CerberusItem.age > 5.5 OR $CerberusItem.isHungry == true OR ($CerberusItem.birthdate == %@ AND (NOT SUBQUERY($CerberusItem.subordinates, $ElfItem, $ElfItem.title == "The Lowly Elf").@count > 0) && SUBQUERY($CerberusItem.subordinates, $CerberusItem, $CerberusItem.birthdate == %@ || $CerberusItem.age == 5.5).@count > 0)).@count == 0'
+  kind: test-suite
+  purpose: 'nested SUBQUERY with a reused variable name'
+  where: 'Tests/PrediKitTests.swift:328'
+  valid: true
+  notes: 'PrediKit tests compare their builder output with NSPredicate(format:).predicateFormat on Apple, so Apple parses these. The Swift source interpolates \(age) with let age = 5.5; recorded as the string NSPredicate receives. The inner SUBQUERY reuses $CerberusItem as its variable.'
+- id: thirdparty-predicateformat-apple-gives-for-of-two-predicate
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: '(title == "The Almighty Kraken" AND birthdate == "October 4") AND (isAwesome == 1 AND isHungry == 1)'
+  kind: test-suite
+  purpose: 'predicateFormat Apple gives for && / || of two predicates: true is printed as 1'
+  where: 'Tests/PrediKitTests.swift:339'
+  valid: true
+  notes: 'This is Apple predicateFormat output the test asserts.'
+- id: thirdparty-predicateformat-apple-gives-for-of-two-predicate-2
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: '(title == "The Almighty Kraken" AND birthdate == "October 4") OR (isAwesome == 1 AND isHungry == 1)'
+  kind: test-suite
+  purpose: 'predicateFormat Apple gives for && / || of two predicates: true is printed as 1'
+  where: 'Tests/PrediKitTests.swift:339'
+  valid: true
+  notes: 'This is Apple predicateFormat output the test asserts.'
+- id: thirdparty-predikit-predicatestring-for-a-builder-call
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'SELF == nil'
+  kind: test-suite
+  purpose: 'PrediKit predicateString for a builder call'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit''s own string; it is passed to NSPredicate(format:).'
+- id: thirdparty-predikit-predicatestring-for-a-builder-call-2
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: '!(title == nil)'
+  kind: test-suite
+  purpose: 'PrediKit predicateString for a builder call'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit''s own string; it is passed to NSPredicate(format:).'
+- id: thirdparty-predikit-predicatestring-for-a-builder-call-3
+  source:
+    name: 'KrakenDev/PrediKit'
+    url: 'https://github.com/KrakenDev/PrediKit'
+    license: 'MIT'
+    revision: '8588529d9f5e19f77a7bb362c8de09feff684d2c'
+    retrieved: '2026-12-11'
+  predicate: 'bestElfFriend IN %@'
+  kind: test-suite
+  purpose: 'PrediKit predicateString for a builder call'
+  where: 'Tests/PrediKitTests.swift'
+  valid: true
+  notes: 'PrediKit''s own string; it is passed to NSPredicate(format:).'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'age == 10'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-2
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'age LIKE 10'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. LIKE against a number.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-3
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'age BETWEEN %@'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Same predicate as: realm-testpredicatemisuse-realm-raises-exactly-two-obj, winobjc-stringformatbetween-ages-0-to-3-match-count-4.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-4
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == ''kyle'''
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-5
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'hasName == NO'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-6
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name LIKE ''k*'''
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-7
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == Kyle'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-8
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == Kyle AND age >= 21'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-9
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == Kyle OR age >= 21'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-10
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'NOT name == Kyle'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-11
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == Kyle AND age > 27'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-12
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'isEmployed == YES'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-13
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'NOT (name == Kyle AND age > 27)'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these. Kyle is unquoted, so it is a key path compared with the key path name.'
+- id: thirdparty-expected-nspredicate-format-for-an-attribute-ope-14
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'isEmployed == NO'
+  kind: test-suite
+  purpose: 'expected NSPredicate(format:) for an attribute operator or QuerySet filter'
+  where: 'Tests/QueryKitTests (AttributeTests, KeyPathTests, PredicateTests, QuerySetTests).swift'
+  valid: true
+  notes: 'QueryKit compares its operators'' output with NSPredicate(format:) using isEqual:, so Apple parses these.'
+- id: thirdparty-the-description-apple-gives-for-attribute-nil
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == <null>'
+  kind: test-suite
+  purpose: 'the description Apple gives for attribute == nil'
+  where: 'Tests/QueryKitTests/AttributeTests.swift:111'
+  valid: unknown
+  notes: 'Description output, not input: older Foundation printed a nil constant as <null>. Not parseable as written.'
+- id: thirdparty-the-description-apple-gives-for-a-queryset-filte
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'name == "Kyle"'
+  kind: test-suite
+  purpose: 'the description Apple gives for a QuerySet filter'
+  where: 'Tests/QueryKitTests/QuerySetTests.swift'
+  valid: true
+  notes: 'Description output asserted by the test.'
+- id: thirdparty-the-description-apple-gives-for-a-queryset-filte-2
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'company.name == "Cocode"'
+  kind: test-suite
+  purpose: 'the description Apple gives for a QuerySet filter'
+  where: 'Tests/QueryKitTests/QuerySetTests.swift'
+  valid: true
+  notes: 'Description output asserted by the test.'
+- id: thirdparty-the-description-apple-gives-for-a-queryset-filte-3
+  source:
+    name: 'QueryKit/QueryKit'
+    url: 'https://github.com/QueryKit/QueryKit'
+    license: 'BSD-2-Clause'
+    revision: '6542e1129885173d31cc6206855bd8abb52b446a'
+    retrieved: '2026-12-11'
+  predicate: 'NOT name == "Kyle"'
+  kind: test-suite
+  purpose: 'the description Apple gives for a QuerySet filter'
+  where: 'Tests/QueryKitTests/QuerySetTests.swift'
+  valid: true
+  notes: 'Description output asserted by the test.'
+- id: thirdparty-translates-to-a-mongodb-query-name-victor-age-gt
+  source:
+    name: 'tjboneman/NSPredicate-MongoDB-Adaptor'
+    url: 'https://github.com/tjboneman/NSPredicate-MongoDB-Adaptor'
+    license: 'MIT'
+    revision: 'fce0cd01913bd4393db0c3dd33404cb7e9ebec88'
+    retrieved: '2026-12-11'
+  predicate: 'name == %@ AND age > %@'
+  kind: test-suite
+  purpose: 'translates to a MongoDB query {name: Victor, age: {$gt: 18}} (optimized) or an $and of both'
+  where: 'Tests/MongoDBPredicateAdaptorTests/MongoDBPredicateAdaptorTests.swift:8'
+  valid: true
+  args: [{"type": "string", "value": "Victor"}, {"type": "number", "value": 18}]
+- id: thirdparty-translates-to-a-mongodb-range-query
+  source:
+    name: 'tjboneman/NSPredicate-MongoDB-Adaptor'
+    url: 'https://github.com/tjboneman/NSPredicate-MongoDB-Adaptor'
+    license: 'MIT'
+    revision: 'fce0cd01913bd4393db0c3dd33404cb7e9ebec88'
+    retrieved: '2026-12-11'
+  predicate: 'age > %@ AND age < %@'
+  kind: test-suite
+  purpose: 'translates to a MongoDB range query'
+  where: 'Tests/MongoDBPredicateAdaptorTests/MongoDBPredicateAdaptorTests.swift:51'
+  valid: true
+- id: thirdparty-core-data-fetch-request-predicate-in-magicalreco
+  source:
+    name: 'magicalpanda/MagicalRecord'
+    url: 'https://github.com/magicalpanda/MagicalRecord'
+    license: 'MIT'
+    revision: '6031f608b79c1d6802007aaed6efd100e11f59ba'
+    retrieved: '2026-12-11'
+  predicate: 'mappedStringAttribute = ''Test Predicate'''
+  kind: core-data
+  purpose: 'Core Data fetch request predicate in MagicalRecord tests'
+  where: 'Tests/Core/NSManagedObjectHelperTests.m:27'
+  valid: true
+- id: thirdparty-core-data-fetch-request-predicate-in-magicalreco-2
+  source:
+    name: 'magicalpanda/MagicalRecord'
+    url: 'https://github.com/magicalpanda/MagicalRecord'
+    license: 'MIT'
+    revision: '6031f608b79c1d6802007aaed6efd100e11f59ba'
+    retrieved: '2026-12-11'
+  predicate: 'mappedStringAttribute = nil'
+  kind: core-data
+  purpose: 'Core Data fetch request predicate in MagicalRecord tests'
+  where: 'Tests/Core/NSManagedObjectHelperTests.m:41'
+  valid: true
+- id: thirdparty-core-data-fetch-request-predicate-in-magicalreco-3
+  source:
+    name: 'magicalpanda/MagicalRecord'
+    url: 'https://github.com/magicalpanda/MagicalRecord'
+    license: 'MIT'
+    revision: '6031f608b79c1d6802007aaed6efd100e11f59ba'
+    retrieved: '2026-12-11'
+  predicate: 'mappedStringAttribute = ''1'''
+  kind: core-data
+  purpose: 'Core Data fetch request predicate in MagicalRecord tests'
+  where: 'Tests/Core/NSManagedObjectHelperTests.m:99'
+  valid: true

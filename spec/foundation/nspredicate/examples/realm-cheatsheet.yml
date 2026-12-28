@@ -1,0 +1,277 @@
+# Example predicates: Realm NSPredicate cheatsheet. See README.md.
+source:
+  name: 'Realm, "NSPredicate Cheatsheet" (PDF)'
+  url: 'https://static.realm.io/downloads/files/NSPredicateCheatsheet.pdf'
+  license: 'copyright Realm Inc., quoted for testing'
+  revision: 'Last-Modified 2017-10-20'
+  retrieved: '2026-12-11'
+entries:
+- id: realm-cheatsheet-format-string-summary-object-s-attribute-name-is
+  predicate: 'attributeName == %@'
+  kind: docs
+  purpose: 'Format String Summary: object''s attribute name is equal to value passed in'
+  where: 'page 1'
+  valid: true
+  notes: 'Same predicate as: apple-guide-the-value-of-key-attributename-equals-the-object.'
+- id: realm-cheatsheet-format-string-summary-pass-a-string-variable-to
+  predicate: '%K == %@'
+  kind: docs
+  purpose: 'Format String Summary: pass a string variable to %K, it will be represented as a keypath'
+  where: 'page 1'
+  valid: true
+  notes: 'Same predicate as: apple-guide-the-value-of-key-k-equals-the-object, apportable-keypathsubstitutionpredicate-k-equals.'
+- id: realm-cheatsheet-format-string-summary-templated-predicate-checks
+  predicate: '%name IN $NAME_LIST'
+  kind: docs
+  purpose: 'Format String Summary: templated predicate, checks if the value of key name is in $NAME_LIST'
+  where: 'page 1'
+  valid: true
+  notes: 'Typo in the source for name IN $NAME_LIST: %n is a printf conversion (it writes the count of characters so far), so this is unsafe or a parse error, not a key path.'
+- id: realm-cheatsheet-format-string-summary-checks-if-the-constant-val
+  predicate: '''name'' IN $NAME_LIST'
+  kind: docs
+  purpose: 'Format String Summary: checks if the constant value ''name'' is in $NAME_LIST'
+  where: 'page 1'
+  valid: true
+  notes: 'Same predicate as: apple-guide-template-the-constant-name-is-in-name-list.'
+- id: realm-cheatsheet-predicatewithformat-example-with-minecraft
+  predicate: 'title == %@'
+  kind: docs
+  purpose: 'predicateWithFormat example with @"minecraft"'
+  where: 'page 1'
+  valid: true
+  args: [{"type": "string", "value": "minecraft"}]
+- id: realm-cheatsheet-in-example
+  predicate: 'name IN {''Milk'', ''Eggs'', ''Bread''}'
+  kind: docs
+  purpose: 'IN example'
+  where: 'page 1'
+  valid: true
+  notes: 'The PDF uses typographic quotes (‘Milk’); transcribed with ASCII single quotes.'
+- id: realm-cheatsheet-between-example
+  predicate: '1 Between {0, 33}'
+  kind: docs
+  purpose: 'BETWEEN example'
+  where: 'page 1'
+  valid: true
+  notes: 'Mixed-case keyword as written.'
+- id: realm-cheatsheet-between-example-2
+  predicate: 'expenses BETWEEN {200, 400}'
+  kind: docs
+  purpose: 'BETWEEN example'
+  where: 'page 1'
+  valid: true
+- id: realm-cheatsheet-compound-predicate-example
+  predicate: 'age == 40 AND price > 67'
+  kind: docs
+  purpose: 'compound predicate example'
+  where: 'page 1'
+  valid: true
+- id: realm-cheatsheet-keypath-collection-query-example-avg
+  predicate: 'expenses.@avg.doubleValue < 200'
+  kind: docs
+  purpose: 'keypath collection query example (@avg)'
+  where: 'page 1'
+  valid: true
+  notes: '@avg followed by a further key, doubleValue.'
+- id: realm-cheatsheet-string-comparison-example
+  predicate: 'name BEGINS WITH ''m'''
+  kind: docs
+  purpose: 'string comparison example'
+  where: 'page 1'
+  valid: true
+  notes: 'The cheatsheet writes BEGINS WITH with a space; Apple''s operator is BEGINSWITH, so as written this is very likely a parse error.'
+- id: realm-cheatsheet-subquery-example-projects-with-tasks-that-were-n
+  predicate: "SUBQUERY(tasks, $task, $task.completionDate != nil AND $task.user = 'Alex')\n.@count > 0"
+  kind: docs
+  purpose: 'SUBQUERY example: projects with tasks that were not completed by user Alex'
+  where: 'page 1'
+  valid: true
+  notes: 'Line break as laid out in the PDF; the page 2 copy has the same text. The description contradicts the predicate (it matches completed tasks).'
+- id: realm-cheatsheet-aggregate-operator-example
+  predicate: 'ALL expenses > 1000'
+  kind: docs
+  purpose: 'aggregate operator example'
+  where: 'page 1'
+  valid: true
+- id: realm-cheatsheet-using-self-which-of-my-apartments-owe-the-water
+  predicate: 'SELF IN %@'
+  kind: docs
+  purpose: 'Using SELF: which of my apartments owe the water bill'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  notes: 'Argument is the array addressesThatOweWaterBill. Same predicate as: apple-guide-evaluatewithobject-of-a-member-of-the-argument-a, darling-object-comparison-with-managed-objects-or-an-nsm-7.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "Sarah"
+  expect: true
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah-2
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "Silva"
+  expect: false
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah-3
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "silva"
+  expect: false
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah-4
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "Silvy"
+  expect: false
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah-5
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "Silvia"
+  expect: false
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-wildcard-section-self-sarah-returns-sarah-6
+  predicate: 'SELF == %@'
+  kind: docs
+  purpose: 'LIKE wildcard section: SELF == "Sarah" returns Sarah'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Sarah"}]
+  object: "Si*"
+  expect: false
+  notes: 'The PDF writes the argument as "Sarah" without the Objective-C @. Same predicate as: darling-object-comparison-with-managed-objects-or-an-nsm-5.'
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "Sarah"
+  expect: false
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si-2
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "Silva"
+  expect: true
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si-3
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "silva"
+  expect: true
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si-4
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "Silvy"
+  expect: true
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si-5
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "Silvia"
+  expect: true
+- id: realm-cheatsheet-like-c-si-returns-silva-silva-silvy-silvia-si-6
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: 'LIKE[c] Si* returns Silva, silva, Silvy, Silvia, Si*'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Si*"}]
+  object: "Si*"
+  expect: true
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "Sarah"
+  expect: false
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil-2
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "Silva"
+  expect: true
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil-3
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "silva"
+  expect: true
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil-4
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "Silvy"
+  expect: true
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil-5
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "Silvia"
+  expect: false
+- id: realm-cheatsheet-matches-1-character-only-like-c-silv-returns-sil-6
+  predicate: 'SELF LIKE[c] %@'
+  kind: docs
+  purpose: '? matches 1 character only: LIKE[c] Silv? returns Silva, silva, Silvy'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true
+  args: [{"type": "string", "value": "Silv?"}]
+  object: "Si*"
+  expect: false
+- id: realm-cheatsheet-c-case-insensitive-example
+  predicate: 'name CONTAINS[c] ''f'''
+  kind: docs
+  purpose: '[c] case insensitive example'
+  where: 'page 2, Tips, Tricks, & Examples'
+  valid: true

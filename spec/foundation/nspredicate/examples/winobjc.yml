@@ -1,0 +1,470 @@
+# Example predicates: WinObjC Foundation tests. See README.md.
+source:
+  name: 'microsoft/WinObjC tests/unittests/Foundation'
+  url: 'https://github.com/microsoft/WinObjC/tree/develop/tests/unittests/Foundation'
+  license: 'MIT'
+  revision: '94f6b5bfdc09d945e30607b56124b6f94a5b9d7b'
+  retrieved: '2026-12-11'
+entries:
+- id: winobjc-predicatewithformat-returns-a-non-nil-predicate
+  predicate: '1<3'
+  kind: test-suite
+  purpose: 'predicateWithFormat returns a non-nil predicate (also used for archive, copy and NOT compound tests)'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, predicate)'
+  valid: true
+- id: winobjc-stringformattest-evaluatewithobject-nil-substitu
+  predicate: '5 > 2'
+  kind: test-suite
+  purpose: 'stringFormatTest: evaluateWithObject:nil substitutionVariables:nil is YES'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatTest)'
+  valid: true
+  object: null
+  expect: true
+- id: winobjc-stringformattest-of-true-and-false-is-no
+  predicate: '(5 > 2) && (1 < 0)'
+  kind: test-suite
+  purpose: 'stringFormatTest: && of true and false is NO'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatTest)'
+  valid: true
+  object: null
+  expect: false
+- id: winobjc-stringformatcomplextest
+  predicate: '!((5 > 2) && (1 < 0) && (1 > 0))'
+  kind: test-suite
+  purpose: 'stringFormatComplexTest'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatComplexTest)'
+  valid: true
+  object: null
+  expect: true
+- id: winobjc-stringformataccessclassvarstestage-one-of-ten-an
+  predicate: 'age == %d'
+  kind: test-suite
+  purpose: 'stringFormatAccessClassVarsTestAge: one of ten animals has age 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatAccessClassVarsTestAge)'
+  valid: true
+  args: [{"type": "number", "value": 5}]
+  object: {"name": "testAnimal", "age": 5, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-stringformataccessclassvarstestage-one-of-ten-an-2
+  predicate: 'age == %d'
+  kind: test-suite
+  purpose: 'stringFormatAccessClassVarsTestAge: one of ten animals has age 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatAccessClassVarsTestAge)'
+  valid: true
+  args: [{"type": "number", "value": 5}]
+  object: {"name": "testAnimal", "age": 4, "speed": 115}
+  expect: false
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-stringformataccessclassvarstestname-all-ten-matc
+  predicate: 'name == %@'
+  kind: test-suite
+  purpose: 'stringFormatAccessClassVarsTestName: all ten match'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatAccessClassVarsTestName)'
+  valid: true
+  args: [{"type": "string", "value": "testAnimal"}]
+  object: {"name": "testAnimal", "age": 0, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9. Same predicate as: darling-securely-decoded-predicate-evaluates-once-evalua.'
+- id: winobjc-stringformatbetween-ages-0-to-3-match-count-4
+  predicate: 'age BETWEEN %@'
+  kind: test-suite
+  purpose: 'stringFormatBETWEEN: ages 0 to 3 match (count 4)'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatBETWEEN)'
+  valid: true
+  args: [{"type": "array", "value": [0, 3]}]
+  object: {"name": "testAnimal", "age": 3, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9. Same predicate as: realm-testpredicatemisuse-realm-raises-exactly-two-obj, thirdparty-expected-nspredicate-format-for-an-attribute-ope-3.'
+- id: winobjc-stringformatbetween-ages-0-to-3-match-count-4-2
+  predicate: 'age BETWEEN %@'
+  kind: test-suite
+  purpose: 'stringFormatBETWEEN: ages 0 to 3 match (count 4)'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatBETWEEN)'
+  valid: true
+  args: [{"type": "array", "value": [0, 3]}]
+  object: {"name": "testAnimal", "age": 4, "speed": 115}
+  expect: false
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9. Same predicate as: realm-testpredicatemisuse-realm-raises-exactly-two-obj, thirdparty-expected-nspredicate-format-for-an-attribute-ope-3.'
+- id: winobjc-stringformatgreater-count-5
+  predicate: 'age >= 5'
+  kind: test-suite
+  purpose: 'stringFormatGreater: count 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatGreater)'
+  valid: true
+  object: {"name": "testAnimal", "age": 5, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-stringformatgreater-count-5-2
+  predicate: 'age >= 5'
+  kind: test-suite
+  purpose: 'stringFormatGreater: count 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatGreater)'
+  valid: true
+  object: {"name": "testAnimal", "age": 4, "speed": 115}
+  expect: false
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-stringformatrange-only-the-added-cat-aged-7-matc
+  predicate: '(age >= 5) AND (age <= 8) AND (name == %@)'
+  kind: test-suite
+  purpose: 'stringFormatRange: only the added cat aged 7 matches'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatRange)'
+  valid: true
+  args: [{"type": "string", "value": "cat"}]
+  object: {"name": "cat", "age": 7, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-stringformatrange-only-the-added-cat-aged-7-matc-2
+  predicate: '(age >= 5) AND (age <= 8) AND (name == %@)'
+  kind: test-suite
+  purpose: 'stringFormatRange: only the added cat aged 7 matches'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, stringFormatRange)'
+  valid: true
+  args: [{"type": "string", "value": "cat"}]
+  object: {"name": "testAnimal", "age": 7, "speed": 115}
+  expect: false
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-keypathaccess-count-5
+  predicate: '%K >= %@'
+  kind: test-suite
+  purpose: 'keyPathAccess: count 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, keyPathAccess)'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 5}]
+  object: {"name": "testAnimal", "age": 5, "speed": 115}
+  expect: true
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-keypathaccess-count-5-2
+  predicate: '%K >= %@'
+  kind: test-suite
+  purpose: 'keyPathAccess: count 5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, keyPathAccess)'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 5}]
+  object: {"name": "testAnimal", "age": 4, "speed": 115}
+  expect: false
+  notes: 'Objects are PredicateTestAnimal instances (name, age, speed); the source asserts the count of matches among ten animals named testAnimal with ages 0 to 9.'
+- id: winobjc-beginswith-filtering-animals-by-name
+  predicate: 'name BEGINSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'BeginsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, BeginsWith)'
+  valid: true
+  args: [{"type": "string", "value": "a"}]
+  object: {"name": "aaa", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-beginswith-filtering-animals-by-name-2
+  predicate: 'name BEGINSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'BeginsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, BeginsWith)'
+  valid: true
+  args: [{"type": "string", "value": "a"}]
+  object: {"name": "Abc", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-beginswith-filtering-animals-by-name-3
+  predicate: 'name BEGINSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'BeginsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, BeginsWith)'
+  valid: true
+  args: [{"type": "string", "value": "a"}]
+  object: {"name": "adb", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-beginswith-filtering-animals-by-name-4
+  predicate: 'name BEGINSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'BeginsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, BeginsWith)'
+  valid: true
+  args: [{"type": "string", "value": "a"}]
+  object: {"name": "bcd", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-endswith-filtering-animals-by-name
+  predicate: 'name ENDSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'EndsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, EndsWith)'
+  valid: true
+  args: [{"type": "string", "value": "x"}]
+  object: {"name": "aax", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-endswith-filtering-animals-by-name-2
+  predicate: 'name ENDSWITH[cd] %@'
+  kind: test-suite
+  purpose: 'EndsWith: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, EndsWith)'
+  valid: true
+  args: [{"type": "string", "value": "x"}]
+  object: {"name": "abc", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-contains-filtering-animals-by-name
+  predicate: 'name CONTAINS[c] %@'
+  kind: test-suite
+  purpose: 'Contains: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Contains)'
+  valid: true
+  args: [{"type": "string", "value": "bc"}]
+  object: {"name": "aax", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-contains-filtering-animals-by-name-2
+  predicate: 'name CONTAINS[c] %@'
+  kind: test-suite
+  purpose: 'Contains: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Contains)'
+  valid: true
+  args: [{"type": "string", "value": "bc"}]
+  object: {"name": "ABC", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-contains2-filtering-animals-by-name
+  predicate: 'name CONTAINS[cd] %@'
+  kind: test-suite
+  purpose: 'Contains2: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Contains2)'
+  valid: true
+  args: [{"type": "string", "value": "b"}]
+  object: {"name": "aax", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-incollection-filtering-animals-by-name
+  predicate: 'name IN %@'
+  kind: test-suite
+  purpose: 'InCollection: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, InCollection)'
+  valid: true
+  args: [{"type": "array", "value": ["test1", "randomName"]}]
+  object: {"name": "test1", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals. Same predicate as: darling-auth-fetch-matches-carol-bob-7.'
+- id: winobjc-incollection-filtering-animals-by-name-2
+  predicate: 'name IN %@'
+  kind: test-suite
+  purpose: 'InCollection: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, InCollection)'
+  valid: true
+  args: [{"type": "array", "value": ["test1", "randomName"]}]
+  object: {"name": "test2", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals. Same predicate as: darling-auth-fetch-matches-carol-bob-7.'
+- id: winobjc-matches-instancefieldsfilteredbyregularexpressio
+  predicate: 'name MATCHES %@'
+  kind: test-suite
+  purpose: 'Matches_InstanceFieldsFilteredByRegularExpression: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_InstanceFieldsFilteredByRegularExpression)'
+  valid: true
+  args: [{"type": "string", "value": "t.*t"}]
+  object: {"name": "test", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-matches-instancefieldsfilteredbyregularexpressio-2
+  predicate: 'name MATCHES %@'
+  kind: test-suite
+  purpose: 'Matches_InstanceFieldsFilteredByRegularExpression: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_InstanceFieldsFilteredByRegularExpression)'
+  valid: true
+  args: [{"type": "string", "value": "t.*t"}]
+  object: {"name": "tesp", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals.'
+- id: winobjc-like-filtering-animals-by-name
+  predicate: 'name LIKE %@'
+  kind: test-suite
+  purpose: 'Like: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Like)'
+  valid: true
+  args: [{"type": "string", "value": "test*.foo"}]
+  object: {"name": "test.foo", "age": 5, "speed": 115}
+  expect: true
+  notes: 'The source asserts the match count; each object here is one of the filtered animals. The test comment says LIKE had to be limited to * and ? (fix #791). Same predicate as: darling-the-values-are-bound-never-interpreted-a-sql-lik.'
+- id: winobjc-like-filtering-animals-by-name-2
+  predicate: 'name LIKE %@'
+  kind: test-suite
+  purpose: 'Like: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Like)'
+  valid: true
+  args: [{"type": "string", "value": "test*.foo"}]
+  object: {"name": "hello.foo", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals. The test comment says LIKE had to be limited to * and ? (fix #791). Same predicate as: darling-the-values-are-bound-never-interpreted-a-sql-lik.'
+- id: winobjc-like-filtering-animals-by-name-3
+  predicate: 'name LIKE %@'
+  kind: test-suite
+  purpose: 'Like: filtering animals by name'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Like)'
+  valid: true
+  args: [{"type": "string", "value": "test*.foo"}]
+  object: {"name": "atestp.foo", "age": 5, "speed": 115}
+  expect: false
+  notes: 'The source asserts the match count; each object here is one of the filtered animals. The test comment says LIKE had to be limited to * and ? (fix #791). Same predicate as: darling-the-values-are-bound-never-interpreted-a-sql-lik.'
+- id: winobjc-matches-instancefieldsfilterbyregexendinginnumbe
+  predicate: 'name MATCHES ''t.*t[0-9]'''
+  kind: test-suite
+  purpose: 'Matches_InstanceFieldsFilterByRegexEndingInNumbers: count 2'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_InstanceFieldsFilterByRegexEndingInNumbers)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": 115}
+  expect: true
+- id: winobjc-matches-instancefieldsfilterbyregexendinginnumbe-2
+  predicate: 'name MATCHES ''t.*t[0-9]'''
+  kind: test-suite
+  purpose: 'Matches_InstanceFieldsFilterByRegexEndingInNumbers: count 2'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_InstanceFieldsFilterByRegexEndingInNumbers)'
+  valid: true
+  object: {"name": "test2", "age": 5, "speed": 115}
+  expect: true
+- id: winobjc-matches-instancefieldsfilterbyregexendinginnumbe-3
+  predicate: 'name MATCHES ''t.*t[0-9]'''
+  kind: test-suite
+  purpose: 'Matches_InstanceFieldsFilterByRegexEndingInNumbers: count 2'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_InstanceFieldsFilterByRegexEndingInNumbers)'
+  valid: true
+  object: {"name": "testp", "age": 5, "speed": 115}
+  expect: false
+- id: winobjc-matches-stringsfilteredbyregularexpression-one-o
+  predicate: 'SELF MATCHES ''.*(CAT){3,}(?!CA).*'''
+  kind: test-suite
+  purpose: 'Matches_StringsFilteredByRegularExpression: one of the six strings of the Apple guide example matches'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, Matches_StringsFilteredByRegularExpression)'
+  valid: true
+  notes: 'Asserts a count of 1 over the Apple guide array; see the apple-guide entries for per-string results. Same predicate as: apple-guide-strings-with-at-least-3-repetitions-of-cat-not-f.'
+- id: winobjc-selfaccess
+  predicate: 'self < 9'
+  kind: test-suite
+  purpose: 'SelfAccess'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SelfAccess)'
+  valid: true
+  object: 8
+  expect: true
+- id: winobjc-selfaccessobjectproperty-trailing-space
+  predicate: 'self.age <= 5 '
+  kind: test-suite
+  purpose: 'SelfAccessObjectProperty: trailing space'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SelfAccessObjectProperty)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": 115}
+  expect: true
+- id: winobjc-selfaccessobjectpropertynegatives-negative-liter
+  predicate: 'self.speed <= -5 '
+  kind: test-suite
+  purpose: 'SelfAccessObjectPropertyNegatives: negative literal, trailing space'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SelfAccessObjectPropertyNegatives)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": -7}
+  expect: true
+- id: winobjc-selfaccessobjectpropertynegatives-leading-and-tr
+  predicate: '               self.speed >= -7             '
+  kind: test-suite
+  purpose: 'SelfAccessObjectPropertyNegatives: leading and trailing spaces'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SelfAccessObjectPropertyNegatives)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": -7}
+  expect: true
+- id: winobjc-selfaccessobjectpropertynegatives-not-with-no-sp
+  predicate: '     NOT((self.speed >= -7) AND (self.age < -15))    '
+  kind: test-suite
+  purpose: 'SelfAccessObjectPropertyNegatives: NOT( with no space'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SelfAccessObjectPropertyNegatives)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": -7}
+  expect: true
+- id: winobjc-subpredicate-predicatewithsubstitutionvariables
+  predicate: 'self.speed <= $SPEED'
+  kind: test-suite
+  purpose: 'SubPredicate: predicateWithSubstitutionVariables with SPEED = -5'
+  where: 'tests/unittests/Foundation/NSPredicateTests.m, TEST(NSPredicate, SubPredicate)'
+  valid: true
+  object: {"name": "test1", "age": 5, "speed": -7}
+  variables: {"SPEED": -5}
+  expect: true
+- id: winobjc-code-comment-the-bison-output-for-expressions-su
+  predicate: ' 9 < 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSLessThanPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSLessThanPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-2
+  predicate: 'firstName < 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSLessThanPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSLessThanPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-3
+  predicate: ' 9 <= 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSLessThanOrEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSLessThanOrEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-4
+  predicate: 'age <= 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSLessThanOrEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSLessThanOrEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-5
+  predicate: ' a[someValue] > 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSGreaterThanPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSGreaterThanPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-6
+  predicate: 'age > 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSGreaterThanPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSGreaterThanPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-7
+  predicate: ' a[someValue] >= 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSGreaterThanOrEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSGreaterThanOrEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-8
+  predicate: 'age >= 10'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSGreaterThanOrEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSGreaterThanOrEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-9
+  predicate: ' a[someValue] == b'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-10
+  predicate: 'age == x'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-11
+  predicate: ' a[someValue] != b'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSNotEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSNotEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'
+- id: winobjc-code-comment-the-bison-output-for-expressions-su-12
+  predicate: 'age != x'
+  kind: test-suite
+  purpose: 'code comment: the bison output for expressions such as this is what the NSNotEqualToPredicateOperatorType test builds by hand'
+  where: 'tests/unittests/Foundation/NSComparisonPredicateTests.m, TEST(NSComparisonPredicate, NSNotEqualToPredicateOperatorType)'
+  valid: true
+  notes: 'From a comment, not executed. a[someValue] is a subscript with a key path index.'

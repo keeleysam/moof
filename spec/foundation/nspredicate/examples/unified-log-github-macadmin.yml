@@ -1,0 +1,883 @@
+# Example predicates: unified log predicates in Mac admin and MDM repositories on GitHub (code search for log show/stream --predicate, OSLogStore, eventMessage, subsystem and others, plus org and repo searches). See README.md.
+source:
+  name: 'GitHub code search: Mac admin and MDM repositories'
+  url: 'https://github.com/search?type=code'
+  license: 'per entry'
+  revision: 'per entry (commit of the matched file)'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-gha-jamf-tools-1
+  predicate: 'processImagePath Contains[c] ''softwareupdate'' AND eventMessage Contains[c] ''progress'''
+  kind: unified-log
+  purpose: 'Filter the log messages to only include ones that contain the string ''progress'''
+  where: 'Scripts/log_show_softwareupdated.sh:3'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'Alitejawi/jamf-tools'
+    url: 'https://github.com/Alitejawi/jamf-tools'
+    license: 'MIT'
+    revision: 'b59e378a'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfdash-1
+  predicate: 'subsystem == "com.jamfdash"'
+  kind: unified-log
+  purpose: 'All JamfDash messages'
+  where: 'README.md:430'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: DevliegereM/JamfDash:README.md.'
+  source:
+    name: 'DevliegereM/JamfDash'
+    url: 'https://github.com/DevliegereM/JamfDash'
+    license: 'other (NOASSERTION)'
+    revision: '78b2bc6a'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfdash-2
+  predicate: 'subsystem == "com.jamfdash" AND category == "CLIManager"'
+  kind: unified-log
+  purpose: 'CLI timing only (command duration + response size per call)'
+  where: 'README.md:433'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'DevliegereM/JamfDash'
+    url: 'https://github.com/DevliegereM/JamfDash'
+    license: 'other (NOASSERTION)'
+    revision: '78b2bc6a'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfdash-3
+  predicate: 'subsystem == "com.jamfdash" AND category == "AppState"'
+  kind: unified-log
+  purpose: 'App lifecycle (phase transitions, sync start/complete)'
+  where: 'README.md:436'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'DevliegereM/JamfDash'
+    url: 'https://github.com/DevliegereM/JamfDash'
+    license: 'other (NOASSERTION)'
+    revision: '78b2bc6a'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfdash-4
+  predicate: 'subsystem == "com.jamfdash" AND category == "Sparkle"'
+  kind: unified-log
+  purpose: 'Sparkle update check results'
+  where: 'README.md:439'
+  valid: true
+  notes: 'Relies on: subsystem, category.'
+  source:
+    name: 'DevliegereM/JamfDash'
+    url: 'https://github.com/DevliegereM/JamfDash'
+    license: 'other (NOASSERTION)'
+    revision: '78b2bc6a'
+    retrieved: '2026-12-11'
+- id: ul-gha-blueshift-1
+  predicate: 'subsystem == "com.blueshift.app"'
+  kind: unified-log
+  purpose: 'Blueshift app logging from a terminal (subsystem com.blueshift.app, last hour)'
+  where: 'README.md:204'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: Jamf-Concepts/blueshift:README.md.'
+  source:
+    name: 'Jamf-Concepts/blueshift'
+    url: 'https://github.com/Jamf-Concepts/blueshift'
+    license: 'other (NOASSERTION)'
+    revision: 'be986a4f'
+    retrieved: '2026-12-11'
+- id: ul-gha-setup-checklist-1
+  predicate: 'subsystem="com.jamf.setupchecklist"'
+  kind: unified-log
+  purpose: 'Setup Checklist logging for the last 60 minutes'
+  where: 'Extras/Logging.md:12'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'Jamf-Concepts/setup-checklist'
+    url: 'https://github.com/Jamf-Concepts/setup-checklist'
+    license: 'other (NOASSERTION)'
+    revision: '7b25bb45'
+    retrieved: '2026-12-11'
+- id: ul-gha-macadmin-1
+  predicate: '(process CONTAINS "mdmclient")'
+  kind: unified-log
+  purpose: 'Checking for MDM Client errors...'
+  where: 'Jamf Pro/Extension Attributes/Get-MgmtFrmwrkHealth.sh:964'
+  valid: true
+  notes: 'Relies on: process. Also in: ScottEKendall/JAMF-Pro-System-Scripts:First Aid - JAMF - Log Grabber.sh, ScottEKendall/JAMF-Pro-System-Scripts:First Aid - Logs - Collect Logs.sh, bartreardon/macscripts:jamf/Extension Attributes/EA_MDM_Health.sh and 5 more.'
+  source:
+    name: 'MLBZ521/MacAdmin'
+    url: 'https://github.com/MLBZ521/MacAdmin'
+    license: 'MIT'
+    revision: 'a773686f'
+    retrieved: '2026-12-11'
+- id: ul-gha-macadmin-2
+  predicate: 'process = "mdm-watchdog"'
+  kind: unified-log
+  purpose: 'Jamf Pro extension attribute: read mdm-watchdog statistics from the log'
+  where: 'Jamf Pro/Extension Attributes/Get-WatchDogMDMClientHealth.sh:162'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'MLBZ521/MacAdmin'
+    url: 'https://github.com/MLBZ521/MacAdmin'
+    license: 'MIT'
+    revision: 'a773686f'
+    retrieved: '2026-12-11'
+- id: ul-gha-macadmin-3
+  predicate: 'subsystem contains "com.apple.sx"'
+  kind: unified-log
+  purpose: 'Jamf Pro extension attribute: sysextd entries about the CrowdStrike system extension in the last minute'
+  where: 'Jamf Pro/Extension Attributes/jamf_ea_CrowdStrikeStatus.sh:395'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'MLBZ521/MacAdmin'
+    url: 'https://github.com/MLBZ521/MacAdmin'
+    license: 'MIT'
+    revision: 'a773686f'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamf-connect-monitor-1
+  predicate: 'process == ''loginwindow'' AND eventMessage CONTAINS ''<username>'''
+  kind: unified-log
+  purpose: 'Authentication attempts'
+  where: 'docs/forensics-guide.md:37'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains a <placeholder> the reader is meant to replace.'
+  source:
+    name: 'MacJediWizard/Jamf-Connect-Monitor'
+    url: 'https://github.com/MacJediWizard/Jamf-Connect-Monitor'
+    license: 'MIT'
+    revision: '91c1673b'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamf-connect-monitor-2
+  predicate: 'process == ''sudo'' AND eventMessage CONTAINS ''<username>'''
+  kind: unified-log
+  purpose: 'Sudo usage (what admin commands they ran)'
+  where: 'docs/forensics-guide.md:40'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains a <placeholder> the reader is meant to replace.'
+  source:
+    name: 'MacJediWizard/Jamf-Connect-Monitor'
+    url: 'https://github.com/MacJediWizard/Jamf-Connect-Monitor'
+    license: 'MIT'
+    revision: '91c1673b'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamf-connect-monitor-3
+  predicate: 'eventMessage CONTAINS ''add'' AND eventMessage CONTAINS ''<username>'' AND eventMessage CONTAINS ''admin'''
+  kind: unified-log
+  purpose: 'When did they become admin?'
+  where: 'docs/forensics-guide.md:101'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains a <placeholder> the reader is meant to replace.'
+  source:
+    name: 'MacJediWizard/Jamf-Connect-Monitor'
+    url: 'https://github.com/MacJediWizard/Jamf-Connect-Monitor'
+    license: 'MIT'
+    revision: '91c1673b'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamf-connect-monitor-4
+  predicate: 'process == ''sudo'' AND eventMessage CONTAINS ''$USERNAME'''
+  kind: unified-log
+  purpose: 'Recent sudo commands run by a given user (forensics guide script)'
+  where: 'docs/forensics-guide.md:137'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'MacJediWizard/Jamf-Connect-Monitor'
+    url: 'https://github.com/MacJediWizard/Jamf-Connect-Monitor'
+    license: 'MIT'
+    revision: '91c1673b'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamf-connect-monitor-5
+  predicate: '(subsystem == "com.jamf.connect.daemon") && (category == "PrivilegeElevation")'
+  kind: unified-log
+  purpose: 'Get recent elevation events based on monitoring interval'
+  where: 'scripts/jamf_connect_monitor.sh:644'
+  valid: true
+  notes: 'Relies on: subsystem, category. Also in: MacJediWizard/Jamf-Connect-Monitor:scripts/jamf_connect_monitor.sh, ScottEKendall/JAMF-Pro-System-Scripts:First Aid - JAMF - Log Grabber.sh, jamf/scripts:support/Jamf-Log-Grabber/Jamf Log Grabber and 3 more.'
+  source:
+    name: 'MacJediWizard/Jamf-Connect-Monitor'
+    url: 'https://github.com/MacJediWizard/Jamf-Connect-Monitor'
+    license: 'MIT'
+    revision: '91c1673b'
+    retrieved: '2026-12-11'
+- id: ul-gha-mastering-apple-device-deplo-1
+  predicate: 'process == "mdmclient" OR subsystem == "com.apple.ManagedClient"'
+  kind: unified-log
+  purpose: 'Intune log collection: mdmclient logs for the last 30 days'
+  where: 'shell-intune-samples-master/macOS/Config/Gather Intune Logs/gatherIntuneLogs.sh:72'
+  valid: true
+  notes: 'Relies on: process, subsystem. Also in: agen-co/agenshield:docs/troubleshoot/mdm-profile-fails-to-install.mdx, castoda14/Intune:MacOS/Config/Gather Intune Logs/gatherIntuneLogs.sh, microsoft/shell-intune-samples:macOS/Config/Gather Intune Logs/gatherIntuneLogs.sh and 2 more.'
+  source:
+    name: 'PacktPublishing/Mastering-Apple-Device-Deployment-with-Microsoft-Intune-2025'
+    url: 'https://github.com/PacktPublishing/Mastering-Apple-Device-Deployment-with-Microsoft-Intune-2025'
+    license: 'MIT'
+    revision: 'a85f9feb'
+    retrieved: '2026-12-11'
+- id: ul-gha-mastering-apple-device-deplo-2
+  predicate: 'processImagePath contains "storedownloadd" OR processImagePath contains "appstored"'
+  kind: unified-log
+  purpose: 'Collector: App Store install logs'
+  where: 'shell-intune-samples-master/macOS/Config/Gather Intune Logs/gatherIntuneLogs.sh:79'
+  valid: true
+  notes: 'Relies on: processImagePath. Also in: castoda14/Intune:MacOS/Config/Gather Intune Logs/gatherIntuneLogs.sh, microsoft/shell-intune-samples:macOS/Config/Gather Intune Logs/gatherIntuneLogs.sh, obryankm/Intuneshellsamples:macOS/Config/mdmDiagnose/diagnoseScript.sh and 1 more.'
+  source:
+    name: 'PacktPublishing/Mastering-Apple-Device-Deployment-with-Microsoft-Intune-2025'
+    url: 'https://github.com/PacktPublishing/Mastering-Apple-Device-Deployment-with-Microsoft-Intune-2025'
+    license: 'MIT'
+    revision: 'a85f9feb'
+    retrieved: '2026-12-11'
+- id: ul-gha-macos-enterprise-privileges-1
+  predicate: 'date <= %@ AND (process == %@ OR process == %@) AND subsystem == %@'
+  kind: unified-log
+  purpose: 'Read Privileges elevation entries back from the unified log with OSLogStore, up to an end date'
+  where: 'source/PrivilegesHelper/Classes/MTPrivilegesHelper.m:217'
+  valid: true
+  notes: 'The first argument is a runtime NSDate; the others are "PrivilegesDaemon", "corp.sap.privileges.extension" and kMTLogPersistentSubsystem ("com.apple.defaults"). Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: date, process, subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'SAP/macOS-enterprise-privileges'
+    url: 'https://github.com/SAP/macOS-enterprise-privileges'
+    license: 'Apache-2.0'
+    revision: '94e57384'
+    retrieved: '2026-12-11'
+- id: ul-gha-macos-enterprise-privileges-2
+  predicate: '(process == %@ OR process == %@) AND subsystem == %@'
+  kind: unified-log
+  purpose: 'Read Privileges elevation entries back from the unified log with OSLogStore (no end date)'
+  where: 'source/PrivilegesHelper/Classes/MTPrivilegesHelper.m:226'
+  valid: true
+  args:
+    - type: 'string'
+      value: 'PrivilegesDaemon'
+    - type: 'string'
+      value: 'corp.sap.privileges.extension'
+    - type: 'string'
+      value: 'com.apple.defaults'
+  notes: 'Objective-C predicateWithFormat: with literal arguments; the third is the macro kMTLogPersistentSubsystem, defined as "com.apple.defaults" in source/Shared/Constants.h at the same commit. Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: process, subsystem.'
+  source:
+    name: 'SAP/macOS-enterprise-privileges'
+    url: 'https://github.com/SAP/macOS-enterprise-privileges'
+    license: 'Apache-2.0'
+    revision: '94e57384'
+    retrieved: '2026-12-11'
+- id: ul-gha-power-monitoring-tool-for-ma-1
+  predicate: 'subsystem == %@ AND category IN %@'
+  kind: unified-log
+  purpose: 'Fetch powerd log entries in the listed categories with OSLogStore'
+  where: 'source/PowerMonitorDaemon/Classes/MTPowerMonitorDaemon.m:320'
+  valid: true
+  args:
+    - type: 'string'
+      value: 'com.apple.powerd'
+    - type: 'array'
+      value:
+        - 'assertions'
+        - 'coreSmartPowerNap'
+        - 'lowPowerMode'
+        - 'pmSettings'
+        - 'sleepWake'
+        - 'systemLoad'
+        - 'wakeRequests'
+  notes: 'Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: subsystem, category.'
+  source:
+    name: 'SAP/power-monitoring-tool-for-macos'
+    url: 'https://github.com/SAP/power-monitoring-tool-for-macos'
+    license: 'Apache-2.0'
+    revision: '6149244c'
+    retrieved: '2026-12-11'
+- id: ul-gha-sapmachine-manager-for-macos-1
+  predicate: '(process == %@ OR process == %@ OR process == %@) AND eventType == %@ AND messageType != %@'
+  kind: unified-log
+  purpose: 'Fetch SapMachine Manager log entries (log events, not debug) with OSLogStore'
+  where: 'source/SMUDaemon/SMUDaemon.m:491'
+  valid: true
+  args:
+    - type: 'string'
+      value: 'SapMachine Manager'
+    - type: 'string'
+      value: 'SapMachineXPC'
+    - type: 'string'
+      value: 'SMUDaemon'
+    - type: 'string'
+      value: 'logEvent'
+    - type: 'string'
+      value: 'debug'
+  notes: 'eventType and messageType are compared with the strings "logEvent" and "debug" passed as %@ arguments, not with the log tool constants. Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: process, eventType, messageType. In log(1) only, not in macOS 27 `log help predicates`: eventType, messageType.'
+  source:
+    name: 'SAP/sapmachine-manager-for-macos'
+    url: 'https://github.com/SAP/sapmachine-manager-for-macos'
+    license: 'Apache-2.0'
+    revision: '74294334'
+    retrieved: '2026-12-11'
+- id: ul-gha-support-1
+  predicate: 'eventMessage CONTAINS[c] ''jumpcloud'''
+  kind: unified-log
+  purpose: 'JumpCloud log collection: entries mentioning jumpcloud'
+  where: 'scripts/macos/log_collection.sh:127'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'TheJumpCloud/support'
+    url: 'https://github.com/TheJumpCloud/support'
+    license: 'MIT'
+    revision: '4904cd80'
+    retrieved: '2026-12-11'
+- id: ul-gha-support-2
+  predicate: 'senderImagePath CONTAINS[c] "JCLoginPlugin"'
+  kind: unified-log
+  purpose: 'JumpCloud log collection: login window plugin (JCLoginPlugin) events'
+  where: 'scripts/macos/log_collection.sh:128'
+  valid: true
+  notes: 'Relies on: senderImagePath.'
+  source:
+    name: 'TheJumpCloud/support'
+    url: 'https://github.com/TheJumpCloud/support'
+    license: 'MIT'
+    revision: '4904cd80'
+    retrieved: '2026-12-11'
+- id: ul-gha-support-3
+  predicate: 'process CONTAINS[c] ''DurtService'' || process CONTAINS[c] ''JumpCloudGo'''
+  kind: unified-log
+  purpose: 'JumpCloud log collection: JumpCloud Go and DurtService events'
+  where: 'scripts/macos/log_collection.sh:129'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'TheJumpCloud/support'
+    url: 'https://github.com/TheJumpCloud/support'
+    license: 'MIT'
+    revision: '4904cd80'
+    retrieved: '2026-12-11'
+- id: ul-gha-support-4
+  predicate: 'eventMessage CONTAINS[c] "SoftwareUpdateMacController"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in log_collection.sh; the source does not describe it further'
+  where: 'scripts/macos/log_collection.sh:138'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'TheJumpCloud/support'
+    url: 'https://github.com/TheJumpCloud/support'
+    license: 'MIT'
+    revision: '4904cd80'
+    retrieved: '2026-12-11'
+- id: ul-gha-support-5
+  predicate: 'process CONTAINS[c] ''appstored'''
+  kind: unified-log
+  purpose: 'Gathering software installation logs'
+  where: 'scripts/macos/log_collection.sh:232'
+  valid: true
+  notes: 'Relies on: process.'
+  source:
+    name: 'TheJumpCloud/support'
+    url: 'https://github.com/TheJumpCloud/support'
+    license: 'MIT'
+    revision: '4904cd80'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-1
+  predicate: 'subsystem == "com.apple.ManagedClient" AND eventMessage CONTAINS "Installed configuration profile:"'
+  kind: unified-log
+  purpose: 'Profile installed events'
+  where: 'references/log-intune-reference.md:451'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-2
+  predicate: 'subsystem == "com.apple.ManagedClient" AND eventMessage CONTAINS "Removed configuration profile:"'
+  kind: unified-log
+  purpose: 'Profile removed events'
+  where: 'references/log-intune-reference.md:454'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-3
+  predicate: 'process == "mdmclient" OR process == "apsd" OR process == "dasd"'
+  kind: unified-log
+  purpose: 'Real-time MDM streaming'
+  where: 'references/log-intune-reference.md:460'
+  valid: true
+  notes: 'Relies on: process. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-4
+  predicate: 'process == "IntuneMdmDaemon"'
+  kind: unified-log
+  purpose: 'IntuneMdmDaemon in unified log (some system events)'
+  where: 'references/log-intune-reference.md:467'
+  valid: true
+  notes: 'Relies on: process. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-5
+  predicate: 'process == "IntuneMdmAgent"'
+  kind: unified-log
+  purpose: 'IntuneMdmAgent in unified log'
+  where: 'references/log-intune-reference.md:470'
+  valid: true
+  notes: 'Relies on: process. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-6
+  predicate: 'process == "remotemanagementd" OR subsystem == "com.apple.remotemanagementd"'
+  kind: unified-log
+  purpose: 'DDM general'
+  where: 'references/log-intune-reference.md:482'
+  valid: true
+  notes: 'Relies on: process, subsystem. Also in: adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-cmtraceopen-7
+  predicate: 'subsystem CONTAINS "com.apple.ManagedClient.cloudconfigurationd"'
+  kind: unified-log
+  purpose: 'Cloud configuration daemon (DEP/ADE)'
+  where: 'references/log-intune-reference.md:491'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: adamgell/cmtraceopen:references/log-intune-reference.md, adamgell/homelab-code:log-intune-reference.md.'
+  source:
+    name: 'adamgell/cmtraceopen'
+    url: 'https://github.com/adamgell/cmtraceopen'
+    license: 'MIT'
+    revision: '16ed8c5c'
+    retrieved: '2026-12-11'
+- id: ul-gha-rudolph-1
+  predicate: 'senderImagePath == "/Library/Extensions/santa-driver.kext/Contents/MacOS/santa-driver"'
+  kind: unified-log
+  purpose: 'Santa sync docs: Santa kext logging when the KEXT is in use'
+  where: 'docs/sync.md:94'
+  valid: true
+  notes: 'Relies on: senderImagePath.'
+  source:
+    name: 'airbnb/rudolph'
+    url: 'https://github.com/airbnb/rudolph'
+    license: 'MIT'
+    revision: '1283fca8'
+    retrieved: '2026-12-11'
+- id: ul-gha-macos-admin-scripts-1
+  predicate: 'subsystem == "com.apple.IPConfiguration" AND (eventMessage CONTAINS "$PHYS_IF link " OR eventMessage CONTAINS "DHCP $PHYS_IF: BOUND")'
+  kind: unified-log
+  purpose: 'Network health check: link up/down and DHCP bound events for the physical interface over 24 hours'
+  where: 'Network_Health_Check/Network_Health_Check.sh:1688'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'cocopuff2u/MacOS_Admin_Scripts'
+    url: 'https://github.com/cocopuff2u/MacOS_Admin_Scripts'
+    license: 'MIT'
+    revision: 'caa9dcef'
+    retrieved: '2026-12-11'
+- id: ul-gha-mdm-scripts-1
+  predicate: 'process == "syspolicyd" OR process == "amfid" OR subsystem BEGINSWITH "com.apple.syspolicy"'
+  kind: unified-log
+  purpose: 'End-to-end test: collect Gatekeeper and AMFI logging after the test run'
+  where: 'package-firewall/tests/e2e-vscode-macos.sh:460'
+  valid: true
+  notes: 'Relies on: process, subsystem.'
+  source:
+    name: 'endorlabs/mdm-scripts'
+    url: 'https://github.com/endorlabs/mdm-scripts'
+    license: 'Apache-2.0'
+    revision: 'bfdf1eaf'
+    retrieved: '2026-12-11'
+- id: ul-gha-agent-1
+  predicate: 'subsystem CONTAINS "AppSSO" OR subsystem CONTAINS "PlatformSSO" OR process == "AppSSOAgent"'
+  kind: unified-log
+  purpose: 'Platform SSO local development: stream AppSSO and Platform SSO debug logging'
+  where: 'its Platform SSO local development guide'
+  valid: true
+  notes: 'Relies on: subsystem, process.'
+  source:
+    name: 'an open-source device management project'
+    url: ''
+    license: 'other (NOASSERTION)'
+    revision: 'e2f85679'
+    retrieved: '2026-12-11'
+- id: ul-gha-agent-2
+  predicate: '(process == "mdmclient" OR process == "storedownloadd" OR process == "appstored" OR process == "installd") AND (eventMessage CONTAINS[c] "agent" OR eventMessage CONTAINS[c] "agentd" OR eventMessage CONTAINS[c] "InstallEnterpriseApplication")'
+  kind: unified-log
+  purpose: 'Agent health check: MDM delivery of the agent (InstallEnterpriseApplication, download, installd)'
+  where: 'the agent''s health check script, line 374'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in a mirror of the same repository.'
+  source:
+    name: 'an open-source device management project'
+    url: ''
+    license: 'other (NOASSERTION)'
+    revision: 'e2f85679'
+    retrieved: '2026-12-11'
+- id: ul-gha-agent-3
+  predicate: 'processImagePath BEGINSWITH "${AGENT_ROOT}/" OR senderImagePath BEGINSWITH "${AGENT_ROOT}/"'
+  kind: unified-log
+  purpose: 'Agent health check: all unified log entries from or sent by the agent''s binaries under AGENT_ROOT'
+  where: 'the agent''s health check script, line 469'
+  valid: true
+  notes: 'Relies on: processImagePath, senderImagePath. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written. Also in a mirror of the same repository.'
+  source:
+    name: 'an open-source device management project'
+    url: ''
+    license: 'other (NOASSERTION)'
+    revision: 'e2f85679'
+    retrieved: '2026-12-11'
+- id: ul-gha-agent-4
+  predicate: '(messageType == error OR messageType == fault) AND processImagePath BEGINSWITH "${AGENT_ROOT}/"'
+  kind: unified-log
+  purpose: 'Agent health check: error and fault entries from the agent''s processes only'
+  where: 'the agent''s health check script, line 529'
+  valid: true
+  notes: 'Relies on: messageType, processImagePath; bare log constants: error, fault. In log(1) only, not in macOS 27 `log help predicates`: messageType. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written. Also in a mirror of the same repository.'
+  source:
+    name: 'an open-source device management project'
+    url: ''
+    license: 'other (NOASSERTION)'
+    revision: 'e2f85679'
+    retrieved: '2026-12-11'
+- id: ul-gha-agent-5
+  predicate: 'process == "kernel" AND eventMessage CONTAINS "memorystatus" AND (eventMessage CONTAINS "osquery" OR eventMessage CONTAINS "agentd" OR eventMessage CONTAINS "agent-desktop")'
+  kind: unified-log
+  purpose: 'Agent health check: memory-pressure (jetsam) kills of the agent''s processes'
+  where: 'the agent''s health check script, line 544'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in a mirror of the same repository.'
+  source:
+    name: 'an open-source device management project'
+    url: ''
+    license: 'other (NOASSERTION)'
+    revision: 'e2f85679'
+    retrieved: '2026-12-11'
+- id: ul-gha-dnshield-1
+  predicate: 'processImagePath ENDSWITH %@'
+  kind: unified-log
+  purpose: 'OSLogStore filter for DNShield app entries by process image path'
+  where: 'dnshield/App/LogStore.m:455'
+  valid: true
+  notes: 'Argument is the constant kDefaultName. Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: processImagePath. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: gemini-oss/dnshield:dnshield/App/LogStore.m.'
+  source:
+    name: 'gemini-oss/dnshield'
+    url: 'https://github.com/gemini-oss/dnshield'
+    license: 'Apache-2.0'
+    revision: 'f3ca2cff'
+    retrieved: '2026-12-11'
+- id: ul-gha-dnshield-2
+  predicate: 'processImagePath CONTAINS %@'
+  kind: unified-log
+  purpose: 'OSLogStore filter for the DNShield extension by process image path containing "<dnshield>.extension"'
+  where: 'dnshield/App/LogStore.m:461'
+  valid: true
+  notes: 'Built with predicateWithFormat: in Objective-C code for OSLogStore or the log tool. Relies on: processImagePath. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'gemini-oss/dnshield'
+    url: 'https://github.com/gemini-oss/dnshield'
+    license: 'Apache-2.0'
+    revision: 'f3ca2cff'
+    retrieved: '2026-12-11'
+- id: ul-gha-platform-1
+  predicate: 'subsystem contains "io.goauthentik.platform"'
+  kind: unified-log
+  purpose: 'authentik Platform SSO: check the extension logs'
+  where: 'ee/psso/README.md:10'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: goauthentik/platform:ee/psso/README.md.'
+  source:
+    name: 'goauthentik/platform'
+    url: 'https://github.com/goauthentik/platform'
+    license: 'other (NOASSERTION)'
+    revision: '68c4aeff'
+    retrieved: '2026-12-11'
+- id: ul-gha-platform-2
+  predicate: '(sender == "PSSO") || (sender == "Bridge")'
+  kind: unified-log
+  purpose: 'authentik Platform SSO: stream the PSSO and Bridge senders'
+  where: 'ee/psso/README.md:12'
+  valid: true
+  notes: 'Relies on: sender.'
+  source:
+    name: 'goauthentik/platform'
+    url: 'https://github.com/goauthentik/platform'
+    license: 'other (NOASSERTION)'
+    revision: '68c4aeff'
+    retrieved: '2026-12-11'
+- id: ul-gha-platform-3
+  predicate: 'subsystem contains "com.apple.AppSSO" OR process contains "AppSSO"'
+  kind: unified-log
+  purpose: 'authentik Platform SSO: stream AppSSO logging'
+  where: 'ee/psso/README.md:16'
+  valid: true
+  notes: 'Relies on: subsystem, process. Also in: goauthentik/platform:ee/psso/README.md.'
+  source:
+    name: 'goauthentik/platform'
+    url: 'https://github.com/goauthentik/platform'
+    license: 'other (NOASSERTION)'
+    revision: '68c4aeff'
+    retrieved: '2026-12-11'
+- id: ul-gha-setup-manager-1
+  predicate: 'subsystem="com.jamf.setupmanager"'
+  kind: unified-log
+  purpose: 'Setup Manager logging for the last 30 minutes'
+  where: 'ChangeLog.md:384'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: jamf/Setup-Manager:Docs/Extras.md.'
+  source:
+    name: 'jamf/Setup-Manager'
+    url: 'https://github.com/jamf/Setup-Manager'
+    license: 'other (NOASSERTION)'
+    revision: '97e2314e'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-1
+  predicate: '(subsystem CONTAINS "com.jamf.connect") or (subsystem == "JamfBeacon")'
+  kind: unified-log
+  purpose: 'Outputs all historical Jamf Unlock logs to a file'
+  where: 'unified_logging/Unlock_logs_and_debugging_tofile:8'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: jamf/jamfconnect:unified_logging/stream_Unlock_logs_and_debugging.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-2
+  predicate: 'subsystem == "com.jamf.connect.login" AND eventMessage CONTAINS[c] "Local auth success, allowing login for user"'
+  kind: unified-log
+  purpose: 'Jamf Connect: cloud IdP authentication bypass and local user authentication'
+  where: 'unified_logging/cloud_idp_authentication_bypass_and_local_user_authentication:9'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-jamf-protect-cloud-idp-authentication-bypass-and-local-user-authentication.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-3
+  predicate: 'process == "Jamf Connect" AND eventMessage CONTAINS[c] "Authentication failed"'
+  kind: unified-log
+  purpose: 'Jamf Connect: failed authentication'
+  where: 'unified_logging/failed_authentication_via_jc:9'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-jamf-protect-failed-authentication-via-jc.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-4
+  predicate: 'process == "Jamf Connect" AND subsystem == "com.jamf.connect" AND category == "OpenDirectory" AND eventMessage CONTAINS "Attempting to change password for:"'
+  kind: unified-log
+  purpose: 'Jamf Connect: attempted change of the user''s local password to sync with the cloud IdP password'
+  where: 'unified_logging/local_password_change_via_jc_attempt:9'
+  valid: true
+  notes: 'Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-5
+  predicate: 'process == "Jamf Connect" AND subsystem == "com.jamf.connect" AND category == "OpenDirectory" AND eventMessage CONTAINS "Password change failed"'
+  kind: unified-log
+  purpose: 'Jamf Connect: failed change of the user''s local password'
+  where: 'unified_logging/local_password_change_via_jc_failure:9'
+  valid: true
+  notes: 'Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-jamf-protect-local-password-change-via-jc-failure.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-6
+  predicate: 'process == "Jamf Connect" AND subsystem == "com.jamf.connect" AND category == "OpenDirectory" AND eventMessage CONTAINS "Succesfully changed password for:"'
+  kind: unified-log
+  purpose: 'Jamf Connect: successful change of the user''s local password'
+  where: 'unified_logging/local_password_change_via_jc_success:9'
+  valid: true
+  notes: 'Relies on: process, subsystem, category, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-jamf-protect-local-password-change-via-jc-success.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-jamfconnect-7
+  predicate: 'process == "Jamf Connect" AND eventMessage CONTAINS[c] "Error: noSavedCredentials"'
+  kind: unified-log
+  purpose: 'Jamf Connect menu bar: local password sync failure (no saved credentials)'
+  where: 'unified_logging/local_password_sync_via_jc_menu_bar_failure:9'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Same predicate as: ul-jamf-protect-local-password-sync-via-jc-menu-bar-failure.'
+  source:
+    name: 'jamf/jamfconnect'
+    url: 'https://github.com/jamf/jamfconnect'
+    license: 'MIT'
+    revision: 'cd5f7c66'
+    retrieved: '2026-12-11'
+- id: ul-gha-scripts-1
+  predicate: "(process == \"softwareupdated\" AND (\n              eventMessage CONTAINS \"Starting scan with options\"\n           OR eventMessage CONTAINS \"Adding SUCoreDDMDeclaration\"\n           OR eventMessage CONTAINS \"Found DDM enforced install\"\n           OR eventMessage CONTAINS \">E> RequestDownloadUpdate\"\n           OR eventMessage CONTAINS \"ACSLocateCachingServer ->\"))\n         OR (process == \"mobileassetd\" AND eventMessage CONTAINS \"Sending download result\"\n             AND eventMessage CONTAINS \"MacSoftwareUpdate.\")"
+  kind: unified-log
+  purpose: 'Keep only the softwareupdated and mobileassetd lines that tell the story of a DDM-driven download through a caching server'
+  where: 'sales/preheat/docs/REFERENCE.md:262'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'jamf/scripts'
+    url: 'https://github.com/jamf/scripts'
+    license: 'other (NOASSERTION)'
+    revision: '3ba65f8c'
+    retrieved: '2026-12-11'
+- id: ul-gha-scripts-2
+  predicate: 'subsystem CONTAINS "jamfAAD" OR subsystem BEGINSWITH "com.apple.AppSSO" OR subsystem BEGINSWITH "com.jamf.backgroundworkflows"'
+  kind: unified-log
+  purpose: 'Jamf Log Grabber: Jamf Conditional Access, AppSSO and background workflows logs for device compliance'
+  where: 'support/Jamf-Log-Grabber/Jamf Log Grabber:546'
+  valid: true
+  notes: 'Relies on: subsystem. Also in: zpropheter/Jamf-Log-Grabber:JLG_Custom, zpropheter/Jamf-Log-Grabber:Jamf Log Grabber.'
+  source:
+    name: 'jamf/scripts'
+    url: 'https://github.com/jamf/scripts'
+    license: 'other (NOASSERTION)'
+    revision: '3ba65f8c'
+    retrieved: '2026-12-11'
+- id: ul-gha-intunemacodc-1
+  predicate: 'process CONTAINS[c] "downloadd" '
+  kind: unified-log
+  purpose: 'Intune ODC log collection: downloadd syslogs for 30 days'
+  where: 'IntuneMacODC.sh:118'
+  valid: true
+  notes: 'Relies on: process. Also in: melrose24/BashScripts:macOS_TS_IntuneManaged.sh.'
+  source:
+    name: 'markstan/IntuneMacODC'
+    url: 'https://github.com/markstan/IntuneMacODC'
+    license: 'MIT'
+    revision: '5c9afc70'
+    retrieved: '2026-12-11'
+- id: ul-gha-intunemacodc-2
+  predicate: 'process BEGINSWITH "Intune" || eventMessage CONTAINS[c] "Intune" || process CONTAINS[c] "appstore" || process CONTAINS[c] "downloadd" || process CONTAINS "mdm" '
+  kind: unified-log
+  purpose: 'Intune ODC log collection: Intune, App Store, download and MDM syslogs'
+  where: 'IntuneMacODC.sh:121'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: melrose24/BashScripts:macOS_TS_IntuneManaged.sh.'
+  source:
+    name: 'markstan/IntuneMacODC'
+    url: 'https://github.com/markstan/IntuneMacODC'
+    license: 'MIT'
+    revision: '5c9afc70'
+    retrieved: '2026-12-11'
+- id: ul-gha-intunemacodc-3
+  predicate: 'process CONTAINS[c] "apsd" || eventMessage CONTAINS[c] "apsd"  '
+  kind: unified-log
+  purpose: 'Push Notifications (APNS)'
+  where: 'IntuneMacODC.sh:125'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'markstan/IntuneMacODC'
+    url: 'https://github.com/markstan/IntuneMacODC'
+    license: 'MIT'
+    revision: '5c9afc70'
+    retrieved: '2026-12-11'
+- id: ul-gha-shell-intune-samples-1
+  predicate: 'process=="mdmclient" AND composedMessage CONTAINS "Processing server request: DeclarativeManagement for" AND composedMessage CONTAINS "<Device>"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in monitorMdmCheckin.zsh; the source does not describe it further'
+  where: 'macOS/Tools/mdmCheckinMonitor/monitorMdmCheckin.zsh:13'
+  valid: true
+  notes: 'Relies on: process, composedMessage. Contains a <placeholder> the reader is meant to replace.'
+  source:
+    name: 'microsoft/shell-intune-samples'
+    url: 'https://github.com/microsoft/shell-intune-samples'
+    license: 'MIT'
+    revision: 'a4f5eeae'
+    retrieved: '2026-12-11'
+- id: ul-gha-profiledocs-1
+  predicate: '(subsystem == "com.apple.ManagedClient") && (senderImagePath ENDSWITH "Certificate")'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in scep.rst; the source does not describe it further'
+  where: 'source/payloads/common/scep.rst:104'
+  valid: true
+  notes: 'Relies on: subsystem, senderImagePath.'
+  source:
+    name: 'mosen/profiledocs'
+    url: 'https://github.com/mosen/profiledocs'
+    license: 'MIT'
+    revision: '64f48127'
+    retrieved: '2026-12-11'
+- id: ul-gha-osquery-spec-osqueryd-santa
+  predicate: 'process = "osqueryd" OR process = "Santa"'
+  kind: unified-log
+  purpose: 'osquery unified_log table example: entries from osqueryd or Santa in the last two hours'
+  where: 'specs/darwin/unified_log.table:32, examples'
+  valid: true
+  notes: 'Passed through the table''s hidden `predicate` column inside an SQL string (`predicate = ''...''`, with the inner quotes written as \" in the Python spec file); osquery merges it with the predicate built from the other column constraints and rejects predicates containing $ or %. Relies on: process.'
+  source:
+    name: 'osquery/osquery'
+    url: 'https://github.com/osquery/osquery'
+    license: 'Apache-2.0 OR GPL-2.0-only (repository reports NOASSERTION)'
+    revision: '820dedd6'
+    retrieved: '2026-12-11'
+- id: ul-gha-osquery-spec-processimagepath
+  predicate: 'processImagePath = "/opt/osquery/lib/osquery.app/Contents/MacOS/osqueryd"'
+  kind: unified-log
+  purpose: 'osquery unified_log table example: entries from the osqueryd binary by full image path'
+  where: 'specs/darwin/unified_log.table:33, examples'
+  valid: true
+  notes: 'Passed through the table''s hidden `predicate` column inside an SQL string. Relies on: processImagePath.'
+  source:
+    name: 'osquery/osquery'
+    url: 'https://github.com/osquery/osquery'
+    license: 'Apache-2.0 OR GPL-2.0-only (repository reports NOASSERTION)'
+    revision: '820dedd6'
+    retrieved: '2026-12-11'
+- id: ul-gha-osquery-extension-test
+  predicate: 'eventMessage contains ''test'''
+  kind: unified-log
+  purpose: 'macadmins osquery extension unified_log table test: predicate passed through to log show'
+  where: 'tables/unifiedlog/unified_log_test.go:42'
+  valid: true
+  notes: 'Test input; the table runs `log show --predicate <predicate>` and returns the JSON rows. Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'macadmins/osquery-extension'
+    url: 'https://github.com/macadmins/osquery-extension'
+    license: 'Apache-2.0'
+    revision: 'e3df91e9'
+    retrieved: '2026-12-11'
+- id: ul-gha-nudge-grace-periods
+  predicate: 'subsystem == "com.github.macadmins.Nudge"'
+  kind: unified-log
+  purpose: 'Capture unified logs while launching Nudge'
+  where: 'docs/grace-periods.md:99'
+  valid: true
+  notes: 'Relies on: subsystem.'
+  source:
+    name: 'macadmins/nudge'
+    url: 'https://github.com/macadmins/nudge'
+    license: 'Apache-2.0'
+    revision: 'fec66c62'
+    retrieved: '2026-12-11'

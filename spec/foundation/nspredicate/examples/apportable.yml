@@ -1,0 +1,1579 @@
+# Example predicates: Apportable Foundation NSPredicate tests. See README.md.
+source:
+  name: 'apportable/Foundation tests/src/NSPredicateTests.m'
+  url: 'https://github.com/apportable/Foundation/blob/master/tests/src/NSPredicateTests.m'
+  license: 'none stated in the repository (Copyright (c) 2014 Apportable)'
+  revision: 'f7fe19a8d9f98978b9dd72ae75c153943f958d5e'
+  retrieved: '2026-12-11'
+entries:
+- id: apportable-single-equality-on-self
+  predicate: 'self = ''Hello'''
+  kind: test-suite
+  purpose: 'single = equality on SELF'
+  where: 'tests/src/NSPredicateTests.m, test(EqualsPredicate)'
+  valid: true
+  object: "Hello"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-single-equality-on-self-2
+  predicate: 'self = ''Hello'''
+  kind: test-suite
+  purpose: 'single = equality on SELF'
+  where: 'tests/src/NSPredicateTests.m, test(EqualsPredicate)'
+  valid: true
+  object: "He"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-double-equality-double-quoted-string
+  predicate: 'self == "Goodbye"'
+  kind: test-suite
+  purpose: 'double == equality, double-quoted string'
+  where: 'tests/src/NSPredicateTests.m, test(EqualsPredicate)'
+  valid: true
+  object: "Goodbye"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-double-equality-double-quoted-string-2
+  predicate: 'self == "Goodbye"'
+  kind: test-suite
+  purpose: 'double == equality, double-quoted string'
+  where: 'tests/src/NSPredicateTests.m, test(EqualsPredicate)'
+  valid: true
+  object: "goodbye"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-on-numbers
+  predicate: 'self <= 123'
+  kind: test-suite
+  purpose: '<= on numbers'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: 123
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-on-numbers-2
+  predicate: 'self <= 123'
+  kind: test-suite
+  purpose: '<= on numbers'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: -123
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-on-numbers-3
+  predicate: 'self <= 123'
+  kind: test-suite
+  purpose: '<= on numbers'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: 123.00001
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: ""
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-2
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-3
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "ABC"
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-4
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "XYZ"
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-5
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "123"
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-6
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "aabbcc"
+  expect: true
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-7
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "abcd"
+  expect: false
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-8
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "acb"
+  expect: false
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-9
+  predicate: 'self =< ''abc'''
+  kind: test-suite
+  purpose: '=< spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanOrEqualsPredicate)'
+  valid: true
+  object: "b"
+  expect: false
+  notes: 'String ordering is compare: (case sensitive, so uppercase sorts first). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-0-on-booleans-and-numbers
+  predicate: 'self >= 0'
+  kind: test-suite
+  purpose: '>= 0 on booleans and numbers'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: false
+  expect: true
+  notes: 'The first two objects are @(NO) and @(YES), NSNumber booleans. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-0-on-booleans-and-numbers-2
+  predicate: 'self >= 0'
+  kind: test-suite
+  purpose: '>= 0 on booleans and numbers'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: true
+  expect: true
+  notes: 'The first two objects are @(NO) and @(YES), NSNumber booleans. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-0-on-booleans-and-numbers-3
+  predicate: 'self >= 0'
+  kind: test-suite
+  purpose: '>= 0 on booleans and numbers'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: 1
+  expect: true
+  notes: 'The first two objects are @(NO) and @(YES), NSNumber booleans. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-0-on-booleans-and-numbers-4
+  predicate: 'self >= 0'
+  kind: test-suite
+  purpose: '>= 0 on booleans and numbers'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: -1
+  expect: false
+  notes: 'The first two objects are @(NO) and @(YES), NSNumber booleans. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-10
+  predicate: 'self => ''x z'''
+  kind: test-suite
+  purpose: '=> spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: "x z"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-11
+  predicate: 'self => ''x z'''
+  kind: test-suite
+  purpose: '=> spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: "xyz"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-12
+  predicate: 'self => ''x z'''
+  kind: test-suite
+  purpose: '=> spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: "xz"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-13
+  predicate: 'self => ''x z'''
+  kind: test-suite
+  purpose: '=> spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: ""
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-string-ordering-14
+  predicate: 'self => ''x z'''
+  kind: test-suite
+  purpose: '=> spelling, string ordering'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanOrEqualsPredicate)'
+  valid: true
+  object: "x Z"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-self-on-a-real
+  predicate: 'SeLf < 1.0'
+  kind: test-suite
+  purpose: 'mixed-case SELF, < on a real'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanPredicate)'
+  valid: true
+  object: 0.9999
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-self-on-a-real-2
+  predicate: 'SeLf < 1.0'
+  kind: test-suite
+  purpose: 'mixed-case SELF, < on a real'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanPredicate)'
+  valid: true
+  object: 1
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-against-a-string-argument
+  predicate: 'SELF < %@'
+  kind: test-suite
+  purpose: '< against a string argument'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "1"}]
+  object: "01"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-against-a-string-argument-2
+  predicate: 'SELF < %@'
+  kind: test-suite
+  purpose: '< against a string argument'
+  where: 'tests/src/NSPredicateTests.m, test(LessThanPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "1"}]
+  object: "2"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-no-spaces-around-and-a-negative-literal
+  predicate: 'self>-1'
+  kind: test-suite
+  purpose: 'no spaces around > and a negative literal'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanPredicate)'
+  valid: true
+  object: 0
+  expect: true
+  notes: 'The second case evaluates with a nil object. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-no-spaces-around-and-a-negative-literal-2
+  predicate: 'self>-1'
+  kind: test-suite
+  purpose: 'no spaces around > and a negative literal'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanPredicate)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'The second case evaluates with a nil object. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-empty-string
+  predicate: 'self > '''''
+  kind: test-suite
+  purpose: '> empty string'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanPredicate)'
+  valid: true
+  object: " "
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-empty-string-2
+  predicate: 'self > '''''
+  kind: test-suite
+  purpose: '> empty string'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanPredicate)'
+  valid: true
+  object: ""
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-empty-string-3
+  predicate: 'self > '''''
+  kind: test-suite
+  purpose: '> empty string'
+  where: 'tests/src/NSPredicateTests.m, test(GreaterThanPredicate)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-no
+  predicate: 'self != NO'
+  kind: test-suite
+  purpose: '!= NO'
+  where: 'tests/src/NSPredicateTests.m, test(NotEqualPredicate)'
+  valid: true
+  object: true
+  expect: true
+  notes: '@(0) equals NO; an empty string does not. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-no-2
+  predicate: 'self != NO'
+  kind: test-suite
+  purpose: '!= NO'
+  where: 'tests/src/NSPredicateTests.m, test(NotEqualPredicate)'
+  valid: true
+  object: ""
+  expect: true
+  notes: '@(0) equals NO; an empty string does not. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-no-3
+  predicate: 'self != NO'
+  kind: test-suite
+  purpose: '!= NO'
+  where: 'tests/src/NSPredicateTests.m, test(NotEqualPredicate)'
+  valid: true
+  object: 0
+  expect: false
+  notes: '@(0) equals NO; an empty string does not. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling
+  predicate: 'self <> 42'
+  kind: test-suite
+  purpose: '<> spelling'
+  where: 'tests/src/NSPredicateTests.m, test(NotEqualPredicate)'
+  valid: true
+  object: "42"
+  expect: true
+  notes: 'The string "42" is not equal to the number 42. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-spelling-2
+  predicate: 'self <> 42'
+  kind: test-suite
+  purpose: '<> spelling'
+  where: 'tests/src/NSPredicateTests.m, test(NotEqualPredicate)'
+  valid: true
+  object: 42
+  expect: false
+  notes: 'The string "42" is not equal to the number 42. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-questionmark-is-not-a-valid-token-predicatewithf
+  predicate: '? = ''ABC'''
+  kind: test-suite
+  purpose: 'QuestionMark: ? is not a valid token; predicateWithFormat: raises NSInvalidArgumentException'
+  where: 'tests/src/NSPredicateTests.m, test(QuestionMark)'
+  valid: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-tabs-and-newlines-are-whitespace
+  predicate: "\tself =\n123\n"
+  kind: test-suite
+  purpose: 'tabs and newlines are whitespace'
+  where: 'tests/src/NSPredicateTests.m, test(Whitespace)'
+  valid: true
+  object: 123
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-nil-matches-a-nil-object
+  predicate: 'self == NiL'
+  kind: test-suite
+  purpose: 'mixed-case NIL matches a nil object'
+  where: 'tests/src/NSPredicateTests.m, test(NilObject)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-on-a-nil-object-is-false
+  predicate: 'self like ''nil'''
+  kind: test-suite
+  purpose: 'LIKE on a nil object is false'
+  where: 'tests/src/NSPredicateTests.m, test(NilObject)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-a-double-quoted-is-a-literal-not-a-substitution
+  predicate: 'self = "%@"'
+  kind: test-suite
+  purpose: 'a double-quoted %@ is a literal, not a substitution'
+  where: 'tests/src/NSPredicateTests.m, test(QuotedSubstitution)'
+  valid: true
+  args: [{"type": "string", "value": "G'day mate"}]
+  object: "G'day mate"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-a-single-quoted-is-the-literal-string
+  predicate: 'self == ''%@'''
+  kind: test-suite
+  purpose: 'a single-quoted %@ is the literal string %@'
+  where: 'tests/src/NSPredicateTests.m, test(QuotedSubstitution)'
+  valid: true
+  args: [{"type": "string", "value": "Toodle pip!"}]
+  object: "%@"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-truepredicate-the-result-is-the-share
+  predicate: 'truePredicate'
+  kind: test-suite
+  purpose: 'mixed-case TRUEPREDICATE; the result is the shared predicateWithValue:YES'
+  where: 'tests/src/NSPredicateTests.m, test(FormatWithValue)'
+  valid: true
+  object: "ABC"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-truepredicate-the-result-is-the-share-2
+  predicate: 'truePredicate'
+  kind: test-suite
+  purpose: 'mixed-case TRUEPREDICATE; the result is the shared predicateWithValue:YES'
+  where: 'tests/src/NSPredicateTests.m, test(FormatWithValue)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-falsepredicate-the-result-is-the-shar
+  predicate: 'FALSEpredicate'
+  kind: test-suite
+  purpose: 'mixed-case FALSEPREDICATE; the result is the shared predicateWithValue:NO'
+  where: 'tests/src/NSPredicateTests.m, test(FormatWithValue)'
+  valid: true
+  object: "XYZ"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-addition-with-a-d-argument
+  predicate: 'self + %d = 42'
+  kind: test-suite
+  purpose: 'addition with a %d argument'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  args: [{"type": "number", "value": 2}]
+  object: 40.0
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-addition-with-a-d-argument-2
+  predicate: 'self + %d = 42'
+  kind: test-suite
+  purpose: 'addition with a %d argument'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  args: [{"type": "number", "value": 2}]
+  object: -2
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-subtraction-on-the-right
+  predicate: 'self == 70 - 28'
+  kind: test-suite
+  purpose: 'subtraction on the right'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 42
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-subtraction-on-the-right-2
+  predicate: 'self == 70 - 28'
+  kind: test-suite
+  purpose: 'subtraction on the right'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 70
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-division
+  predicate: '(self + 21) / 42.0 > 1'
+  kind: test-suite
+  purpose: 'division'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 42
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-division-2
+  predicate: '(self + 21) / 42.0 > 1'
+  kind: test-suite
+  purpose: 'division'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 21
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-multiplication-division-is-not-integer-division
+  predicate: '(self / 2) * 2 <> self'
+  kind: test-suite
+  purpose: 'multiplication; division is not integer division'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 41
+  expect: true
+  notes: 'The test expects 41 to pass, so 41 / 2 is integer division here (20 * 2 is 40); with real division the two sides would be equal. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-multiplication-division-is-not-integer-division-2
+  predicate: '(self / 2) * 2 <> self'
+  kind: test-suite
+  purpose: 'multiplication; division is not integer division'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 42
+  expect: false
+  notes: 'The test expects 41 to pass, so 41 / 2 is integer division here (20 * 2 is 40); with real division the two sides would be equal. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-power-then-multiply
+  predicate: '(self) ** 2 * 2 = 72'
+  kind: test-suite
+  purpose: 'power then multiply'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 6
+  expect: true
+  notes: 'The second object is pow(72, 0.25). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-power-then-multiply-2
+  predicate: '(self) ** 2 * 2 = 72'
+  kind: test-suite
+  purpose: 'power then multiply'
+  where: 'tests/src/NSPredicateTests.m, test(BinaryOperatorPredicate)'
+  valid: true
+  object: 2.9129506302439405
+  expect: false
+  notes: 'The second object is pow(72, 0.25). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-and-with-a-d-argument
+  predicate: '%d < 42 aNd 42 < self'
+  kind: test-suite
+  purpose: 'mixed-case AND with a %d argument'
+  where: 'tests/src/NSPredicateTests.m, test(AndOperatorPredicate)'
+  valid: true
+  args: [{"type": "number", "value": 0}]
+  object: 69
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-mixed-case-and-with-a-d-argument-2
+  predicate: '%d < 42 aNd 42 < self'
+  kind: test-suite
+  purpose: 'mixed-case AND with a %d argument'
+  where: 'tests/src/NSPredicateTests.m, test(AndOperatorPredicate)'
+  valid: true
+  args: [{"type": "number", "value": 0}]
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-and-string-ranges
+  predicate: '''abc'' =< self && self <= ''xyz'''
+  kind: test-suite
+  purpose: '&& and string ranges'
+  where: 'tests/src/NSPredicateTests.m, test(AndOperatorPredicate)'
+  valid: true
+  object: "sbj"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-and-string-ranges-2
+  predicate: '''abc'' =< self && self <= ''xyz'''
+  kind: test-suite
+  purpose: '&& and string ranges'
+  where: 'tests/src/NSPredicateTests.m, test(AndOperatorPredicate)'
+  valid: true
+  object: "abC"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-lowercase-or
+  predicate: 'self == ''cat'' or self != ''dog'''
+  kind: test-suite
+  purpose: 'lowercase or'
+  where: 'tests/src/NSPredicateTests.m, test(OrOperatorPredicate)'
+  valid: true
+  object: "fish"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-lowercase-or-2
+  predicate: 'self == ''cat'' or self != ''dog'''
+  kind: test-suite
+  purpose: 'lowercase or'
+  where: 'tests/src/NSPredicateTests.m, test(OrOperatorPredicate)'
+  valid: true
+  object: "dog"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-or-with-a-nil-test-and-a-parenthesised-and
+  predicate: 'self == nil or (self <> ''S'' and self <> ''L'')'
+  kind: test-suite
+  purpose: 'or with a nil test and a parenthesised and'
+  where: 'tests/src/NSPredicateTests.m, test(OrOperatorPredicate)'
+  valid: true
+  object: "M"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-or-with-a-nil-test-and-a-parenthesised-and-2
+  predicate: 'self == nil or (self <> ''S'' and self <> ''L'')'
+  kind: test-suite
+  purpose: 'or with a nil test and a parenthesised and'
+  where: 'tests/src/NSPredicateTests.m, test(OrOperatorPredicate)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-or-with-a-nil-test-and-a-parenthesised-and-3
+  predicate: 'self == nil or (self <> ''S'' and self <> ''L'')'
+  kind: test-suite
+  purpose: 'or with a nil test and a parenthesised and'
+  where: 'tests/src/NSPredicateTests.m, test(OrOperatorPredicate)'
+  valid: true
+  object: "S"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-not-without-parentheses
+  predicate: 'NOT self != 42'
+  kind: test-suite
+  purpose: 'NOT without parentheses'
+  where: 'tests/src/NSPredicateTests.m, test(NotOperatorPrediate)'
+  valid: true
+  object: 42
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-not-without-parentheses-2
+  predicate: 'NOT self != 42'
+  kind: test-suite
+  purpose: 'NOT without parentheses'
+  where: 'tests/src/NSPredicateTests.m, test(NotOperatorPrediate)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-with-constants-on-the-left
+  predicate: '!(YES == self or "YES" == self or 42 == self)'
+  kind: test-suite
+  purpose: '! with constants on the left'
+  where: 'tests/src/NSPredicateTests.m, test(NotOperatorPrediate)'
+  valid: true
+  object: false
+  expect: true
+  notes: '@(FALSE) is the first object; @(1) equals YES. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-with-constants-on-the-left-2
+  predicate: '!(YES == self or "YES" == self or 42 == self)'
+  kind: test-suite
+  purpose: '! with constants on the left'
+  where: 'tests/src/NSPredicateTests.m, test(NotOperatorPrediate)'
+  valid: true
+  object: "TRUE"
+  expect: true
+  notes: '@(FALSE) is the first object; @(1) equals YES. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-with-constants-on-the-left-3
+  predicate: '!(YES == self or "YES" == self or 42 == self)'
+  kind: test-suite
+  purpose: '! with constants on the left'
+  where: 'tests/src/NSPredicateTests.m, test(NotOperatorPrediate)'
+  valid: true
+  object: 1
+  expect: false
+  notes: '@(FALSE) is the first object; @(1) equals YES. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-precedence-of-or-not-and-and
+  predicate: 'self = ''abc'' or not self = ''xyz'' and self != ''123'''
+  kind: test-suite
+  purpose: 'precedence of or, not and and'
+  where: 'tests/src/NSPredicateTests.m, test(MultipleOperatorPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'The number 123 is not equal to the string 123. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-precedence-of-or-not-and-and-2
+  predicate: 'self = ''abc'' or not self = ''xyz'' and self != ''123'''
+  kind: test-suite
+  purpose: 'precedence of or, not and and'
+  where: 'tests/src/NSPredicateTests.m, test(MultipleOperatorPredicate)'
+  valid: true
+  object: 123
+  expect: true
+  notes: 'The number 123 is not equal to the string 123. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-precedence-of-or-not-and-and-3
+  predicate: 'self = ''abc'' or not self = ''xyz'' and self != ''123'''
+  kind: test-suite
+  purpose: 'precedence of or, not and and'
+  where: 'tests/src/NSPredicateTests.m, test(MultipleOperatorPredicate)'
+  valid: true
+  object: 42
+  expect: true
+  notes: 'The number 123 is not equal to the string 123. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-precedence-of-or-not-and-and-4
+  predicate: 'self = ''abc'' or not self = ''xyz'' and self != ''123'''
+  kind: test-suite
+  purpose: 'precedence of or, not and and'
+  where: 'tests/src/NSPredicateTests.m, test(MultipleOperatorPredicate)'
+  valid: true
+  object: "xyz"
+  expect: false
+  notes: 'The number 123 is not equal to the string 123. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-strings
+  predicate: 'self CONTAINS ''abc'''
+  kind: test-suite
+  purpose: 'CONTAINS on strings'
+  where: 'tests/src/NSPredicateTests.m, test(ContainsPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-strings-2
+  predicate: 'self CONTAINS ''abc'''
+  kind: test-suite
+  purpose: 'CONTAINS on strings'
+  where: 'tests/src/NSPredicateTests.m, test(ContainsPredicate)'
+  valid: true
+  object: "XYZabc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-strings-3
+  predicate: 'self CONTAINS ''abc'''
+  kind: test-suite
+  purpose: 'CONTAINS on strings'
+  where: 'tests/src/NSPredicateTests.m, test(ContainsPredicate)'
+  valid: true
+  object: "bca"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-constant-on-the-left-of-beginswith
+  predicate: '''aBcDeF'' beginswith self'
+  kind: test-suite
+  purpose: 'constant on the left of BEGINSWITH'
+  where: 'tests/src/NSPredicateTests.m, test(BeginsWithPredicate)'
+  valid: true
+  object: "aBc"
+  expect: true
+  notes: 'An empty prefix does not match. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-constant-on-the-left-of-beginswith-2
+  predicate: '''aBcDeF'' beginswith self'
+  kind: test-suite
+  purpose: 'constant on the left of BEGINSWITH'
+  where: 'tests/src/NSPredicateTests.m, test(BeginsWithPredicate)'
+  valid: true
+  object: "aBcDeF"
+  expect: true
+  notes: 'An empty prefix does not match. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-constant-on-the-left-of-beginswith-3
+  predicate: '''aBcDeF'' beginswith self'
+  kind: test-suite
+  purpose: 'constant on the left of BEGINSWITH'
+  where: 'tests/src/NSPredicateTests.m, test(BeginsWithPredicate)'
+  valid: true
+  object: "aa"
+  expect: false
+  notes: 'An empty prefix does not match. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-constant-on-the-left-of-beginswith-4
+  predicate: '''aBcDeF'' beginswith self'
+  kind: test-suite
+  purpose: 'constant on the left of BEGINSWITH'
+  where: 'tests/src/NSPredicateTests.m, test(BeginsWithPredicate)'
+  valid: true
+  object: ""
+  expect: false
+  notes: 'An empty prefix does not match. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-endswith-with-an-argument
+  predicate: 'self endswith %@'
+  kind: test-suite
+  purpose: 'ENDSWITH with an argument'
+  where: 'tests/src/NSPredicateTests.m, test(EndsWithPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "XXY"}]
+  object: "XXY"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-endswith-with-an-argument-2
+  predicate: 'self endswith %@'
+  kind: test-suite
+  purpose: 'ENDSWITH with an argument'
+  where: 'tests/src/NSPredicateTests.m, test(EndsWithPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "XXY"}]
+  object: "XYXXY"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-endswith-with-an-argument-3
+  predicate: 'self endswith %@'
+  kind: test-suite
+  purpose: 'ENDSWITH with an argument'
+  where: 'tests/src/NSPredicateTests.m, test(EndsWithPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "XXY"}]
+  object: "XXYY"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-endswith-with-an-argument-4
+  predicate: 'self endswith %@'
+  kind: test-suite
+  purpose: 'ENDSWITH with an argument'
+  where: 'tests/src/NSPredicateTests.m, test(EndsWithPredicate)'
+  valid: true
+  args: [{"type": "string", "value": "XXY"}]
+  object: ""
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-without-wildcards-is-case-sensitive
+  predicate: 'self like ''abc'''
+  kind: test-suite
+  purpose: 'LIKE without wildcards is case sensitive'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-without-wildcards-is-case-sensitive-2
+  predicate: 'self like ''abc'''
+  kind: test-suite
+  purpose: 'LIKE without wildcards is case sensitive'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "ABC"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with
+  predicate: 'self like ''a*c'''
+  kind: test-suite
+  purpose: 'LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-2
+  predicate: 'self like ''a*c'''
+  kind: test-suite
+  purpose: 'LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "ac"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-3
+  predicate: 'self like ''a*c'''
+  kind: test-suite
+  purpose: 'LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "acc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-4
+  predicate: 'self like ''a*c'''
+  kind: test-suite
+  purpose: 'LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abcdefc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-5
+  predicate: 'self like ''a*c'''
+  kind: test-suite
+  purpose: 'LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "ab"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-6
+  predicate: 'self like ''a?c'''
+  kind: test-suite
+  purpose: 'LIKE with ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abc"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-7
+  predicate: 'self like ''a?c'''
+  kind: test-suite
+  purpose: 'LIKE with ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "ac"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-8
+  predicate: 'self like ''a?c'''
+  kind: test-suite
+  purpose: 'LIKE with ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abbc"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-needs-at-least-one-character
+  predicate: 'self like ''*?'''
+  kind: test-suite
+  purpose: 'LIKE *? needs at least one character'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "a"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-needs-at-least-one-character-2
+  predicate: 'self like ''*?'''
+  kind: test-suite
+  purpose: 'LIKE *? needs at least one character'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: ""
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abcde"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-2
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abcfebbcce"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-3
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "aaabbbcccdddeeebbbccce"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-4
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "abcccccccde"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-5
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "aaabbbcccc"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-6
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "acde"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-7
+  predicate: 'self like ''a*b*c?e'''
+  kind: test-suite
+  purpose: 'LIKE with several *'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "acbe"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-and-an-escaped
+  predicate: 'self like ''?a*z?\?'''
+  kind: test-suite
+  purpose: 'LIKE with several ? and an escaped ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "aazz?"
+  expect: true
+  notes: 'Objective-C source is @"self like ''?a*z?\\?''"; after unescaping the pattern ends in \? (a literal question mark). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-and-an-escaped-2
+  predicate: 'self like ''?a*z?\?'''
+  kind: test-suite
+  purpose: 'LIKE with several ? and an escaped ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "aabbcczzeeffzZ?"
+  expect: true
+  notes: 'Objective-C source is @"self like ''?a*z?\\?''"; after unescaping the pattern ends in \? (a literal question mark). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-and-an-escaped-3
+  predicate: 'self like ''?a*z?\?'''
+  kind: test-suite
+  purpose: 'LIKE with several ? and an escaped ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "Aabcz?"
+  expect: false
+  notes: 'Objective-C source is @"self like ''?a*z?\\?''"; after unescaping the pattern ends in \? (a literal question mark). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-like-with-several-and-an-escaped-4
+  predicate: 'self like ''?a*z?\?'''
+  kind: test-suite
+  purpose: 'LIKE with several ? and an escaped ?'
+  where: 'tests/src/NSPredicateTests.m, test(LikeWildcardPredicate)'
+  valid: true
+  object: "aabbccz???"
+  expect: false
+  notes: 'Objective-C source is @"self like ''?a*z?\\?''"; after unescaping the pattern ends in \? (a literal question mark). Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-in-an-array-argument-of-mixed-types
+  predicate: 'self in %@'
+  kind: test-suite
+  purpose: 'IN an array argument of mixed types'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  args: [{"type": "array", "value": ["a", "b", 1, 2]}]
+  object: "a"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-in-an-array-argument-of-mixed-types-2
+  predicate: 'self in %@'
+  kind: test-suite
+  purpose: 'IN an array argument of mixed types'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  args: [{"type": "array", "value": ["a", "b", 1, 2]}]
+  object: 1
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-in-an-array-argument-of-mixed-types-3
+  predicate: 'self in %@'
+  kind: test-suite
+  purpose: 'IN an array argument of mixed types'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  args: [{"type": "array", "value": ["a", "b", 1, 2]}]
+  object: "1"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-in-an-array-argument-of-mixed-types-4
+  predicate: 'self in %@'
+  kind: test-suite
+  purpose: 'IN an array argument of mixed types'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  args: [{"type": "array", "value": ["a", "b", 1, 2]}]
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-an-array-self
+  predicate: 'self contains 42'
+  kind: test-suite
+  purpose: 'CONTAINS on an array SELF'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  object: [42]
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-an-array-self-2
+  predicate: 'self contains 42'
+  kind: test-suite
+  purpose: 'CONTAINS on an array SELF'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  object: ["a", 42]
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-an-array-self-3
+  predicate: 'self contains 42'
+  kind: test-suite
+  purpose: 'CONTAINS on an array SELF'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  object: ["42"]
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-contains-on-an-array-self-4
+  predicate: 'self contains 42'
+  kind: test-suite
+  purpose: 'CONTAINS on an array SELF'
+  where: 'tests/src/NSPredicateTests.m, test(InAggregatePredicate)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-reservedwordpredicate-escapes-a-reserved-word-us
+  predicate: '#like like ''like'''
+  kind: test-suite
+  purpose: 'ReservedWordPredicate: # escapes a reserved word used as a key'
+  where: 'tests/src/NSPredicateTests.m, test(ReservedWordPredicate)'
+  valid: true
+  object: {"like": "like"}
+  expect: true
+  notes: 'The object is a Person with a property named like. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-valuesubstitutionpredicate-f-against-an-nsnumber
+  predicate: 'age == %f'
+  kind: test-suite
+  purpose: 'ValueSubstitutionPredicate: %f against an NSNumber property'
+  where: 'tests/src/NSPredicateTests.m, test(ValueSubstitutionPredicate)'
+  valid: true
+  args: [{"type": "real", "value": 42.0}]
+  object: {"age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-objectsubstitutionpredicate-self-equals-a-custom
+  predicate: 'self == %@'
+  kind: test-suite
+  purpose: 'ObjectSubstitutionPredicate: SELF equals a custom object argument by -isEqual:'
+  where: 'tests/src/NSPredicateTests.m, test(ObjectSubstitutionPredicate)'
+  valid: true
+  notes: 'Argument and object are Person instances with a custom isEqual:; not representable as JSON. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation. Same predicate as: cocotron-stasserttruenothrow-evaluates-without-raising-tr-7.'
+- id: apportable-keypathpredicate-key-path-equals-an-nsnumber-arg
+  predicate: 'age == %@'
+  kind: test-suite
+  purpose: 'KeyPathPredicate: key path equals an NSNumber argument'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathPredicate)'
+  valid: true
+  args: [{"type": "number", "value": 42}]
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-keypathpredicate-key-path-like-with
+  predicate: 'firstName like ''Ste*en'''
+  kind: test-suite
+  purpose: 'KeyPathPredicate: key path LIKE with *'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathPredicate)'
+  valid: true
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-keypathpredicate-key-path-in-an-array-argument
+  predicate: 'lastName in %@'
+  kind: test-suite
+  purpose: 'KeyPathPredicate: key path in an array argument'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathPredicate)'
+  valid: true
+  args: [{"type": "array", "value": ["Tinker", "Tailor", "Smith", "Sailer"]}]
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-keypathsubstitutionpredicate-k-equals
+  predicate: '%K == %@'
+  kind: test-suite
+  purpose: 'KeyPathSubstitutionPredicate: %K equals'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathSubstitutionPredicate)'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}, {"type": "number", "value": 42}]
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation. Same predicate as: apple-guide-the-value-of-key-k-equals-the-object, realm-cheatsheet-format-string-summary-pass-a-string-variable-to.'
+- id: apportable-keypathsubstitutionpredicate-k-like
+  predicate: '%K like ''Ste*en'''
+  kind: test-suite
+  purpose: 'KeyPathSubstitutionPredicate: %K LIKE'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathSubstitutionPredicate)'
+  valid: true
+  args: [{"type": "keypath", "value": "firstName"}]
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-keypathsubstitutionpredicate-k-in-an-array
+  predicate: '%K in %@'
+  kind: test-suite
+  purpose: 'KeyPathSubstitutionPredicate: %K in an array'
+  where: 'tests/src/NSPredicateTests.m, test(KeyPathSubstitutionPredicate)'
+  valid: true
+  args: [{"type": "keypath", "value": "lastName"}, {"type": "array", "value": ["Tinker", "Tailor", "Smith", "Sailer"]}]
+  object: {"firstName": "Stephen", "lastName": "Smith", "age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-variablepredicate-evaluatewithobject-substitutio
+  predicate: 'firstName == $FIRST_NAME and lastName == $LAST_NAME'
+  kind: test-suite
+  purpose: 'VariablePredicate: evaluateWithObject:substitutionVariables:'
+  where: 'tests/src/NSPredicateTests.m, test(VariablePredicate)'
+  valid: true
+  object: {"firstName": "James", "lastName": "Bond"}
+  variables: {"FIRST_NAME": "James", "LAST_NAME": "Bond"}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-functionpredicate-min-of-an-array-argument
+  predicate: 'age == min(%@)'
+  kind: test-suite
+  purpose: 'FunctionPredicate: min() of an array argument'
+  where: 'tests/src/NSPredicateTests.m, test(FunctionPredicate)'
+  valid: true
+  args: [{"type": "array", "value": [21, 42]}]
+  object: {"age": 21}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredarrayusingpredicate-keeps-2-and-3
+  predicate: 'self >= 2'
+  kind: test-suite
+  purpose: 'filteredArrayUsingPredicate keeps 2 and 3'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredArrayUsingPredicate)'
+  valid: true
+  object: 0
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredarrayusingpredicate-keeps-2-and-3-2
+  predicate: 'self >= 2'
+  kind: test-suite
+  purpose: 'filteredArrayUsingPredicate keeps 2 and 3'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredArrayUsingPredicate)'
+  valid: true
+  object: 1
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredarrayusingpredicate-keeps-2-and-3-3
+  predicate: 'self >= 2'
+  kind: test-suite
+  purpose: 'filteredArrayUsingPredicate keeps 2 and 3'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredArrayUsingPredicate)'
+  valid: true
+  object: 2
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredarrayusingpredicate-keeps-2-and-3-4
+  predicate: 'self >= 2'
+  kind: test-suite
+  purpose: 'filteredArrayUsingPredicate keeps 2 and 3'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredArrayUsingPredicate)'
+  valid: true
+  object: 3
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filterusingpredicate-keeps-abcz-and-aaaazzz
+  predicate: 'self like ''a*z'''
+  kind: test-suite
+  purpose: 'filterUsingPredicate keeps abcz and aaaazzz'
+  where: 'tests/src/NSPredicateTests.m, test(FilterUsingPredicateArray)'
+  valid: true
+  object: "abc"
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filterusingpredicate-keeps-abcz-and-aaaazzz-2
+  predicate: 'self like ''a*z'''
+  kind: test-suite
+  purpose: 'filterUsingPredicate keeps abcz and aaaazzz'
+  where: 'tests/src/NSPredicateTests.m, test(FilterUsingPredicateArray)'
+  valid: true
+  object: "abcz"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filterusingpredicate-keeps-abcz-and-aaaazzz-3
+  predicate: 'self like ''a*z'''
+  kind: test-suite
+  purpose: 'filterUsingPredicate keeps abcz and aaaazzz'
+  where: 'tests/src/NSPredicateTests.m, test(FilterUsingPredicateArray)'
+  valid: true
+  object: "aaaazzz"
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredsetusingpredicate-keeps-ages-42-and-99
+  predicate: 'age > 21'
+  kind: test-suite
+  purpose: 'filteredSetUsingPredicate keeps ages 42 and 99'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredSetUsingPredicate)'
+  valid: true
+  object: {"age": 17}
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredsetusingpredicate-keeps-ages-42-and-99-2
+  predicate: 'age > 21'
+  kind: test-suite
+  purpose: 'filteredSetUsingPredicate keeps ages 42 and 99'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredSetUsingPredicate)'
+  valid: true
+  object: {"age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-filteredsetusingpredicate-keeps-ages-42-and-99-3
+  predicate: 'age > 21'
+  kind: test-suite
+  purpose: 'filteredSetUsingPredicate keeps ages 42 and 99'
+  where: 'tests/src/NSPredicateTests.m, test(FilteredSetUsingPredicate)'
+  valid: true
+  object: {"age": 99}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-nsmutableset-filterusingpredicate-with-k
+  predicate: '%K > 21'
+  kind: test-suite
+  purpose: 'NSMutableSet filterUsingPredicate with %K'
+  where: 'tests/src/NSPredicateTests.m, test(FilterUsingPredicateSet)'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}]
+  object: {"age": 17}
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-nsmutableset-filterusingpredicate-with-k-2
+  predicate: '%K > 21'
+  kind: test-suite
+  purpose: 'NSMutableSet filterUsingPredicate with %K'
+  where: 'tests/src/NSPredicateTests.m, test(FilterUsingPredicateSet)'
+  valid: true
+  args: [{"type": "keypath", "value": "age"}]
+  object: {"age": 42}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-aggregateliteral-an-aggregate-literal-equals-an
+  predicate: '{1, 2,3} = $arr'
+  kind: test-suite
+  purpose: 'AggregateLiteral: an aggregate literal equals an array variable'
+  where: 'tests/src/NSPredicateTests.m, test(AggregateLiteral)'
+  valid: true
+  object: null
+  variables: {"arr": [1, 2, 3]}
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-aggregateliteral-not-equal-to-a-longer-array
+  predicate: '{1, 2,3} = $arr'
+  kind: test-suite
+  purpose: 'AggregateLiteral: not equal to a longer array'
+  where: 'tests/src/NSPredicateTests.m, test(AggregateLiteral)'
+  valid: true
+  object: null
+  variables: {"arr": [1, 2, 3, 4]}
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-sizeoperator-evaluatewithobject-nil-is-true
+  predicate: '{1, 2, 3}[SIZE] = 3'
+  kind: test-suite
+  purpose: 'SizeOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(SizeOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-sizeoperator-evaluatewithobject-nil-is-true-2
+  predicate: '{}[SIZE] = 0'
+  kind: test-suite
+  purpose: 'SizeOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(SizeOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-sizeoperator-evaluatewithobject-nil-is-true-3
+  predicate: '{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}[SIZE] = 1'
+  kind: test-suite
+  purpose: 'SizeOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(SizeOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-firstoperator-evaluatewithobject-nil-is-true
+  predicate: '{1, 2, 3}[FIRST] = 1'
+  kind: test-suite
+  purpose: 'FirstOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(FirstOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-firstoperator-evaluatewithobject-nil-is-false
+  predicate: '{}[FIRST] = 1'
+  kind: test-suite
+  purpose: 'FirstOperator: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(FirstOperator)'
+  valid: true
+  object: null
+  expect: false
+  notes: '[FIRST] and [LAST] of an empty aggregate do not raise here, they compare false. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-lastoperator-evaluatewithobject-nil-is-true
+  predicate: '{1, 2, {3}}[LAST] = {3}'
+  kind: test-suite
+  purpose: 'LastOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(LastOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-lastoperator-evaluatewithobject-nil-is-false
+  predicate: '{}[LAST] = {3}'
+  kind: test-suite
+  purpose: 'LastOperator: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(LastOperator)'
+  valid: true
+  object: null
+  expect: false
+  notes: '[FIRST] and [LAST] of an empty aggregate do not raise here, they compare false. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-betweenoperator-evaluatewithobject-nil-is-true
+  predicate: '42 BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'BetweenOperator: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(BetweenOperator)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-anymodifier-evaluatewithobject-nil-is-true
+  predicate: 'ANY {0, 42, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AnyModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(AnyModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-anymodifier-evaluatewithobject-nil-is-false
+  predicate: 'ANY {0, 22, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AnyModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(AnyModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-anymodifier-evaluatewithobject-nil-is-false-2
+  predicate: 'ANY {} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AnyModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(AnyModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-allmodifier-evaluatewithobject-nil-is-true
+  predicate: 'ALL {41, 42, 43} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AllModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(AllModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-allmodifier-evaluatewithobject-nil-is-false
+  predicate: 'ALL {0, 22, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AllModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(AllModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-allmodifier-evaluatewithobject-nil-is-true-2
+  predicate: 'ALL {} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'AllModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(AllModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'ALL and NONE over an empty collection are true. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-somemodifier-evaluatewithobject-nil-is-true
+  predicate: 'SOME {0, 42, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'SomeModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(SomeModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-somemodifier-evaluatewithobject-nil-is-false
+  predicate: 'SOME {0, 22, 51} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'SomeModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(SomeModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-somemodifier-evaluatewithobject-nil-is-false-2
+  predicate: 'SOME {} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'SomeModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(SomeModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-nonemodifier-evaluatewithobject-nil-is-true
+  predicate: 'NONE {0, 22, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'NoneModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(NoneModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-nonemodifier-evaluatewithobject-nil-is-false
+  predicate: 'NONE {0, 43, 100} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'NoneModifier: evaluateWithObject:nil is false'
+  where: 'tests/src/NSPredicateTests.m, test(NoneModifier)'
+  valid: true
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-nonemodifier-evaluatewithobject-nil-is-true-2
+  predicate: 'NONE {} BETWEEN {23, 50}'
+  kind: test-suite
+  purpose: 'NoneModifier: evaluateWithObject:nil is true'
+  where: 'tests/src/NSPredicateTests.m, test(NoneModifier)'
+  valid: true
+  object: null
+  expect: true
+  notes: 'ALL and NONE over an empty collection are true. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-index-0-of-an-aggregate-literal
+  predicate: '{1, 2, 1, 3, 1}[%d] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: index 0 of an aggregate literal'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  args: [{"type": "number", "value": 0}]
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-index-1-of-an-aggregate-literal
+  predicate: '{1, 2, 1, 3, 1}[%d] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: index 1 of an aggregate literal'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  args: [{"type": "number", "value": 1}]
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-index-2-of-an-aggregate-literal
+  predicate: '{1, 2, 1, 3, 1}[%d] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: index 2 of an aggregate literal'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  args: [{"type": "number", "value": 2}]
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-index-3-of-an-aggregate-literal
+  predicate: '{1, 2, 1, 3, 1}[%d] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: index 3 of an aggregate literal'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  args: [{"type": "number", "value": 3}]
+  object: null
+  expect: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-index-4-of-an-aggregate-literal
+  predicate: '{1, 2, 1, 3, 1}[%d] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: index 4 of an aggregate literal'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  args: [{"type": "number", "value": 4}]
+  object: null
+  expect: false
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-an-out-of-range-index-parses-it-is
+  predicate: '{1, 2, 1, 3, 1}[23] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: an out-of-range index parses (it is not evaluated)'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-indexoperator-a-negative-index-parses-it-is-not
+  predicate: '{1, 2, 1, 3, 1}[-23] != 1'
+  kind: test-suite
+  purpose: 'IndexOperator: a negative index parses (it is not evaluated)'
+  where: 'tests/src/NSPredicateTests.m, test(IndexOperator)'
+  valid: true
+  notes: 'Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-betweenoperator-between-with-one-bound-raises-ns
+  predicate: '42 BETWEEN {23}'
+  kind: test-suite
+  purpose: 'BetweenOperator: BETWEEN with one bound raises NSInvalidArgumentException when evaluated'
+  where: 'tests/src/NSPredicateTests.m, test(BetweenOperator)'
+  valid: false
+  object: null
+  notes: 'Parses; evaluation raises. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'
+- id: apportable-betweenoperator-between-with-three-bounds-raises
+  predicate: '42 BETWEEN {0, 23, 50}'
+  kind: test-suite
+  purpose: 'BetweenOperator: BETWEEN with three bounds raises NSInvalidArgumentException when evaluated'
+  where: 'tests/src/NSPredicateTests.m, test(BetweenOperator)'
+  valid: false
+  object: null
+  notes: 'Parses; evaluation raises. Apportable wrote these tests to pass on Apple Foundation as well as their reimplementation.'

@@ -1,0 +1,1356 @@
+# Example predicates: worked examples with made up data, about apps, files, bookings, sensors, log messages and Spotlight attributes. The answers are what Foundation on macOS 27.3 gives. See README.md.
+source:
+  name: 'Worked examples written for this project'
+  url: 'https://github.com/keeleysam/moof'
+  license: 'MIT'
+  revision: 'answers from Foundation on macOS 27.3 (26C60)'
+  retrieved: '2026-12-23'
+entries:
+- id: worked-contains-literal
+  predicate: 'bundle CONTAINS "microsoft"'
+  kind: test-suite
+  purpose: 'CONTAINS finds a substring in the middle'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-contains-array
+  predicate: 'tags CONTAINS "developer"'
+  kind: test-suite
+  purpose: 'CONTAINS on an array looks for an element'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-contains-array-part
+  predicate: 'tags CONTAINS "develop"'
+  kind: test-suite
+  purpose: 'part of an element is not a member of the array'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-beginswith-arg
+  predicate: 'bundle BEGINSWITH %@'
+  kind: test-suite
+  purpose: 'BEGINSWITH with the prefix as an argument'
+  where: 'strings-and-arrays'
+  valid: true
+  args: [{"type": "string", "value": "com.microsoft."}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-endswith-literal
+  predicate: 'name ENDSWITH ".pdf"'
+  kind: test-suite
+  purpose: 'ENDSWITH to match a file extension'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-in-arg-list
+  predicate: 'room IN %@'
+  kind: test-suite
+  purpose: 'IN against an array argument that does not have the value'
+  where: 'strings-and-arrays'
+  valid: true
+  args: [{"type": "array", "value": ["Cedar", "Birch"]}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-in-substring
+  predicate: '"Code" IN name'
+  kind: test-suite
+  purpose: 'IN with a string on the right is a substring test'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-contains-empty
+  predicate: 'name CONTAINS ""'
+  kind: test-suite
+  purpose: 'an empty string is not contained in a string'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-beginswith-empty
+  predicate: 'name BEGINSWITH %@'
+  kind: test-suite
+  purpose: 'an empty prefix does not match'
+  where: 'strings-and-arrays'
+  valid: true
+  args: [{"type": "string", "value": ""}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-empty-contains
+  predicate: 'note CONTAINS "draft"'
+  kind: test-suite
+  purpose: 'nothing is found in an empty string'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-empty-in-string
+  predicate: '"" IN name'
+  kind: test-suite
+  purpose: 'an empty string on the left of IN'
+  where: 'strings-and-arrays'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-k-key
+  predicate: '%K == %@'
+  kind: test-suite
+  purpose: 'the key and the value both come from arguments'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "keypath", "value": "vendor"}, {"type": "string", "value": "Microsoft"}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-k-path
+  predicate: '%K BEGINSWITH %@'
+  kind: test-suite
+  purpose: '%K with a nested key path'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "keypath", "value": "guest.city"}, {"type": "string", "value": "Mont"}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-at-against-key
+  predicate: '%@ == vendor'
+  kind: test-suite
+  purpose: '%@ on the left of a key'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "string", "value": "Microsoft"}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-at-not-key
+  predicate: '%@ == vendor'
+  kind: test-suite
+  purpose: 'a string given to %@ is a value even when it is the name of a key'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "string", "value": "vendor"}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-int-d
+  predicate: 'nights == %d'
+  kind: test-suite
+  purpose: 'a %d argument'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "number", "value": 3}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-int-i
+  predicate: 'battery < %i'
+  kind: test-suite
+  purpose: 'a %i argument'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "number", "value": 20}]
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-float-f
+  predicate: 'rate == %f'
+  kind: test-suite
+  purpose: 'a %f argument'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "real", "value": 189.5}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-long-ld
+  predicate: 'bytes >= %ld'
+  kind: test-suite
+  purpose: 'a %ld argument'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "number", "value": 1048576}]
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-unsigned-u
+  predicate: 'pages > %u'
+  kind: test-suite
+  purpose: 'a %u argument'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "number", "value": 10}]
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-quoted-at
+  predicate: 'name == "%@"'
+  kind: test-suite
+  purpose: '%@ inside of quotes is plain text and takes no argument'
+  where: 'format-arguments'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-quoted-at-match
+  predicate: 'name == ''%@'''
+  kind: test-suite
+  purpose: 'the two characters %@ in quotes match that text'
+  where: 'format-arguments'
+  valid: true
+  object: {"name": "%@"}
+  expect: true
+- id: worked-k-in-function
+  predicate: 'sum(%K) > %d'
+  kind: test-suite
+  purpose: '%K as the argument of a function'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "keypath", "value": "readings"}, {"type": "number", "value": 80}]
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-at-in-aggregate
+  predicate: 'sizeMB <= max({%@, %@})'
+  kind: test-suite
+  purpose: 'arguments as the elements of a list given to a function'
+  where: 'format-arguments'
+  valid: true
+  args: [{"type": "number", "value": 500}, {"type": "number", "value": 700}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-eq-int-real
+  predicate: 'nights == 3.0'
+  kind: test-suite
+  purpose: 'a whole number is equal to the same fraction'
+  where: 'comparisons'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-eq-int-frac
+  predicate: 'nights == 3.5'
+  kind: test-suite
+  purpose: 'a whole number is not equal to a fraction'
+  where: 'comparisons'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-lt-real
+  predicate: 'low < 18.5'
+  kind: test-suite
+  purpose: '< leaves out the value itself'
+  where: 'comparisons'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-le-real
+  predicate: 'low <= 18.5'
+  kind: test-suite
+  purpose: '<= takes in the value itself'
+  where: 'comparisons'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-gt-int-frac
+  predicate: 'sizeMB > 480'
+  kind: test-suite
+  purpose: 'a fraction compared with a whole number'
+  where: 'comparisons'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: true
+- id: worked-ge-false
+  predicate: 'pages >= 13'
+  kind: test-suite
+  purpose: '>= just above the value'
+  where: 'comparisons'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-string-lt
+  predicate: 'room < "Oak"'
+  kind: test-suite
+  purpose: 'strings are ordered by their characters'
+  where: 'comparisons'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-string-version
+  predicate: 'version > "1.100"'
+  kind: test-suite
+  purpose: 'version strings compare as text, so 1.96 is after 1.100'
+  where: 'comparisons'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-number-string
+  predicate: 'bytes == "1048576"'
+  kind: test-suite
+  purpose: 'a number is not equal to the string of its digits'
+  where: 'comparisons'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-date-lt
+  predicate: '%@ < %@'
+  kind: test-suite
+  purpose: 'two date arguments compared'
+  where: 'comparisons'
+  valid: true
+  args: [{"type": "date", "value": "2026-03-01"}, {"type": "date", "value": "2026-09-30"}]
+  object: {}
+  expect: true
+- id: worked-date-eq
+  predicate: '%@ == %@'
+  kind: test-suite
+  purpose: 'dates a second apart are not equal'
+  where: 'comparisons'
+  valid: true
+  args: [{"type": "date", "value": "2026-09-30T12:00:00Z"}, {"type": "date", "value": "2026-09-30T12:00:01Z"}]
+  object: {}
+  expect: false
+- id: worked-date-cast
+  predicate: 'CAST(created, "NSDate") > %@'
+  kind: test-suite
+  purpose: 'a number of seconds cast to a date and compared with a date'
+  where: 'comparisons'
+  valid: true
+  args: [{"type": "date", "value": "2025-01-01"}]
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-between-literal
+  predicate: 'battery BETWEEN {20, 90}'
+  kind: test-suite
+  purpose: 'BETWEEN with literals'
+  where: 'between'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-between-each-arg
+  predicate: 'rate BETWEEN {%@, %@}'
+  kind: test-suite
+  purpose: 'one argument for each end'
+  where: 'between'
+  valid: true
+  args: [{"type": "number", "value": 100}, {"type": "number", "value": 200}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-between-pair-arg
+  predicate: 'nights BETWEEN %@'
+  kind: test-suite
+  purpose: 'one array argument for both ends'
+  where: 'between'
+  valid: true
+  args: [{"type": "array", "value": [4, 14]}]
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-between-low-end
+  predicate: 'nights BETWEEN {3, 7}'
+  kind: test-suite
+  purpose: 'the lower end is included'
+  where: 'between'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-between-high-end
+  predicate: 'high BETWEEN %@'
+  kind: test-suite
+  purpose: 'the upper end is included'
+  where: 'between'
+  valid: true
+  args: [{"type": "array", "value": [18, 24]}]
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-between-reversed
+  predicate: 'battery BETWEEN {90, 20}'
+  kind: test-suite
+  purpose: 'ends the wrong way around still take in the values between them'
+  where: 'between'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-between-strings
+  predicate: 'room BETWEEN {"A", "N"}'
+  kind: test-suite
+  purpose: 'BETWEEN on strings'
+  where: 'between'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-between-dates
+  predicate: 'CAST(created, "NSDate") BETWEEN {%@, %@}'
+  kind: test-suite
+  purpose: 'BETWEEN on dates'
+  where: 'between'
+  valid: true
+  args: [{"type": "date", "value": "2026-01-01"}, {"type": "date", "value": "2026-12-31"}]
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-eq-c
+  predicate: 'vendor ==[c] "MICROSOFT"'
+  kind: test-suite
+  purpose: '[c] ignores case in =='
+  where: 'string-options'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-ne-c
+  predicate: 'ext !=[c] "PDF"'
+  kind: test-suite
+  purpose: '[c] ignores case in !='
+  where: 'string-options'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-ne-d
+  predicate: 'guest.given !=[d] "Zoe"'
+  kind: test-suite
+  purpose: '[d] ignores diacritics in !='
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-eq-d-case
+  predicate: 'guest.given ==[d] "zoe"'
+  kind: test-suite
+  purpose: '[d] alone is still case sensitive'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-eq-cd
+  predicate: 'guest.family ==[cd] "nguyen"'
+  kind: test-suite
+  purpose: '[cd] ignores both case and diacritics'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-begins-c
+  predicate: 'name BEGINSWITH[c] "visual"'
+  kind: test-suite
+  purpose: '[c] on BEGINSWITH'
+  where: 'string-options'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-contains-cd
+  predicate: 'guest.city CONTAINS[cd] "TREAL"'
+  kind: test-suite
+  purpose: '[cd] on CONTAINS'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-in-c
+  predicate: '"PARKING" IN[c] extras'
+  kind: test-suite
+  purpose: '[c] on IN does not ignore case against the elements of an array'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-in-c-string
+  predicate: '"CODE" IN[c] name'
+  kind: test-suite
+  purpose: '[c] on IN with a string on the right'
+  where: 'string-options'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-like-cd
+  predicate: 'guest.family LIKE[cd] "NGUY?N"'
+  kind: test-suite
+  purpose: '[cd] on LIKE, where ? stands for an accented letter'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-matches-c
+  predicate: 'code MATCHES[c] "bk-[0-9]+"'
+  kind: test-suite
+  purpose: '[c] on MATCHES'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-c-number
+  predicate: 'nights ==[c] 3'
+  kind: test-suite
+  purpose: '[c] on a number changes nothing'
+  where: 'string-options'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-like-star-end
+  predicate: 'bundle LIKE "com.apple.*"'
+  kind: test-suite
+  purpose: '* at the end'
+  where: 'like'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: true
+- id: worked-like-question
+  predicate: 'code LIKE "BK-????"'
+  kind: test-suite
+  purpose: '? matches exactly one character each'
+  where: 'like'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-like-whole
+  predicate: 'name LIKE "summary"'
+  kind: test-suite
+  purpose: 'LIKE has to match the whole string'
+  where: 'like'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-like-escaped-star
+  predicate: 'title LIKE "5 \\* rooms"'
+  kind: test-suite
+  purpose: 'an escaped * matches a star'
+  where: 'like'
+  valid: true
+  object: {"title": "5 * rooms"}
+  expect: true
+- id: worked-like-escaped-star-other
+  predicate: 'title LIKE "5 \\* rooms"'
+  kind: test-suite
+  purpose: 'an escaped * matches nothing but a star'
+  where: 'like'
+  valid: true
+  object: {"title": "5 big rooms"}
+  expect: false
+- id: worked-like-escaped-question
+  predicate: 'title LIKE %@'
+  kind: test-suite
+  purpose: 'an escaped ? in an argument does not match a letter'
+  where: 'like'
+  valid: true
+  args: [{"type": "string", "value": "Why\\?"}]
+  object: {"title": "Why!"}
+  expect: false
+- id: worked-like-empty
+  predicate: 'note LIKE ""'
+  kind: test-suite
+  purpose: 'an empty pattern does not match, not even an empty string'
+  where: 'like'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-like-star-empty
+  predicate: 'note LIKE "*"'
+  kind: test-suite
+  purpose: '* matches an empty string'
+  where: 'like'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-like-newline
+  predicate: 'log LIKE "start*done"'
+  kind: test-suite
+  purpose: '* crosses a line break'
+  where: 'like'
+  valid: true
+  object: {"log": "start\ncopying\ndone"}
+  expect: true
+- id: worked-like-accent
+  predicate: 'guest.city LIKE "Montr?al"'
+  kind: test-suite
+  purpose: '? matches a letter outside of ASCII'
+  where: 'like'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-like-emoji-question
+  predicate: 'status LIKE "build ?"'
+  kind: test-suite
+  purpose: '? against an emoji outside of the BMP'
+  where: 'like'
+  valid: true
+  object: {"status": "build 🚀"}
+  expect: true
+- id: worked-like-emoji-star
+  predicate: 'status LIKE "*✅*"'
+  kind: test-suite
+  purpose: 'an emoji in the pattern that the text does not have'
+  where: 'like'
+  valid: true
+  object: {"status": "deploy ❌ failed"}
+  expect: false
+- id: worked-like-plus-paren
+  predicate: 'title LIKE "C++ (v1.*"'
+  kind: test-suite
+  purpose: '+, ( and . stand for themselves'
+  where: 'like'
+  valid: true
+  object: {"title": "C++ (v1.4)"}
+  expect: true
+- id: worked-like-pattern-signs
+  predicate: 'title LIKE "^[a|b]$"'
+  kind: test-suite
+  purpose: '^, [, |, ] and $ stand for themselves too'
+  where: 'like'
+  valid: true
+  object: {"title": "^[a|b]$"}
+  expect: true
+- id: worked-like-pattern-signs-other
+  predicate: 'title LIKE "^[a|b]$"'
+  kind: test-suite
+  purpose: 'the same pattern does not match what it would as a regular expression'
+  where: 'like'
+  valid: true
+  object: {"title": "a"}
+  expect: false
+- id: worked-like-dot
+  predicate: 'version LIKE "14.3"'
+  kind: test-suite
+  purpose: 'a . does not match any other character'
+  where: 'like'
+  valid: true
+  object: {"version": "14x3"}
+  expect: false
+- id: worked-matches-whole
+  predicate: 'code MATCHES "BK-[0-9]{4}"'
+  kind: test-suite
+  purpose: 'a pattern that covers the whole string'
+  where: 'matches'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-matches-part
+  predicate: 'code MATCHES "[0-9]{4}"'
+  kind: test-suite
+  purpose: 'a pattern that covers only part of the string'
+  where: 'matches'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-matches-anchors
+  predicate: 'version MATCHES "^[0-9]+\\.[0-9]+$"'
+  kind: test-suite
+  purpose: 'anchors, with a version that has one dot too many'
+  where: 'matches'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-matches-alternatives
+  predicate: 'ext MATCHES "pdf|docx?"'
+  kind: test-suite
+  purpose: 'alternatives'
+  where: 'matches'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-matches-class
+  predicate: 'bundle MATCHES "[a-z]+(\\.[A-Za-z]+)+"'
+  kind: test-suite
+  purpose: 'character classes and a repeated group'
+  where: 'matches'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-matches-dot-newline
+  predicate: 'log MATCHES "start.*done"'
+  kind: test-suite
+  purpose: '. also matches a line break'
+  where: 'matches'
+  valid: true
+  object: {"log": "start\ncopying\ndone"}
+  expect: true
+- id: worked-matches-no-dotall
+  predicate: 'log MATCHES "(?-s)start.*done"'
+  kind: test-suite
+  purpose: '(?-s) stops . at a line break'
+  where: 'matches'
+  valid: true
+  object: {"log": "start\ncopying\ndone"}
+  expect: false
+- id: worked-matches-inline-i
+  predicate: 'vendor MATCHES "(?i)microsoft"'
+  kind: test-suite
+  purpose: '(?i) in the pattern ignores case'
+  where: 'matches'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-matches-bad
+  predicate: 'name MATCHES "(Code"'
+  kind: test-suite
+  purpose: 'a pattern with a group that is never closed'
+  where: 'matches'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  notes: 'Evaluating it raises an exception on macOS 27.3.'
+- id: worked-matches-arg
+  predicate: 'path MATCHES %@'
+  kind: test-suite
+  purpose: 'the pattern as an argument, where backslashes are not escaped twice'
+  where: 'matches'
+  valid: true
+  args: [{"type": "string", "value": ".*/Q\\d [a-z]+\\.pdf"}]
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-and
+  predicate: 'managed == YES AND sizeMB > 500'
+  kind: test-suite
+  purpose: 'AND of two true comparisons'
+  where: 'compound'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-or-false
+  predicate: 'room == "Oak" OR paid == YES'
+  kind: test-suite
+  purpose: 'OR of two false comparisons'
+  where: 'compound'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-not
+  predicate: 'NOT (ext == "pdf")'
+  kind: test-suite
+  purpose: 'NOT of a true comparison'
+  where: 'compound'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-signs
+  predicate: 'managed == NO && !(tags CONTAINS "editor") || sizeMB < 1'
+  kind: test-suite
+  purpose: '&&, || and ! in place of the words'
+  where: 'compound'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: true
+- id: worked-precedence
+  predicate: 'paid == YES AND nights > 1 OR room == "Maple"'
+  kind: test-suite
+  purpose: 'AND binds tighter than OR'
+  where: 'compound'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-parens
+  predicate: 'paid == YES AND (nights > 1 OR room == "Maple")'
+  kind: test-suite
+  purpose: 'parentheses around the OR: without them, as in worked-precedence, it is true'
+  where: 'compound'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-not-binds
+  predicate: 'NOT paid == YES AND nights == 4'
+  kind: test-suite
+  purpose: 'NOT applies to the comparison next to it: NOT (paid == YES AND nights == 4) would be true'
+  where: 'compound'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-truepredicate
+  predicate: 'TRUEPREDICATE AND battery > 50'
+  kind: test-suite
+  purpose: 'TRUEPREDICATE as one side of AND'
+  where: 'compound'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-falsepredicate
+  predicate: 'FALSEPREDICATE OR NOT FALSEPREDICATE'
+  kind: test-suite
+  purpose: 'FALSEPREDICATE with OR and NOT'
+  where: 'compound'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-lower-and
+  predicate: 'name beginswith "Key" and not managed == yes'
+  kind: test-suite
+  purpose: 'keywords in lower case'
+  where: 'spelling'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: true
+- id: worked-mixed-case
+  predicate: 'Vendor == nil Or name Contains[C] "code" AnD Not sizeMB In {1, 2}'
+  kind: test-suite
+  purpose: 'keywords and options in mixed case'
+  where: 'spelling'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-self-lower
+  predicate: 'self == "Maple"'
+  kind: test-suite
+  purpose: 'self in lower case as the evaluated object'
+  where: 'spelling'
+  valid: true
+  object: "Maple"
+  expect: true
+- id: worked-self-path
+  predicate: 'SELF.ext == "key"'
+  kind: test-suite
+  purpose: 'a key path that starts with SELF'
+  where: 'spelling'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-single-equals
+  predicate: 'room = "Maple"'
+  kind: test-suite
+  purpose: '= is the same as =='
+  where: 'spelling'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-equals-less
+  predicate: 'nights =< 3'
+  kind: test-suite
+  purpose: '=< is the same as <='
+  where: 'spelling'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-equals-greater
+  predicate: 'battery => 82'
+  kind: test-suite
+  purpose: '=> is the same as >='
+  where: 'spelling'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-angle-ne
+  predicate: 'unit <> "F"'
+  kind: test-suite
+  purpose: '<> is the same as !='
+  where: 'spelling'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-nil-missing
+  predicate: 'serial == nil'
+  kind: test-suite
+  purpose: 'a missing key in a dictionary is nil'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-nil-null-value
+  predicate: 'owner == NULL'
+  kind: test-suite
+  purpose: 'a key whose value is NSNull equals NULL'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-not-nil
+  predicate: 'receipt != nil'
+  kind: test-suite
+  purpose: '!= nil on a key that is there'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: true
+- id: worked-not-nil-missing
+  predicate: 'receipt.expires != nil'
+  kind: test-suite
+  purpose: '!= nil on a missing nested key'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Keynote", "bundle": "com.apple.iWork.Keynote", "version": "14.3", "sizeMB": 480.5, "managed": false, "tags": [], "receipt": {"source": "app store", "seats": 25}}
+  expect: false
+- id: worked-nil-order
+  predicate: 'serial < 5'
+  kind: test-suite
+  purpose: 'nil is not less than a number'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-nil-string-op
+  predicate: 'serial BEGINSWITH "C"'
+  kind: test-suite
+  purpose: 'a string operator on a missing key'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-nil-arg
+  predicate: 'owner == %@'
+  kind: test-suite
+  purpose: 'a nil argument'
+  where: 'nil-and-null'
+  valid: true
+  args: [{"type": "null", "value": null}]
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-nil-in-list
+  predicate: 'serial IN {nil, "C02"}'
+  kind: test-suite
+  purpose: 'a missing key is not found in a list that has nil'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: false
+- id: worked-nil-both
+  predicate: 'serial == assetTag'
+  kind: test-suite
+  purpose: 'two missing keys are equal'
+  where: 'nil-and-null'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  expect: true
+- id: worked-any
+  predicate: 'ANY apps.sizeMB > 1000'
+  kind: test-suite
+  purpose: 'ANY over a key path through an array'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-some
+  predicate: 'SOME apps.vendor BEGINSWITH "Val"'
+  kind: test-suite
+  purpose: 'SOME is another word for ANY'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-all
+  predicate: 'ALL apps.sizeMB > 100'
+  kind: test-suite
+  purpose: 'ALL where every element matches'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-all-false
+  predicate: 'ALL apps.managed == YES'
+  kind: test-suite
+  purpose: 'ALL where one element does not match'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: false
+- id: worked-none
+  predicate: 'NONE apps.name ENDSWITH "Teams"'
+  kind: test-suite
+  purpose: 'NONE where no element matches'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-none-false
+  predicate: 'NONE probes.ok == NO'
+  kind: test-suite
+  purpose: 'NONE where one element matches'
+  where: 'modifiers'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-any-empty
+  predicate: 'ANY banned == "x"'
+  kind: test-suite
+  purpose: 'ANY of an empty array'
+  where: 'modifiers'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: false
+- id: worked-all-empty
+  predicate: 'ALL errors > 0'
+  kind: test-suite
+  purpose: 'ALL of an empty array'
+  where: 'modifiers'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-none-empty
+  predicate: 'NONE errors > 0'
+  kind: test-suite
+  purpose: 'NONE of an empty array'
+  where: 'modifiers'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-at-count
+  predicate: 'apps.@count == 3'
+  kind: test-suite
+  purpose: '@count of an array'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-at-sum
+  predicate: 'apps.@sum.sizeMB > 2000'
+  kind: test-suite
+  purpose: '@sum of a key in each element'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: false
+- id: worked-at-avg
+  predicate: 'apps.@avg.sizeMB > 500'
+  kind: test-suite
+  purpose: '@avg of a key in each element'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-at-min
+  predicate: 'apps.@min.sizeMB == 270'
+  kind: test-suite
+  purpose: '@min of a key in each element'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-at-max
+  predicate: 'apps.@max.sizeMB == 1200'
+  kind: test-suite
+  purpose: '@max of a key in each element'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-at-distinct
+  predicate: 'count(probes.@distinctUnionOfObjects.ok) == 2'
+  kind: test-suite
+  purpose: '@distinctUnionOfObjects drops repeats'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-fn-sum
+  predicate: 'sum(readings) == 83'
+  kind: test-suite
+  purpose: 'sum() as a function'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-fn-count
+  predicate: 'count(extras) > 2'
+  kind: test-suite
+  purpose: 'count() as a function'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: false
+- id: worked-arith-total
+  predicate: 'nights * rate + 25 == 593.5'
+  kind: test-suite
+  purpose: '* before + on a key and literals'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-arith-minus-div
+  predicate: '(high - low) / 2 > 3'
+  kind: test-suite
+  purpose: '- and / with parentheses'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-arith-int-div
+  predicate: 'pages / 5 == 2'
+  kind: test-suite
+  purpose: 'dividing whole numbers'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-arith-power
+  predicate: '2 ** 20 == bytes'
+  kind: test-suite
+  purpose: '** raises to a power'
+  where: 'collections-and-arithmetic'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: true
+- id: worked-index-zero
+  predicate: 'readings[0] == 18.5'
+  kind: test-suite
+  purpose: '[0] is the first element'
+  where: 'indexes'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-index-first
+  predicate: 'extras[FIRST] == "breakfast"'
+  kind: test-suite
+  purpose: '[FIRST]'
+  where: 'indexes'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-index-last
+  predicate: 'labels[LAST] == "finance"'
+  kind: test-suite
+  purpose: '[LAST] is not the first element'
+  where: 'indexes'
+  valid: true
+  object: {"path": "/Users/shared/Reports/Q3 summary.pdf", "name": "Q3 summary.pdf", "ext": "pdf", "bytes": 1048576, "pages": 12, "modified": "2026-09-30", "created": 780000000, "labels": ["finance", "final"], "note": ""}
+  expect: false
+- id: worked-index-size
+  predicate: 'probes[SIZE] == 3'
+  kind: test-suite
+  purpose: '[SIZE] is the number of elements'
+  where: 'indexes'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-index-past
+  predicate: 'readings[10] > 0'
+  kind: test-suite
+  purpose: 'an index past the end of an array'
+  where: 'indexes'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  notes: 'Evaluating it raises an exception on macOS 27.3.'
+- id: worked-index-empty-first
+  predicate: 'errors[FIRST] == nil'
+  kind: test-suite
+  purpose: '[FIRST] of an empty array is nil'
+  where: 'indexes'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-sub-one
+  predicate: 'SUBQUERY(apps, $a, $a.sizeMB > 300).@count == 2'
+  kind: test-suite
+  purpose: 'a SUBQUERY with one condition'
+  where: 'subquery'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-sub-two
+  predicate: 'SUBQUERY(probes, $p, $p.temp > 30 AND $p.ok == YES).@count > 0'
+  kind: test-suite
+  purpose: 'two conditions that one element has to meet together'
+  where: 'subquery'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: false
+- id: worked-sub-size
+  predicate: 'SUBQUERY(probes, $p, $p.id BEGINSWITH "n")[SIZE] == 2'
+  kind: test-suite
+  purpose: '[SIZE] of a SUBQUERY'
+  where: 'subquery'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-sub-outer
+  predicate: 'SUBQUERY(readings, $r, $r > low + 2).@count == 2'
+  kind: test-suite
+  purpose: 'the condition reads a key of the outer object'
+  where: 'subquery'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  expect: true
+- id: worked-sub-nested
+  predicate: 'SUBQUERY(apps, $a, SUBQUERY($a.versions, $v, $v BEGINSWITH "4.").@count > 1).@count == 1'
+  kind: test-suite
+  purpose: 'a SUBQUERY inside of a SUBQUERY'
+  where: 'subquery'
+  valid: true
+  object: {"apps": [{"name": "Slack", "sizeMB": 310, "vendor": "Slack", "managed": true, "versions": ["4.39", "4.41"]}, {"name": "Zoom", "sizeMB": 270, "vendor": "Zoom", "managed": true, "versions": ["6.2"]}, {"name": "Steam", "sizeMB": 1200, "vendor": "Valve", "managed": false, "versions": []}], "banned": [], "host": "lab-07"}
+  expect: true
+- id: worked-var-string
+  predicate: 'vendor == $VENDOR'
+  kind: test-suite
+  purpose: 'a variable filled in at evaluation'
+  where: 'variables'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  variables: {"VENDOR": "Microsoft"}
+  expect: true
+- id: worked-var-two
+  predicate: 'battery BETWEEN {$LOW, $HIGH}'
+  kind: test-suite
+  purpose: 'a variable for each end of BETWEEN'
+  where: 'variables'
+  valid: true
+  object: {"site": "roof", "unit": "C", "readings": [18.5, 21.0, 19.5, 24.0], "low": 18.5, "high": 24.0, "count": 4, "battery": 81, "errors": [], "probes": [{"id": "n1", "temp": 21.5, "ok": true}, {"id": "n2", "temp": 35.0, "ok": false}, {"id": "s1", "temp": 19.0, "ok": true}]}
+  variables: {"LOW": 90, "HIGH": 100}
+  expect: false
+- id: worked-var-list
+  predicate: 'room IN $ROOMS'
+  kind: test-suite
+  purpose: 'a variable that holds an array'
+  where: 'variables'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  variables: {"ROOMS": ["Maple", "Cedar"]}
+  expect: true
+- id: worked-var-missing
+  predicate: 'vendor == $VENDOR'
+  kind: test-suite
+  purpose: 'a variable with no substitution'
+  where: 'variables'
+  valid: true
+  object: {"name": "Visual Studio Code", "bundle": "com.microsoft.VSCode", "version": "1.96.2", "vendor": "Microsoft", "sizeMB": 612, "managed": true, "tags": ["editor", "developer"], "owner": null}
+  notes: 'Evaluating it raises an exception on macOS 27.3.'
+- id: worked-quote-double-in-single
+  predicate: 'title == ''the "big" room'''
+  kind: test-suite
+  purpose: 'double quotes inside of a single quoted string'
+  where: 'quoting'
+  valid: true
+  object: {"title": "the \"big\" room"}
+  expect: true
+- id: worked-quote-escaped
+  predicate: 'title == "the \"big\" room"'
+  kind: test-suite
+  purpose: 'escaped double quotes, against text with single quotes'
+  where: 'quoting'
+  valid: true
+  object: {"title": "the 'big' room"}
+  expect: false
+- id: worked-quote-apostrophe
+  predicate: 'guest == ''O\''Brien'''
+  kind: test-suite
+  purpose: 'an escaped apostrophe'
+  where: 'quoting'
+  valid: true
+  object: {"guest": "O'Brien"}
+  expect: true
+- id: worked-escape-newline
+  predicate: 'log == "a\nb"'
+  kind: test-suite
+  purpose: '\n in a literal is a line break'
+  where: 'quoting'
+  valid: true
+  object: {"log": "a\nb"}
+  expect: true
+- id: worked-escape-backslash
+  predicate: 'path == "C:\\temp"'
+  kind: test-suite
+  purpose: 'an escaped backslash'
+  where: 'quoting'
+  valid: true
+  object: {"path": "C:\\temp"}
+  expect: true
+- id: worked-escape-unicode
+  predicate: 'guest.city == "Montr\u00e9al"'
+  kind: test-suite
+  purpose: 'a \u escape in a literal'
+  where: 'quoting'
+  valid: true
+  object: {"room": "Maple", "guest": {"family": "Nguyễn", "given": "Zoë", "city": "Montréal"}, "nights": 3, "rate": 189.5, "code": "BK-2041", "extras": ["breakfast", "parking"], "paid": false}
+  expect: true
+- id: worked-reserved-hash
+  predicate: '#size > 100'
+  kind: test-suite
+  purpose: '# makes a reserved word a key'
+  where: 'quoting'
+  valid: true
+  object: {"size": 512}
+  expect: true
+- id: worked-reserved-hash-path
+  predicate: 'item.#in == YES'
+  kind: test-suite
+  purpose: '# on a reserved word in a key path'
+  where: 'quoting'
+  valid: true
+  object: {"item": {"in": false}}
+  expect: false
+- id: worked-reserved-bare
+  predicate: 'size == 512'
+  kind: test-suite
+  purpose: 'without the #, a reserved word is not read as the key'
+  where: 'quoting'
+  valid: true
+  object: {"size": 512}
+  expect: false
+- id: worked-log-subsystem-category
+  predicate: 'subsystem == "com.example.sync" AND category == "network"'
+  kind: unified-log
+  purpose: 'one category of one subsystem'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "syncd", "subsystem": "com.example.sync", "category": "network", "eventMessage": "connection 12 is ready"}
+  expect: true
+- id: worked-log-prefix-not-in
+  predicate: 'subsystem BEGINSWITH "com.example." AND NOT category IN {"heartbeat", "metrics"}'
+  kind: unified-log
+  purpose: 'everything from one vendor, less two noisy categories'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "syncd", "subsystem": "com.example.sync", "category": "heartbeat", "eventMessage": "still here"}
+  expect: false
+- id: worked-log-path-and-message
+  predicate: 'processImagePath ENDSWITH "/backupd" AND eventMessage CONTAINS[c] "snapshot"'
+  kind: unified-log
+  purpose: 'the end of a path, and a word in the message in any case'
+  where: 'unified-log'
+  valid: true
+  object: {"processImagePath": "/System/Library/CoreServices/backupd", "eventMessage": "Snapshot of /Volumes/Data was made"}
+  expect: true
+- id: worked-log-two-processes
+  predicate: '(process == "loginwindow" OR process == "screensharingd") AND eventMessage LIKE[c] "*denied*"'
+  kind: unified-log
+  purpose: 'either of two processes, with a wildcard on both sides of a word'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "screensharingd", "eventMessage": "Access Denied for guest"}
+  expect: true
+- id: worked-log-exit-code
+  predicate: 'eventMessage MATCHES ".*exited with code [1-9][0-9]*"'
+  kind: unified-log
+  purpose: 'a regular expression for an exit code other than 0'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "runner", "eventMessage": "job 7 exited with code 3"}
+  expect: true
+- id: worked-log-exit-code-second-line
+  predicate: 'eventMessage MATCHES ".*exited with code [1-9][0-9]*"'
+  kind: unified-log
+  purpose: 'the dot matches the end of a line too, so the second line of a message is found'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "runner", "eventMessage": "job 7 is done\nit exited with code 3"}
+  expect: true
+- id: worked-log-level-number
+  predicate: 'process == "installer" AND messageType >= 16'
+  kind: unified-log
+  purpose: 'the level of a message as a number'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "installer", "messageType": 17, "eventMessage": "the package is damaged"}
+  expect: true
+- id: worked-log-no-sender
+  predicate: 'senderImagePath CONTAINS "Network" OR eventMessage CONTAINS "DNS"'
+  kind: unified-log
+  purpose: 'a field which an entry does not have is not an error'
+  where: 'unified-log'
+  valid: true
+  object: {"process": "curl", "eventMessage": "DNS lookup took 40 ms"}
+  expect: true
+- id: worked-spotlight-name-accents
+  predicate: 'kMDItemFSName LIKE[cd] "*resume*"'
+  kind: spotlight
+  purpose: 'a file name in any case and with or without accents'
+  where: 'spotlight'
+  valid: true
+  object: {"kMDItemFSName": "Résumé 2026.pdf", "kMDItemContentType": "com.adobe.pdf"}
+  expect: true
+- id: worked-spotlight-type-tree
+  predicate: 'ANY kMDItemContentTypeTree == "public.image"'
+  kind: spotlight
+  purpose: 'one of the types that a file has'
+  where: 'spotlight'
+  valid: true
+  object: {"kMDItemFSName": "beach.png", "kMDItemContentTypeTree": ["public.png", "public.image", "public.data"]}
+  expect: true
+- id: worked-spotlight-type-tree-no-any
+  predicate: 'kMDItemContentTypeTree == "public.image"'
+  kind: spotlight
+  purpose: 'without ANY the whole array is compared with the string, where Spotlight itself looks at each value'
+  where: 'spotlight'
+  valid: true
+  object: {"kMDItemFSName": "beach.png", "kMDItemContentTypeTree": ["public.png", "public.image", "public.data"]}
+  expect: false
+- id: worked-spotlight-size-and-source
+  predicate: 'kMDItemFSSize > %@ AND ANY kMDItemWhereFroms CONTAINS[c] %@'
+  kind: spotlight
+  purpose: 'large downloads from one site'
+  where: 'spotlight'
+  valid: true
+  args: [{"type": "number", "value": 104857600}, {"type": "string", "value": "Example.com"}]
+  object: {"kMDItemFSName": "tools.dmg", "kMDItemFSSize": 734003200, "kMDItemWhereFroms": ["https://downloads.example.com/tools.dmg", "https://example.com/"]}
+  expect: true

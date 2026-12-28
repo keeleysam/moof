@@ -1,0 +1,619 @@
+# Example predicates: unified log predicates in general developer code on GitHub (shell, Swift, Objective-C, Python, docs), one per distinct shape, chosen for syntax variety. See README.md.
+source:
+  name: 'GitHub code search: general developer repositories'
+  url: 'https://github.com/search?type=code'
+  license: 'per entry'
+  revision: 'per entry (commit of the matched file)'
+  retrieved: '2026-12-11'
+entries:
+- id: ul-gh-facebook-repo-idb-1
+  predicate: 'not processImagePath contains[c] "some spammer"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in log.py; the source does not describe it further'
+  where: 'idb/cli/commands/log.py:38'
+  valid: true
+  notes: 'Relies on: processImagePath. Also in: jchaffin/dotfiles:zsh/extra/macos-completions/_log, meta/idb:idb/cli/commands/log.py.'
+  source:
+    name: 'fakeNetflix/facebook-repo-idb'
+    url: 'https://github.com/fakeNetflix/facebook-repo-idb'
+    license: 'MIT'
+    revision: 'eb4ed5a7'
+    retrieved: '2026-12-11'
+- id: ul-gh-koan-1
+  predicate: 'date >= %@ AND date <= %@ AND (processIdentifier IN %@ OR process IN %@)'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in CrashSessions.swift; the source does not describe it further'
+  where: 'Sources/Fast/CrashSessions.swift:254'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: date, processIdentifier, process. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: yetanotherbrowser/yab:Sources/Fast/CrashSessions.swift.'
+  source:
+    name: 'hczr-dev/koan'
+    url: 'https://github.com/hczr-dev/koan'
+    license: 'Apache-2.0'
+    revision: 'b14b6adb'
+    retrieved: '2026-12-11'
+- id: ul-gh-rmnet-driver-1
+  predicate: 'senderImagePath ENDSWITH "/$DRIVER_ID" OR eventMessage BEGINSWITH "RMNet:"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in driver-log.sh; the source does not describe it further'
+  where: 'scripts/driver-log.sh:17'
+  valid: true
+  notes: 'Relies on: senderImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'jackie099/rmnet-driver'
+    url: 'https://github.com/jackie099/rmnet-driver'
+    license: 'MIT'
+    revision: '5c11c045'
+    retrieved: '2026-12-11'
+- id: ul-gh-otter-log-1
+  predicate: 'eventType == logEvent && !(subsystem IN %@)'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in Database.swift; the source does not describe it further'
+  where: 'Otter/Otter/Data/Database.swift:492'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: eventType, subsystem; bare log constants: logEvent. In log(1) only, not in macOS 27 `log help predicates`: eventType. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'timimahoney/otter-log'
+    url: 'https://github.com/timimahoney/otter-log'
+    license: 'MIT'
+    revision: '3030cd2b'
+    retrieved: '2026-12-11'
+- id: ul-gh-oslogviewer-1
+  predicate: 'subsystem BEGINSWITH %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in OSLogArchive.swift; the source does not describe it further'
+  where: 'Sources/OSLogViewer/OSLogArchive.swift:20'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: 0xWDG/OSLogViewer:Sources/OSLogViewer/OSLogExtractor.swift, AttilaTheFun/shireworks_kit:Sources/ShireworksShake/Platform.swift, CofficLab/Lumi:Packages/PluginFileLog/Sources/PluginFileLog/FileLogCoordinator.swift and 8 more.'
+  source:
+    name: '0xWDG/OSLogViewer'
+    url: 'https://github.com/0xWDG/OSLogViewer'
+    license: 'MIT'
+    revision: 'd1170a31'
+    retrieved: '2026-12-11'
+- id: ul-gh-marathon-1
+  predicate: 'processImagePath contains "$APP_NAME"'
+  kind: unified-log
+  purpose: 'Printed hint for streaming the app logs from a simulator'
+  where: 'scripts/ios/deploy-simulator.sh:70'
+  valid: true
+  notes: 'Unescaped from the double-quoted echo string; $APP_NAME is a shell variable. Relies on: processImagePath. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'Boyquotes/marathon'
+    url: 'https://github.com/Boyquotes/marathon'
+    license: 'MIT'
+    revision: 'd5aeefd5'
+    retrieved: '2026-12-11'
+- id: ul-gh-wortuhr-1
+  predicate: 'subsystem == "de.wanner-it.wortuhr" OR ((process CONTAINS[c] "screensaver" OR process CONTAINS[c] "ScreenSaver") AND (messageType == error OR messageType == fault))'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in diag.sh; the source does not describe it further'
+  where: 'diag.sh:11'
+  valid: true
+  notes: 'Relies on: subsystem, process, messageType; bare log constants: error, fault. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'Diavolezza/wortuhr'
+    url: 'https://github.com/Diavolezza/wortuhr'
+    license: 'MIT'
+    revision: 'be00a366'
+    retrieved: '2026-12-11'
+- id: ul-gh-extenddb-1
+  predicate: 'processImagePath ENDSWITH "extenddb" AND messageType >= 16'
+  kind: unified-log
+  purpose: 'Filter by level'
+  where: 'docs/manuals/05-admin-guide.md:1352'
+  valid: true
+  notes: 'Relies on: processImagePath, messageType. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'ExtendDB/extenddb'
+    url: 'https://github.com/ExtendDB/extenddb'
+    license: 'Apache-2.0'
+    revision: 'b1c92a85'
+    retrieved: '2026-12-11'
+- id: ul-gh-arke-1
+  predicate: 'subsystem IN %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in DebugLogExporter.swift; the source does not describe it further'
+  where: 'Shared/Services/DebugLogExporter.swift:89'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: bobcode99/DoDo:PodcastAnalyzer/Services/PersistentLogService.swift, joshlacal/Catbird:Catbird/Core/Services/SystemLogService.swift, rileytestut/Delta:Delta/Settings/Advanced/AdvancedSettingsView.swift and 2 more.'
+  source:
+    name: 'GBKS/arke'
+    url: 'https://github.com/GBKS/arke'
+    license: 'other (NOASSERTION)'
+    revision: 'cb1d6e08'
+    retrieved: '2026-12-11'
+- id: ul-gh-unixnu-pagani-drivers-1
+  predicate: 'process IN %@ OR subsystem == %@ OR composedMessage CONTAINS %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in PaganiDiag.mm; the source does not describe it further'
+  where: 'drivers/PaganiDiag/PaganiDiag.mm:778'
+  valid: true
+  notes: 'Built with predicateWithFormat: in Objective-C++ code for OSLogStore or the log tool. Relies on: process, subsystem, composedMessage. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: Shad0w23333/UniXNU-OnePlus13T:UniXNU-Pagani-Drivers/drivers/PaganiDiag/PaganiDiag.mm.'
+  source:
+    name: 'IssacL04/UniXNU-Pagani-Drivers'
+    url: 'https://github.com/IssacL04/UniXNU-Pagani-Drivers'
+    license: 'other (NOASSERTION)'
+    revision: 'c888efd3'
+    retrieved: '2026-12-11'
+- id: ul-gh-ferros-1
+  predicate: 'process IN %@'
+  kind: unified-log
+  purpose: 'OSLogStore at system scope. Throws when logd refuses it.'
+  where: 'tools/ferros-dev/Sources/ferros-dev/Commands/LogCapture.swift:313'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: process. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: dchapyshev/aspia:source/base/event_enumerator_mac.mm.'
+  source:
+    name: 'JamalLyons/ferros'
+    url: 'https://github.com/JamalLyons/ferros'
+    license: 'Apache-2.0'
+    revision: '1fca6182'
+    retrieved: '2026-12-11'
+- id: ul-gh-rdw-games-1
+  predicate: 'subsystem BEGINSWITH "dev.expo" OR eventMessage CONTAINS[c] "expo-updates"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in bidder-canary-ios-sim.yml; the source does not describe it further'
+  where: 'bingo-auctions/.github/workflows/bidder-canary-ios-sim.yml:418'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'RDW-Labz/rdw-games'
+    url: 'https://github.com/RDW-Labz/rdw-games'
+    license: 'other (NOASSERTION)'
+    revision: 'bf4bb4be'
+    retrieved: '2026-12-11'
+- id: ul-gh-whisperm8-1
+  predicate: 'processImagePath CONTAINS "WhisperM8Test.app" AND eventMessage CONTAINS "session_notification_posted kind=turnCompleted session=$id"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in handover-soak.sh; the source does not describe it further'
+  where: 'scripts/handover-soak.sh:822'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'RankM8/WhisperM8'
+    url: 'https://github.com/RankM8/WhisperM8'
+    license: 'MIT'
+    revision: 'f7d9271e'
+    retrieved: '2026-12-11'
+- id: ul-gh-mezzanine-1
+  predicate: 'subsystem == %@ OR subsystem BEGINSWITH %@'
+  kind: unified-log
+  purpose: 'This run''s log: Mezzanine''s own and the playback engine''s.'
+  where: 'Mezzanine/App/Diagnostics.swift:161'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: arraypress/swift-unified-log:Sources/UnifiedLog/Support/PredicateBuilder.swift, pasrom/meeting-transcriber:app/MeetingTranscriber/Sources/DebugRPCServer+Log.swift.'
+  source:
+    name: 'ahamedzoha/mezzanine'
+    url: 'https://github.com/ahamedzoha/mezzanine'
+    license: 'MIT'
+    revision: 'dc968419'
+    retrieved: '2026-12-11'
+- id: ul-gh-iosagentskills-1
+  predicate: 'subsystem BEGINSWITH "com.app." AND messageType >= 16'
+  kind: unified-log
+  purpose: 'Filter errors and faults only'
+  where: 'skills/testing-and-debugging/26-structured-logging-and-log-levels.md:143'
+  valid: true
+  notes: 'Relies on: subsystem, messageType. In log(1) only, not in macOS 27 `log help predicates`: messageType.'
+  source:
+    name: 'alpozcan/iOSAgentSkills'
+    url: 'https://github.com/alpozcan/iOSAgentSkills'
+    license: 'MIT'
+    revision: 'f73f88ca'
+    retrieved: '2026-12-11'
+- id: ul-gh-msdosfs-1
+  predicate: '(processImagePath contains ''plugin'') OR (processImagePath contains ''LiveFilesTester'') AND ((eventMessage contains ''[\(Global.shared.agent):'') OR (eventMessage contains ''[:''))'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in Logger.swift; the source does not describe it further'
+  where: 'LiveFilesTester/Helpers/Logger.swift:52'
+  valid: true
+  notes: 'Relies on: processImagePath, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains Swift string interpolation `\(...)`; recorded as written.'
+  source:
+    name: 'apple-opensource/msdosfs'
+    url: 'https://github.com/apple-opensource/msdosfs'
+    license: 'other (NOASSERTION)'
+    revision: 'd7a97b54'
+    retrieved: '2026-12-11'
+- id: ul-gh-swift-unified-log-1
+  predicate: 'composedMessage CONTAINS[c] %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in PredicateBuilder.swift; the source does not describe it further'
+  where: 'Sources/UnifiedLog/Support/PredicateBuilder.swift:45'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: composedMessage. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'arraypress/swift-unified-log'
+    url: 'https://github.com/arraypress/swift-unified-log'
+    license: 'MIT'
+    revision: '02297dce'
+    retrieved: '2026-12-11'
+- id: ul-gh-testeurs-mobiles-1
+  predicate: 'process == "ReportCrash" OR process == "osanalyticshelper" OR eventMessage CONTAINS[c] "$EXE"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in captures.sh; the source does not describe it further'
+  where: 'scripts/ios/captures.sh:286'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'cabdivin/testeurs-mobiles'
+    url: 'https://github.com/cabdivin/testeurs-mobiles'
+    license: 'MIT'
+    revision: '070e13e7'
+    retrieved: '2026-12-11'
+- id: ul-gh-my-nas-1
+  predicate: 'process == "$APP_NAME" OR eventMessage CONTAINS[c] "$APP_NAME" OR eventMessage CONTAINS[c] "$BUNDLE_ID"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in build_and_run.sh; the source does not describe it further'
+  where: 'script/build_and_run.sh:65'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'chenqi92/my-nas'
+    url: 'https://github.com/chenqi92/my-nas'
+    license: 'MIT'
+    revision: '4e8e9142'
+    retrieved: '2026-12-11'
+- id: ul-gh-my-nas-2
+  predicate: 'process == "$APP_NAME" OR eventMessage CONTAINS[c] "$BUNDLE_ID"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in build_and_run.sh; the source does not describe it further'
+  where: 'script/build_and_run.sh:89'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'chenqi92/my-nas'
+    url: 'https://github.com/chenqi92/my-nas'
+    license: 'MIT'
+    revision: '4e8e9142'
+    retrieved: '2026-12-11'
+- id: ul-gh-apple-browsers-1
+  predicate: 'NOT subsystem BEGINSWITH ''com.apple'''
+  kind: unified-log
+  purpose: 'Conditionally filter out Apple subsystems based on toggle'
+  where: 'iOS/DuckDuckGo/Settings/Debug/LogViewer/LogViewerDataSource.swift:160'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem.'
+  source:
+    name: 'duckduckgo/apple-browsers'
+    url: 'https://github.com/duckduckgo/apple-browsers'
+    license: 'Apache-2.0'
+    revision: '0000a0f8'
+    retrieved: '2026-12-11'
+- id: ul-gh-apple-browsers-2
+  predicate: 'subsystem CONTAINS[cd] %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in LogViewerDataSource.swift; the source does not describe it further'
+  where: 'iOS/DuckDuckGo/Settings/Debug/LogViewer/LogViewerDataSource.swift:165'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'duckduckgo/apple-browsers'
+    url: 'https://github.com/duckduckgo/apple-browsers'
+    license: 'Apache-2.0'
+    revision: '0000a0f8'
+    retrieved: '2026-12-11'
+- id: ul-gh-ourin-1
+  predicate: 'subsystem ==[c] %@'
+  kind: unified-log
+  purpose: '素の "Ourin" サブシステム（CompatLogger で多用）も取りこぼさない。'
+  where: 'Ourin/LogStore.swift:32'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'eightman999/Ourin'
+    url: 'https://github.com/eightman999/Ourin'
+    license: 'other (NOASSERTION)'
+    revision: 'c5fef675'
+    retrieved: '2026-12-11'
+- id: ul-gh-gptme-1
+  predicate: 'eventMessage contains[cd] "{name}"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in cmd_service.py; the source does not describe it further'
+  where: 'gptme/cli/cmd_service.py:904'
+  valid: true
+  notes: 'Unescaped from the string literal of the host language. Python f-string: `{name}` is filled in before log runs; recorded as written. Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'gptme/gptme'
+    url: 'https://github.com/gptme/gptme'
+    license: 'MIT'
+    revision: '92f2c35c'
+    retrieved: '2026-12-11'
+- id: ul-gh-green-metrics-tool-1
+  predicate: 'eventMessage contains[c] "Entering sleep" OR eventMessage contains[c] "Entering Sleep"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in system_checks.py; the source does not describe it further'
+  where: 'lib/system_checks.py:588'
+  valid: true
+  notes: 'Unescaped from the string literal of the host language. Unescaped from the Python string literal. Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'green-coding-solutions/green-metrics-tool'
+    url: 'https://github.com/green-coding-solutions/green-metrics-tool'
+    license: 'other (NOASSERTION)'
+    revision: '94c584c1'
+    retrieved: '2026-12-11'
+- id: ul-gh-mitre-attck-suricata-automat-1
+  predicate: 'process = "screensharingd" and eventMessage contains "Authentication:"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in technique_T1021.005_report.txt; the source does not describe it further'
+  where: 'technique_reports/technique_T1021.005_report.txt:14'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Also in: malleVF/Use-Case-Catalogue:Use Cases/T1021.005 - Remote Services- VNC.md, mthcht/ThreatIntel-Reports:Intel Reports/sarah-edwards-xzkc_squarespace_com/blog_2020_4_30_analysis-of-apple-unified-logs-quarantine-edition-entry-6-working-from-home-remote-logins/content.txt, skisec/cackalacky-ai-village:how-to-train-your-llama/easy-rag/knowledge/techniques/T1021_005.md.'
+  source:
+    name: 'hellocosmos/mitre-attck-suricata-automation'
+    url: 'https://github.com/hellocosmos/mitre-attck-suricata-automation'
+    license: 'Apache-2.0'
+    revision: '9a4d2834'
+    retrieved: '2026-12-11'
+- id: ul-gh-find-disk-killer-1
+  predicate: 'eventMessage CONTAINS[c] ''$service_label'' AND eventMessage CONTAINS[c] ''Launch Constraint Violation'''
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in verify-installed-trace-helper.sh; the source does not describe it further'
+  where: 'scripts/verify-installed-trace-helper.sh:95'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'jianyintang/find-disk-killer'
+    url: 'https://github.com/jianyintang/find-disk-killer'
+    license: 'MIT'
+    revision: 'ef25323d'
+    retrieved: '2026-12-11'
+- id: ul-gh-catbird-1
+  predicate: 'date >= %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in SystemLogService.swift; the source does not describe it further'
+  where: 'Catbird/Core/Services/SystemLogService.swift:82'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: date. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: joshlacal/Catbird:Catbird/Core/Services/SystemLogService.swift.'
+  source:
+    name: 'joshlacal/Catbird'
+    url: 'https://github.com/joshlacal/Catbird'
+    license: 'MIT'
+    revision: '5d78a5f4'
+    retrieved: '2026-12-11'
+- id: ul-gh-catbird-2
+  predicate: 'composedMessage CONTAINS[cd] %@'
+  kind: unified-log
+  purpose: 'Text search filter'
+  where: 'Catbird/Core/Services/SystemLogService.swift:197'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: composedMessage. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'joshlacal/Catbird'
+    url: 'https://github.com/joshlacal/Catbird'
+    license: 'MIT'
+    revision: '5d78a5f4'
+    retrieved: '2026-12-11'
+- id: ul-gh-velo-1
+  predicate: 'eventMessage contains "$(basename "$APP_PATH")"'
+  kind: unified-log
+  purpose: '6. 检查崩溃报告'
+  where: 'scripts/check.sh:57'
+  valid: true
+  notes: 'Relies on: eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'ltaoo/velo'
+    url: 'https://github.com/ltaoo/velo'
+    license: 'MIT'
+    revision: '1f5be2c1'
+    retrieved: '2026-12-11'
+- id: ul-gh-macterm-1
+  predicate: 'subsystem == "$BUNDLE_ID" AND category BEGINSWITH "AdaptiveIcon"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in older-macos-smoke.sh; the source does not describe it further'
+  where: 'scripts/older-macos-smoke.sh:122'
+  valid: true
+  notes: 'Relies on: subsystem, category. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'macterm/macterm'
+    url: 'https://github.com/macterm/macterm'
+    license: 'MIT'
+    revision: 'bd7a78f2'
+    retrieved: '2026-12-11'
+- id: ul-gh-react-native-app-logs-1
+  predicate: 'date >= %@ AND date <= %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in AppLogs.swift; the source does not describe it further'
+  where: 'AppLogsPod/AppLogs.swift:86'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: date. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded. Also in: margelo/react-native-app-logs:ios/OSLogStoreHelper.swift.'
+  source:
+    name: 'margelo/react-native-app-logs'
+    url: 'https://github.com/margelo/react-native-app-logs'
+    license: 'MIT'
+    revision: '59931f8f'
+    retrieved: '2026-12-11'
+- id: ul-gh-ronin-puppet-1
+  predicate: 'eventType == "logEvent" && (process MATCHES "(logger|sudo|su|sshd)" || messageType >= <%= @mac_log_level %>)'
+  kind: unified-log
+  purpose: 'Fluentd exec source: log show entries since boot from logger, sudo, su or sshd, or at or above a configured level'
+  where: 'modules/fluentd/templates/fluentd.conf.erb:11'
+  valid: true
+  notes: 'Unescaped from the double-quoted fluentd command string; `<%= @mac_log_level %>` is an ERB template value filled in by Puppet. eventType compared with the quoted string "logEvent". Relies on: eventType, process, messageType. In log(1) only, not in macOS 27 `log help predicates`: eventType, messageType. Bare words NSPredicate reads as key paths: mac_log_level.'
+  source:
+    name: 'mozilla-platform-ops/ronin_puppet'
+    url: 'https://github.com/mozilla-platform-ops/ronin_puppet'
+    license: 'MPL-2.0'
+    revision: 'e93fb535'
+    retrieved: '2026-12-11'
+- id: ul-gh-ronin-puppet-2
+  predicate: '(process MATCHES "(logger|sudo|su|sshd)" || messageType >= <%= @mac_log_level %>)'
+  kind: unified-log
+  purpose: 'Fluentd exec source: streamed entries from logger, sudo, su or sshd, or at or above a configured level'
+  where: 'modules/fluentd/templates/fluentd.conf.erb:29'
+  valid: true
+  notes: 'Unescaped from the double-quoted fluentd command string; `<%= @mac_log_level %>` is an ERB template value. Relies on: process, messageType. In log(1) only, not in macOS 27 `log help predicates`: messageType. Bare words NSPredicate reads as key paths: mac_log_level.'
+  source:
+    name: 'mozilla-platform-ops/ronin_puppet'
+    url: 'https://github.com/mozilla-platform-ops/ronin_puppet'
+    license: 'MPL-2.0'
+    revision: 'e93fb535'
+    retrieved: '2026-12-11'
+- id: ul-gh-openhab-ios-1
+  predicate: '(subsystem BEGINSWITH $PREFIX)'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in LogsViewer.swift; the source does not describe it further'
+  where: 'CommonUI/Sources/CommonUI/LogsViewer.swift:120'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'openhab/openhab-ios'
+    url: 'https://github.com/openhab/openhab-ios'
+    license: 'EPL-2.0'
+    revision: '216a5cb5'
+    retrieved: '2026-12-11'
+- id: ul-gh-ios-1
+  predicate: '(subsystem == %@) && ((messageType == info) || (messageType == default) || (messageType == error) || (messageType == fault))'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in StatusTVC.swift; the source does not describe it further'
+  where: 'OwnTracks/OwnTracks/StatusTVC.swift:240'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: subsystem, messageType; bare log constants: info, default, error, fault. In log(1) only, not in macOS 27 `log help predicates`: messageType. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'owntracks/ios'
+    url: 'https://github.com/owntracks/ios'
+    license: 'other (NOASSERTION)'
+    revision: '5413984e'
+    retrieved: '2026-12-11'
+- id: ul-gh-wisp-1
+  predicate: 'process ==[c] %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in UnifiedLog.swift; the source does not describe it further'
+  where: 'harness/Sources/WispCore/Condense/UnifiedLog.swift:61'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: process. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'pidster/wisp'
+    url: 'https://github.com/pidster/wisp'
+    license: 'MIT'
+    revision: 'e36b00b4'
+    retrieved: '2026-12-11'
+- id: ul-gh-otter-log-2
+  predicate: 'eventType == logEvent && subsystem IN %@'
+  kind: unified-log
+  purpose: 'Predicate passed to OSLogStore or log in Database.swift; the source does not describe it further'
+  where: 'Otter/Otter/Data/Database.swift:495'
+  valid: true
+  notes: 'Built with NSPredicate(format:) in Swift code for OSLogStore or the log tool. Relies on: eventType, subsystem; bare log constants: logEvent. In log(1) only, not in macOS 27 `log help predicates`: eventType. Format string with %-specifiers; the arguments are runtime values in the source, so none are recorded.'
+  source:
+    name: 'timimahoney/otter-log'
+    url: 'https://github.com/timimahoney/otter-log'
+    license: 'MIT'
+    revision: '3030cd2b'
+    retrieved: '2026-12-11'
+- id: ul-gh-hype-export-scripts-1
+  predicate: '(processImagePath contains[c] "hype") && (category != "security_exception")'
+  kind: unified-log
+  purpose: 'You can then view the output by running this command in the Terminal (Sierra)'
+  where: 'README.md:211'
+  valid: true
+  notes: 'Relies on: processImagePath, category.'
+  source:
+    name: 'tumult/hype-export-scripts'
+    url: 'https://github.com/tumult/hype-export-scripts'
+    license: 'MIT'
+    revision: '6981a66f'
+    retrieved: '2026-12-11'
+- id: ul-gh-claude-mods-1
+  predicate: '(subsystem == "com.apple.iokit" OR subsystem == "com.apple.kernel") AND (eventMessage CONTAINS[c] "I/O error" OR eventMessage CONTAINS[c] "media error" OR eventMessage CONTAINS[c] "media is not present")'
+  kind: unified-log
+  purpose: 'IO errors via unified log'
+  where: 'skills/mac-ops/scripts/health-audit.sh:91'
+  valid: true
+  notes: 'Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: '0xDarkMatter/claude-mods'
+    url: 'https://github.com/0xDarkMatter/claude-mods'
+    license: 'MIT'
+    revision: '25a03abe'
+    retrieved: '2026-12-11'
+- id: ul-gh-meteor-lake-xe-lpg-metal-gra-1
+  predicate: '(process == "kernel" OR process == "WindowServer") AND (logType == "error" OR logType == "fault" OR composedMessage CONTAINS[c] "panic" OR composedMessage CONTAINS[c] "NMX" OR composedMessage CONTAINS[c] "Latitude" OR composedMessage CONTAINS[c] "drmn" OR composedMessage CONTAINS[c] "i915" OR composedMessage CONTAINS[c] "NullMoth")'
+  kind: unified-log
+  purpose: 'No panel reservation active; skipping framebuffer load.'
+  where: 'port-artifacts/smoothness-0.3.9/failure-detail-20261020-125537/retained-boot-files/LatitudePanelLoad.log:248'
+  valid: true
+  notes: 'Relies on: process, logType, composedMessage.'
+  source:
+    name: 'VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics'
+    url: 'https://github.com/VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics'
+    license: 'other (NOASSERTION)'
+    revision: '62de794b'
+    retrieved: '2026-12-11'
+- id: ul-gh-native-1
+  predicate: 'process == "NotificationService" OR subsystem == "org.bulwarkmail.mobile.NotificationService" OR ((process == "SpringBoard" OR process CONTAINS "usernotification" OR process == "apsd") AND eventMessage CONTAINS[c] "bulwarkmail")'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in run-flows.sh; the source does not describe it further'
+  where: 'scripts/e2e/run-flows.sh:149'
+  valid: true
+  notes: 'Relies on: process, subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'bulwarkmail/native'
+    url: 'https://github.com/bulwarkmail/native'
+    license: 'other (NOASSERTION)'
+    revision: '262bce5a'
+    retrieved: '2026-12-11'
+- id: ul-gh-permwatch-1
+  predicate: '(subsystem BEGINSWITH "com.apple.XProtect" OR process BEGINSWITH "XProtect") AND (eventMessage CONTAINS[c] "remediat" OR eventMessage CONTAINS[c] "detected" OR eventMessage CONTAINS[c] "malware found")'
+  kind: unified-log
+  purpose: 'Apple XProtect / XProtect Remediator: son 3 günün tespit ve temizleme kayıtları (saatte bir).'
+  where: 'app/helper/main.swift:603'
+  valid: true
+  notes: 'Relies on: subsystem, process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'cybertoxin3/permwatch'
+    url: 'https://github.com/cybertoxin3/permwatch'
+    license: 'MIT'
+    revision: '70e9f85b'
+    retrieved: '2026-12-11'
+- id: ul-gh-euc-samples-1
+  predicate: 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain" OR eventMessage CONTAINS "synchronous to com.apple.tccd.system"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in macOS-Privacy-Preferences-Policy-Control.md; the source does not describe it further'
+  where: 'UEM-Samples/Guides/macOS/macOS-Privacy-Preferences-Policy-Control.md:42'
+  valid: true
+  notes: 'Mixed AND and OR without parentheses: AND binds tighter. Relies on: subsystem, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'euc-oss/euc-samples'
+    url: 'https://github.com/euc-oss/euc-samples'
+    license: 'BSD-3-Clause'
+    revision: '273d43d4'
+    retrieved: '2026-12-11'
+- id: ul-gh-maccode-1
+  predicate: 'process == "RemoteCode" AND processID == $PID AND (eventMessage CONTAINS[c] "OutOfMemory" OR eventMessage CONTAINS[c] "fatal" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "error initializing surface")'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in memory-smoke.sh; the source does not describe it further'
+  where: 'scripts/memory-smoke.sh:78'
+  valid: true
+  notes: 'Relies on: process, processID, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage. Not documented in `log help predicates` or log(1): processID. Contains shell variable or command substitution text that the script expands before `log` runs; recorded as written.'
+  source:
+    name: 'samuelfaj/MacCode'
+    url: 'https://github.com/samuelfaj/MacCode'
+    license: 'MIT'
+    revision: 'aec86c13'
+    retrieved: '2026-12-11'
+- id: ul-gh-irisxe-macos-driver-1
+  predicate: 'process == "WindowServer" AND (eventMessage CONTAINS[c] "mode" OR eventMessage CONTAINS[c] "refresh" OR eventMessage CONTAINS[c] "reconfig" OR eventMessage CONTAINS[c] "blank" OR eventMessage CONTAINS[c] "online" OR eventMessage CONTAINS[c] "timing" OR eventMessage CONTAINS[c] "revert" OR eventMessage CONTAINS[c] "edid") AND NOT eventMessage CONTAINS "RunLoopMode"'
+  kind: unified-log
+  purpose: 'Predicate passed to log show/stream in nullmoth-setup.sh; the source does not describe it further'
+  where: 'app/Resources/nullmoth-setup.sh:1414'
+  valid: true
+  notes: 'Relies on: process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: 'zep245/IrisXe-macos-driver'
+    url: 'https://github.com/zep245/IrisXe-macos-driver'
+    license: 'other (NOASSERTION)'
+    revision: 'f17db822'
+    retrieved: '2026-12-11'
+- id: ul-gh-claude-mods-2
+  predicate: '(subsystem == "com.apple.bluetooth" OR process == "bluetoothd") AND (eventMessage CONTAINS[c] "connect" OR eventMessage CONTAINS[c] "disconnect")'
+  kind: unified-log
+  purpose: '3. RECENT CONNECTION EVENTS (24h)'
+  where: 'skills/mac-ops/scripts/bluetooth-audit.sh:99'
+  valid: true
+  notes: 'Relies on: subsystem, process, eventMessage. In log(1) only, not in macOS 27 `log help predicates`: eventMessage.'
+  source:
+    name: '0xDarkMatter/claude-mods'
+    url: 'https://github.com/0xDarkMatter/claude-mods'
+    license: 'MIT'
+    revision: '25a03abe'
+    retrieved: '2026-12-11'
