@@ -1,0 +1,6 @@
+# Fixtures, recordings and scripts are compared or run byte for byte, so checkouts keep LF everywhere, Windows included.
+* text=auto eol=lf
+*.wasm binary
+# made by tools/build-wasm-raw.sh, so GitHub folds it up in a diff
+internal/core/module/module.go linguist-generated=true -diff
+*.png binary
