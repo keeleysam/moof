@@ -1,0 +1,193 @@
+name: Release
+
+# Pushing the tag v0.1.0 puts version 0.1.0 on PyPI, crates.io, RubyGems and npm, and makes a release on GitHub with the packages. Go takes its version from the same tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag, the packages and the changelog have the same version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' bindings/python/pyproject.toml)"
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is $GITHUB_REF_NAME and pyproject.toml has $version" >&2; exit 1; }
+          crate="$(sed -n 's/^version = "\(.*\)"/\1/p' rust/core/Cargo.toml)"
+          [ "$crate" = "$version" ] || { echo "pyproject.toml has $version and rust/core/Cargo.toml has $crate" >&2; exit 1; }
+          gem="$(sed -n 's/^ *VERSION = "\(.*\)"/\1/p' bindings/ruby/lib/moof/version.rb)"
+          [ "$gem" = "$version" ] || { echo "pyproject.toml has $version and version.rb has $gem" >&2; exit 1; }
+          npm="$(sed -n 's/^  "version": "\(.*\)",/\1/p' bindings/js/package.json)"
+          [ "$npm" = "$version" ] || { echo "pyproject.toml has $version and package.json has $npm" >&2; exit 1; }
+          grep -q "^## $version (20" CHANGELOG.md || { echo "CHANGELOG.md has no dated entry for $version" >&2; exit 1; }
+
+  packages:
+    name: python
+    needs: version
+    uses: ./.github/workflows/python-packages.yml
+
+  gems:
+    name: ruby
+    needs: version
+    uses: ./.github/workflows/ruby-packages.yml
+
+  js:
+    name: js
+    needs: version
+    uses: ./.github/workflows/js-package.yml
+
+  # PyPI knows this workflow and the environment as a trusted publisher, so there is no password or token.
+  pypi:
+    name: PyPI
+    needs: [packages, gems, js]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/moof/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  # crates.io knows this workflow and the environment as a trusted publisher too. That can only be set up for a crate which is there already, so the first version has to be uploaded by hand, before the tag. This leaves out a version that is there.
+  crates:
+    name: crates.io
+    needs: [packages, gems, js]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: crates-io
+      url: https://crates.io/crates/moof
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: See if the version is there
+        id: there
+        run: |
+          status="$(curl -sS --retry 3 -o index.json -w '%{http_code}' https://index.crates.io/mo/of/moof)"
+          case "$status" in
+            200) ;;
+            404) : > index.json ;;
+            *) echo "the index of crates.io answers $status" >&2; exit 1 ;;
+          esac
+          if grep -qF "\"vers\":\"${GITHUB_REF_NAME#v}\"" index.json; then echo "version=yes"; else echo "version=no"; fi >> "$GITHUB_OUTPUT"
+          rm index.json
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: steps.there.outputs.version == 'no'
+        id: auth
+      - name: Publish
+        if: steps.there.outputs.version == 'no'
+        working-directory: rust
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish -p moof --locked
+
+  # RubyGems does as well. The first version of a gem needs the number of the account that is going to own it, which is on the page of RubyGems where the publisher is set up.
+  rubygems:
+    name: RubyGems
+    needs: [packages, gems, js]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: rubygems
+      url: https://rubygems.org/gems/moof
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ruby-gem-*
+          path: dist
+          merge-multiple: true
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: "3.4"
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER }}
+      - name: Publish
+        run: |
+          for gem in dist/*.gem; do
+            gem push "$gem"
+          done
+
+  # npm is like crates.io: the first version has to be uploaded by hand, and this leaves out a version that is there. A trusted publisher of npm goes away if it isn't used within two days, so set it up right before the first release that needs it, and let it use npm publish.
+  npm:
+    name: npm
+    needs: [packages, gems, js]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@keeleysam/moof
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: js-package
+          path: dist
+      # with an npm that knows trusted publishers, which is 11.5.1 and newer
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - name: Publish
+        run: |
+          status="$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@keeleysam%2fmoof/${GITHUB_REF_NAME#v}")"
+          case "$status" in
+            200) echo "the version is there already" ;;
+            404) npm publish ./dist/*.tgz ;;
+            *) echo "npm answers $status" >&2; exit 1 ;;
+          esac
+
+  github:
+    name: GitHub release
+    needs: [pypi, crates, rubygems, npm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ruby-gem-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: js-package
+          path: dist
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v h="## $version " 'index($0, h) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$version" --notes-file "$RUNNER_TEMP/notes.md"
